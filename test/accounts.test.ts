@@ -101,3 +101,21 @@ describe('what the server needs from the build (ADR 0010 in hwdojo)', () => {
     expect(visibleText(page('/code-of-conduct'))).toContain(`Version ${cocVersion}`);
   });
 });
+
+describe('who is signed in, in the header', () => {
+  it('every page has the account slot, a plain sign-in link until the script knows better', () => {
+    for (const path of ['/', '/villages', '/news', '/invite', '/privacy', '/404', '/sign-in', '/join', '/settings']) {
+      expect(page(path), path).toMatch(/<div[^>]*data-account[^>]*>\s*<a[^>]*href="\/sign-in"/);
+    }
+    const shell = readFileSync(join(DIST, '_shell.html'), 'utf8');
+    expect(shell).toMatch(/data-account/);
+  });
+});
+
+describe('/privacy', () => {
+  it('says what an account keeps, how to leave and how to delete everything', () => {
+    const text = visibleText(page('/privacy'));
+    for (const words of ['handle', '18 or over', 'Code of Conduct', 'Leave HW101', 'hwdojo.com/account', 'email address']) expect(text, words).toContain(words);
+    expect(text).toContain('never shown');
+  });
+});
