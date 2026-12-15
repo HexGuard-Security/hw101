@@ -45,11 +45,12 @@ describe('the frame on every page', () => {
     }
   });
 
-  it('loads nothing from another origin, except Turnstile on the invite form', () => {
+  it('loads nothing from another origin, except Turnstile on the invite, sign-in and join forms', () => {
     for (const f of htmlFiles()) {
       const html = readFileSync(join(DIST, f), 'utf8');
       const outside = html.match(/<(script|img|link|source|iframe)\b[^>]*\b(src|href|srcset)="(https?:)?\/\/[^"]*"/gi)?.filter((t) => !/rel="(canonical|alternate)"/.test(t)) ?? [];
-      const allowed = f === 'invite/index.html' ? ['https://challenges.cloudflare.com/turnstile/v0/api.js'] : [];
+      const turnstilePages = ['invite/index.html', 'sign-in/index.html', 'join/index.html'];
+      const allowed = turnstilePages.includes(f) ? ['https://challenges.cloudflare.com/turnstile/v0/api.js'] : [];
       expect(outside.filter((t) => !allowed.some((a) => t.includes(`"${a}"`))), f).toEqual([]);
     }
   });

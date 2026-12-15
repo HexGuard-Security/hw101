@@ -1,0 +1,96 @@
+/* Forms on hw101.me's account pages (sign-in, join, settings), as on the invite form. */
+.form-panel {
+  max-width: 34rem;
+  margin-inline: auto;
+  border-top: 4px solid var(--hg-signal);
+}
+.form-panel h1 {
+  font-size: clamp(2.25rem, 6vw, 3.25rem);
+  margin: 0.25rem 0 0.75rem;
+}
+.form-panel form {
+  display: grid;
+  gap: 0.4rem;
+  margin-top: 1.25rem;
+}
+.form-panel label {
+  font-family: var(--hg-font-mono);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  margin-top: 0.75rem;
+}
+.form-panel label.check {
+  display: flex;
+  gap: 0.6rem;
+  align-items: flex-start;
+  font-family: inherit;
+  font-size: 1rem;
+  text-transform: none;
+  letter-spacing: normal;
+}
+.form-panel input:not([type='checkbox']),
+.form-panel textarea {
+  font: inherit;
+  color: var(--hg-bone);
+  background: var(--hg-void);
+  border: 1px solid var(--hg-stone-dark);
+  padding: 0.7rem 0.8rem;
+  width: 100%;
+}
+.form-panel input[type='checkbox'] {
+  inline-size: 1.15rem;
+  block-size: 1.15rem;
+  margin-top: 0.2rem;
+  accent-color: var(--hg-signal);
+}
+.form-panel input:focus-visible,
+.form-panel textarea:focus-visible {
+  border-color: var(--hg-signal);
+}
+.form-panel [aria-invalid='true'] {
+  border-color: var(--hg-signal);
+  outline: 1px solid var(--hg-signal);
+}
+.form-panel .hint {
+  font-size: 0.875rem;
+  margin: 0;
+}
+.form-panel button {
+  margin-top: 1.25rem;
+  justify-self: start;
+  cursor: pointer;
+}
+.form-panel .link-button {
+  background: none;
+  border: 0;
+  padding: 0;
+  margin-top: 0.75rem;
+  color: var(--hg-bone);
+  text-decoration: underline;
+  font: inherit;
+}
+.form-panel .status:not(:empty) {
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--hg-signal);
+  margin: 0.5rem 0 0;
+}
+.form-panel .providers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+}
+.form-panel .providers button {
+  margin: 0;
+}
+.form-panel .cf-turnstile {
+  margin-top: 1rem;
+}
+.form-panel .small {
+  font-size: 0.875rem;
+  margin-top: 1.5rem;
+}
+.account-page {
+  padding-block: 3rem;
+}
