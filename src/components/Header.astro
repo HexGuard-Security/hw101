@@ -18,8 +18,14 @@ const current = (href: string) => path === href || path.startsWith(`${href}/`);
         ))}
       </ul>
     </nav>
+    <div class="account" data-account>
+      <a href="/sign-in">Sign in</a>
+    </div>
   </div>
 </header>
+<script>
+  import '../scripts/account-slot.ts';
+</script>
 <style>
   .site-header {
     background: var(--hg-void);
@@ -51,5 +57,22 @@ const current = (href: string) => path === href || path.startsWith(`${href}/`);
   }
   a[aria-current='page'] {
     color: var(--hg-signal);
+  }
+  .account {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+  }
+  .account :global(a) {
+    font-family: var(--hg-font-mono);
+    font-weight: 500;
+    font-size: 0.8125rem;
+    letter-spacing: 0.08em;
+    text-decoration: none;
+    border: 1px solid var(--hg-line);
+    padding: 0.4rem 0.7rem;
+  }
+  .account :global(a:hover) {
+    border-color: var(--hg-signal);
   }
 </style>

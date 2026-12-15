@@ -21,3 +21,6 @@ export const NAV = [
   { href: '/crew', label: 'Crew' },
   { href: '/invite', label: 'Invite us' },
 ] as const;
+
+/** The Code of Conduct in force: its date. Joining accepts this version (the server reads it from dist/community.json). */
+export const COC_VERSION = '2026-12-15';

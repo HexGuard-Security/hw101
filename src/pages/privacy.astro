@@ -4,12 +4,18 @@ import Base from '../layouts/Base.astro';
 import { SITE } from '../data/site';
 ---
 <Base title="Privacy" description="What hw101.me keeps about you, why, for how long, and who to ask about it." path="/privacy">
-  <PageHead label="Community" title="Privacy" lede="Short version: the public pages keep nothing about you, and the invite form keeps what you send for 12 months." />
+  <PageHead label="Community" title="Privacy" lede="Short version: reading keeps nothing about you, an account keeps what it needs to sign you in and show your profile, and the invite form keeps what you send for 12 months." />
   <section class="wrap prose">
     <h2>Who is responsible</h2>
     <p>HW101 is run by HexGuard Security, which is responsible for the personal data on hw101.me. Its legal details are on <a href="https://hexguard.net/about">hexguard.net</a>. Questions go to <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
     <h2>Public pages</h2>
-    <p>Reading hw101.me sets no cookies and uses no analytics or advertising trackers. The site is served through Cloudflare, which handles your connection (and your IP address) to deliver pages and stop abuse.</p>
+    <p>Reading hw101.me without signing in sets no cookies and uses no analytics or advertising trackers. The site is served through Cloudflare, which handles your connection (and your IP address) to deliver pages and stop abuse.</p>
+    <h2>Your account</h2>
+    <p>An account on hw101.me is the same account as on hwdojo.com: one per email address, however you sign in (an emailed code, Google or GitHub). Signing in sets cookies that keep you signed in on this site only, for about 30 days. We keep your email address and how you sign in. Your email address is never shown to other people.</p>
+    <p>When you join HW101 we keep the handle and display name you choose, and the bio and links you add. Those are public on your profile. We also keep which version of the <a href="/code-of-conduct">Code of Conduct</a> you accepted, that you confirmed you are 18 or over, and when.</p>
+    <p>Joining HW101 doesn't sign you up for any newsletter, and doesn't accept HWDOJO's terms. Sign-in codes are emailed from no-reply@hw101.me.</p>
+    <p>You can leave whenever you like: Leave HW101 is in your settings. It removes your profile and handle and keeps the account. To delete the account and everything in it, go to <a href="https://hwdojo.com/account">hwdojo.com/account</a>; that removes your HW101 profile too.</p>
+    <p>The sign-in and join forms use Cloudflare Turnstile to check you are not a bot.</p>
     <h2>The invite form</h2>
     <p>When you invite HW101 to an event, we keep your name, email address, the event details and your message, so the crew can read it and reply. We keep it for 12 months after the last message in the conversation, then delete it.</p>
     <p>The form uses Cloudflare Turnstile to check you are not a bot. Turnstile runs only on that page.</p>

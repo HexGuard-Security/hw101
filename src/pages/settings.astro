@@ -1,0 +1,51 @@
+---
+import Base from '../layouts/Base.astro';
+import '../styles/forms.css';
+---
+<Base title="Your settings" description="Your HW101 profile, and leaving HW101." path="/settings" noindex>
+  <section class="wrap account-page">
+    <div class="panel form-panel">
+      <p class="label">Members</p>
+      <h1 class="display">Your profile</h1>
+      <p class="muted">Everything here is public on <a data-profile-link>your profile</a>. Your email never is.</p>
+      <p class="status" role="status" aria-live="polite" data-status></p>
+      <form data-profile novalidate>
+        <label for="display-name">Display name</label>
+        <input id="display-name" name="displayName" required maxlength="50" autocomplete="nickname" />
+        <label for="bio">About you <span class="muted">(<span data-bio-count>0</span>/280)</span></label>
+        <textarea id="bio" name="bio" rows="4" maxlength="280"></textarea>
+        <label for="link-1">Links <span class="muted">(https only, up to 4)</span></label>
+        <input id="link-1" name="link" type="url" inputmode="url" maxlength="200" placeholder="https://" />
+        <input name="link" type="url" inputmode="url" maxlength="200" placeholder="https://" aria-label="Link 2" />
+        <input name="link" type="url" inputmode="url" maxlength="200" placeholder="https://" aria-label="Link 3" />
+        <input name="link" type="url" inputmode="url" maxlength="200" placeholder="https://" aria-label="Link 4" />
+        <button class="button primary" type="submit" disabled>Save</button>
+      </form>
+    </div>
+
+    <div class="panel form-panel leave">
+      <h2 class="display">Leave HW101</h2>
+      <p class="muted">Leaving removes your profile and handle. Your account stays, so you can still sign in here and on hwdojo.com, and join again later with a new handle.</p>
+      <form data-leave novalidate>
+        <label for="leave-handle">Type your handle to confirm</label>
+        <input id="leave-handle" name="handle" autocomplete="off" autocapitalize="none" spellcheck="false" required />
+        <button class="button" type="submit" disabled>Leave HW101</button>
+      </form>
+      <p class="muted small">To delete your whole account and everything in it, go to <a href="https://hwdojo.com/account">hwdojo.com/account</a>. That removes your HW101 profile too.</p>
+      <p><button class="link-button" type="button" data-sign-out>Sign out</button></p>
+    </div>
+  </section>
+</Base>
+<script>
+  import '../scripts/settings.ts';
+</script>
+<style>
+  .leave {
+    margin-top: 2rem;
+    border-top-color: var(--hg-line);
+  }
+  .leave h2 {
+    font-size: 1.75rem;
+    margin: 0 0 0.5rem;
+  }
+</style>
