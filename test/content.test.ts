@@ -1,7 +1,7 @@
 import { readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { DIST, files, mainOf, page, ROUTES, visibleText } from './dist.ts';
+import { DIST, files, mainOf, page, ROUTES, visibleText, isServerPage } from './dist.ts';
 
 const CREW = ["Adlin Seedon D'Souza", 'Sanju Patil', 'Mohd. Arif', 'Fazalu', 'Abhinav', 'Minhaj', 'Muhsin', 'Rageet', 'Kiran Gupta', 'Kartheek', 'Chanchal Kalnarayan'];
 
@@ -92,7 +92,7 @@ describe('the build', () => {
     for (const f of files().filter((x) => x.endsWith('.html'))) {
       const html = readFileSync(join(DIST, f), 'utf8');
       for (const [, href] of html.matchAll(/href="(\/[^"#?]*)"/g)) {
-        if (/\.(css|svg|woff2|webp|pdf|png|ico)$/.test(href!) || href!.startsWith('/_astro/')) continue;
+        if (/\.(css|svg|woff2|webp|pdf|png|ico)$/.test(href!) || href!.startsWith('/_astro/') || isServerPage(href!)) continue;
         expect(() => page(href!), `${f} → ${href}`).not.toThrow();
       }
     }

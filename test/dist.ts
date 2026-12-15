@@ -42,3 +42,7 @@ export const BANNED = ['clients', 'services', 'cutting-edge', 'world-class', 're
 
 /** Members' write-ups are their authors' words, kept as published: site-copy rules don't apply to them. */
 export const isWriteUp = (html: string) => html.includes('data-write-up');
+
+/** Pages the hwdojo server renders per request into the shell (ADR 0010 there), so they aren't files here. */
+export const SERVER_PAGES = [/^\/forum$/, /^\/forum\/(?!new$)[a-z0-9-]+$/, /^\/forum\/t\//, /^\/forum\/search$/, /^\/u\//];
+export const isServerPage = (path: string) => SERVER_PAGES.some((p) => p.test(path));

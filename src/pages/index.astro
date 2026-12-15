@@ -69,6 +69,11 @@ const pillars = [
     </div>
   </section>
 
+  <section class="wrap forum-recent" data-forum-recent aria-labelledby="forum-h">
+    <h2 id="forum-h" class="label">Latest on the forum</h2>
+    <div data-forum-list><p><a href="/forum">Go to the forum</a>: questions, teardowns, badges and talks.</p></div>
+  </section>
+
   <section class="wrap invite">
     <div class="panel invite-panel">
       <div>
@@ -80,6 +85,9 @@ const pillars = [
     </div>
   </section>
 </Base>
+<script>
+  import '../scripts/home-forum.ts';
+</script>
 <style>
   .hero {
     padding-block: clamp(4rem, 12vw, 9rem) clamp(3rem, 8vw, 6rem);
@@ -194,5 +202,20 @@ const pillars = [
   .invite h2 {
     font-size: clamp(2rem, 4vw, 3rem);
     margin: 0.5rem 0;
+  }
+  .forum-recent {
+    margin-block: 3rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--hg-line);
+  }
+  .forum-recent :global(.recent-threads) {
+    list-style: none;
+    padding: 0;
+    margin: 1rem 0 0;
+    display: grid;
+    gap: 0.6rem;
+  }
+  .forum-recent :global(.recent-threads a) {
+    font-weight: 700;
   }
 </style>
