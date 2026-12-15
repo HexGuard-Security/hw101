@@ -24,9 +24,21 @@ export const getJson = <T>(path: string) => call<T>('GET', path);
 export const postJson = <T>(path: string, json: unknown = {}, headers?: Record<string, string>) => call<T>('POST', path, json, headers);
 export const patchJson = <T>(path: string, json: unknown) => call<T>('PATCH', path, json);
 
-/** Only paths on this site are followed after signing in: never "//other.site" or a full URL. */
+/**
+ * Only paths on this site are followed after signing in. The value is read the way a browser reads it
+ * (which drops tabs and newlines, and takes "\\" for "/"), and anything that lands on another site, or
+ * whose path a browser would read as another site ("//…"), goes home instead.
+ */
 export function safeNext(value: string | null): string {
-  return value && value.startsWith('/') && !value.startsWith('//') && !value.startsWith('/\\') ? value : '/';
+  if (!value || !value.startsWith('/')) return '/';
+  const base = 'https://next.invalid';
+  try {
+    const url = new URL(value, base);
+    const path = `${url.pathname}${url.search}${url.hash}`;
+    return url.origin === base && !path.startsWith('//') ? path : '/';
+  } catch {
+    return '/';
+  }
 }
 
 export interface Member {
