@@ -1,0 +1,72 @@
+name: Deploy
+
+# hw101.me is built and served by the HWDOJO server (HexGuard-Security/hwdojo, ADR 0009), which
+# pins this repository as the submodule apps/hw101. Every push to main opens (or updates) a pull
+# request there that moves the pin to this commit; merging it deploys hw101.me.
+#
+# Needs the secret HWDOJO_BUMP_TOKEN: a fine-grained token on HexGuard-Security/hwdojo with
+# Contents and Pull requests set to Read and write.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy
+  cancel-in-progress: true
+
+jobs:
+  bump:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Check the token
+        env:
+          TOKEN: ${{ secrets.HWDOJO_BUMP_TOKEN }}
+        run: |
+          if [ -z "$TOKEN" ]; then
+            echo "::error::HWDOJO_BUMP_TOKEN is not set, so hwdojo can't be asked to deploy this commit."
+            exit 1
+          fi
+      - uses: actions/checkout@v5
+        with:
+          repository: HexGuard-Security/hwdojo
+          token: ${{ secrets.HWDOJO_BUMP_TOKEN }}
+          path: hwdojo
+      - name: Open the pull request
+        working-directory: hwdojo
+        env:
+          GH_TOKEN: ${{ secrets.HWDOJO_BUMP_TOKEN }}
+          SHA: ${{ github.sha }}
+          SUBJECT: ${{ github.event.head_commit.message }}
+        run: |
+          set -euo pipefail
+          current=$(git rev-parse HEAD:apps/hw101)
+          if [ "$current" = "$SHA" ]; then echo "hwdojo already pins $SHA"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c hw101-deploy
+          git update-index --cacheinfo 160000,"$SHA",apps/hw101
+          short=${SHA:0:8}
+          title="Deploy hw101.me at $short"
+          {
+            echo "Moves apps/hw101 to HexGuard-Security/hw101@$SHA."
+            echo
+            echo "Changes since the pinned ${current:0:8}:"
+            echo "https://github.com/HexGuard-Security/hw101/compare/$current...$SHA"
+            echo
+            echo "Latest: ${SUBJECT%%$'\n'*}"
+          } > ../body.md
+          { echo "$title"; echo; cat ../body.md; } > ../message.txt
+          git commit -q -F ../message.txt
+          git push -f origin hw101-deploy
+          if gh pr view hw101-deploy --json state --jq .state 2>/dev/null | grep -q OPEN; then
+            gh pr edit hw101-deploy --title "$title" --body-file ../body.md
+          else
+            gh pr create --head hw101-deploy --base main --title "$title" --body-file ../body.md
+          fi
+          gh pr merge hw101-deploy --squash --auto || echo "Auto-merge is off in hwdojo: merge the pull request by hand."
