@@ -1,7 +1,7 @@
 ---
 import PageHead from '../components/PageHead.astro';
 import Base from '../layouts/Base.astro';
-import { SITE } from '../data/site';
+import { COC_VERSION, SITE } from '../data/site';
 ---
 <Base title="Code of conduct" description="How we treat each other at HW101: at the villages, on the Discord and on the forum." path="/code-of-conduct">
   <PageHead label="Community" title="Code of conduct" lede="HW101 is for anyone who wants to hack hardware with other people. These rules keep it that way." />
@@ -18,5 +18,6 @@ import { SITE } from '../data/site';
     <h2>If something is wrong</h2>
     <p>At a village, tell any crew member. Online, use the report button where there is one, or write to <a href={`mailto:${SITE.email}`}>{SITE.email}</a>. We read every report and keep the reporter's name to ourselves.</p>
     <p>The crew may remove posts or messages, and ask people to leave a village or the online spaces, for a while or for good.</p>
+    <p class="muted">Version {COC_VERSION}. Joining HW101 means accepting this version.</p>
   </section>
 </Base>

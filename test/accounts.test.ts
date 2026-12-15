@@ -1,8 +1,10 @@
 import { describe, expect, it } from 'vitest';
-import { page, visibleText } from './dist.ts';
+import { existsSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { DIST, page, visibleText } from './dist.ts';
 
 // Accounts on hw101.me (plan 2): sign-in, joining and settings are pages for one person, kept out of search.
-export const ACCOUNT_ROUTES = ['/sign-in'];
+export const ACCOUNT_ROUTES = ['/sign-in', '/join', '/settings'];
 
 describe('account pages', () => {
   it('are kept out of search, with one h1 and a title ending "· HW101"', () => {
@@ -39,5 +41,63 @@ describe('/sign-in', () => {
 
   it('renders the Turnstile box', () => {
     expect(html()).toContain('class="cf-turnstile"');
+  });
+});
+
+describe('/join', () => {
+  const html = () => page('/join');
+
+  it('asks for a handle, the 18+ confirmation and the Code of Conduct', () => {
+    expect(html()).toMatch(/<input[^>]*id="handle"[^>]*pattern="\[a-zA-Z0-9_-\]\{3,24\}"/);
+    expect(html()).toMatch(/<input[^>]*type="checkbox"[^>]*name="adult"[^>]*required/);
+    expect(html()).toMatch(/<input[^>]*type="checkbox"[^>]*name="coc"[^>]*required/);
+    expect(html()).toContain('href="/code-of-conduct"');
+    expect(visibleText(html())).toContain("I'm 18 or over");
+    expect(html()).toContain('class="cf-turnstile"');
+  });
+
+  it('sends the Code of Conduct version the page was built with', () => {
+    const { cocVersion } = JSON.parse(readFileSync(join(DIST, 'community.json'), 'utf8')) as { cocVersion: string };
+    expect(html()).toContain(`data-coc-version="${cocVersion}"`);
+  });
+});
+
+describe('/settings', () => {
+  const html = () => page('/settings');
+
+  it('edits the profile: display name, bio and four links', () => {
+    expect(html()).toMatch(/<input[^>]*id="display-name"[^>]*maxlength="50"/);
+    expect(html()).toMatch(/<textarea[^>]*id="bio"[^>]*maxlength="280"/);
+    expect(html().match(/name="link"/g)).toHaveLength(4);
+  });
+
+  it('leaves HW101 by typing the handle, and points to hwdojo.com to delete the whole account', () => {
+    expect(html()).toContain('data-leave');
+    expect(visibleText(html())).toContain('Leave HW101');
+    expect(html()).toContain('href="https://hwdojo.com/account"');
+  });
+});
+
+describe('what the server needs from the build (ADR 0010 in hwdojo)', () => {
+  it('a page shell with each marker exactly once, in the site\'s own frame', () => {
+    const file = join(DIST, '_shell.html');
+    expect(existsSync(file)).toBe(true);
+    expect(existsSync(join(DIST, 'shell'))).toBe(false);
+    const shell = readFileSync(file, 'utf8');
+    for (const marker of ['<!--hw101:title-->', '<!--hw101:description-->', '<!--hw101:canonical-->', '<!--hw101:main-->']) {
+      expect(shell.split(marker), marker).toHaveLength(2);
+    }
+    expect(shell).toMatch(/<title><!--hw101:title--><\/title>/);
+    expect(shell).toContain('<meta name="description" content="<!--hw101:description-->"');
+    expect(shell).toContain('<link rel="canonical" href="<!--hw101:canonical-->"');
+    expect(shell).toMatch(/<main id="main"><!--hw101:main--><\/main>/);
+    expect(shell).toContain('<meta name="color-scheme" content="dark"');
+    expect(shell).toContain('class="site-header"');
+  });
+
+  it('community.json names the Code of Conduct in force, as shown on its page', () => {
+    const { cocVersion } = JSON.parse(readFileSync(join(DIST, 'community.json'), 'utf8')) as { cocVersion: string };
+    expect(cocVersion).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+    expect(visibleText(page('/code-of-conduct'))).toContain(`Version ${cocVersion}`);
   });
 });

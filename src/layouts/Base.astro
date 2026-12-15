@@ -11,8 +11,14 @@ interface Props {
   path: string;
   /** The 404 and 500 pages: kept out of search, with no canonical URL. */
   noindex?: boolean;
+  /**
+   * The page shell for pages the hwdojo server renders per request (ADR 0010 there): title,
+   * description, canonical and main are markers the server fills in.
+   */
+  shell?: boolean;
 }
-const { title, description, path, noindex = false } = Astro.props;
+const { title, description, path, noindex = false, shell = false } = Astro.props;
+const SHELL_HEAD = '<title><!--hw101:title--></title><meta name="description" content="<!--hw101:description-->"><link rel="canonical" href="<!--hw101:canonical-->">';
 const canonical = `${SITE.url}${path}`;
 const fullTitle = `${title} · HW101`;
 ---
@@ -23,22 +29,26 @@ const fullTitle = `${title} · HW101`;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="dark" />
     <meta name="theme-color" content="#000000" />
-    <title>{fullTitle}</title>
-    <meta name="description" content={description} />
-    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
-    <meta property="og:site_name" content="HW101" />
-    <meta property="og:title" content={fullTitle} />
-    <meta property="og:description" content={description} />
-    {!noindex && <meta property="og:url" content={canonical} />}
+    {shell ? (
+      <Fragment set:html={SHELL_HEAD} />
+    ) : (
+      <>
+        <title>{fullTitle}</title>
+        <meta name="description" content={description} />
+        {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+        <meta property="og:site_name" content="HW101" />
+        <meta property="og:title" content={fullTitle} />
+        <meta property="og:description" content={description} />
+        {!noindex && <meta property="og:url" content={canonical} />}
+      </>
+    )}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin />
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
     <Header path={path} />
-    <main id="main">
-      <slot />
-    </main>
+    {shell ? <main id="main" set:html="<!--hw101:main-->" /> : <main id="main"><slot /></main>}
     <Footer />
   </body>
 </html>
