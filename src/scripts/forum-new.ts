@@ -1,5 +1,6 @@
 /** /forum/new: a Member starts a thread, then lands on it. Others are sent to sign in or join first. */
 import { forumMessage } from '../data/forum';
+import { addImage } from './add-image.ts';
 import { postJson, whoIsHere } from './api.ts';
 
 const form = document.querySelector<HTMLFormElement>('form[data-new-thread]');
@@ -13,6 +14,9 @@ const say = (text: string) => {
 const wanted = new URLSearchParams(location.search).get('category');
 const select = field<HTMLSelectElement>('category');
 if (select && wanted && [...select.options].some((o) => o.value === wanted)) select.value = wanted;
+
+const postBox = field<HTMLTextAreaElement>('body');
+if (postBox) postBox.after(addImage(postBox));
 
 async function start() {
   const who = await whoIsHere();

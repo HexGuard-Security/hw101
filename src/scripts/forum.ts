@@ -4,6 +4,7 @@
  * on everyone else's. Nothing is built from HTML strings.
  */
 import { FORUM_MESSAGES, forumMessage } from '../data/forum';
+import { addImage } from './add-image.ts';
 import { fresh, getJson, patchJson, postJson, whoIsHere, withoutFresh } from './api.ts';
 
 const el = <K extends keyof HTMLElementTagNameMap>(tag: K, props: Record<string, unknown> = {}, ...children: (Node | string)[]): HTMLElementTagNameMap[K] => {
@@ -38,6 +39,7 @@ function composer(opts: { label: string; submit: string; body?: string; title?: 
     ...(titleInput ? [el('label', { htmlFor: titleInput.id, textContent: 'Title' }), titleInput] : []),
     el('label', { htmlFor: textarea.id, textContent: opts.label }),
     textarea,
+    addImage(textarea),
     el('p', { className: 'hint', textContent: 'Markdown works: **bold**, `code`, ``` for code blocks, [links](https://…).' }),
     status,
     button,
