@@ -44,6 +44,8 @@ describe('the rest of the site', () => {
     expect(visibleText(page('/code-of-conduct'))).toContain('Report');
     const privacy = visibleText(page('/privacy'));
     for (const words of ['forum', 'report', 'moderator']) expect(privacy.toLowerCase(), words).toContain(words);
+    expect(privacy).toContain('titles of threads you started stay');
+    expect(page('/privacy')).toContain('href="https://hwdojo.com/legal/privacy"');
   });
 });
 
