@@ -3,10 +3,15 @@
  * the HTML is the same for everyone (ADR 0010 in hwdojo). Once the server says who is here, it becomes
  * "Join" for someone signed in who hasn't joined, or the Member's @handle and Settings.
  */
-import { whoIsHere } from './api.ts';
+import { isCurrent, whoIsHere } from './api.ts';
 
 const slot = document.querySelector<HTMLElement>('[data-account]');
 const link = (href: string, text: string) => Object.assign(document.createElement('a'), { href, textContent: text });
+
+// Pages the server renders share one shell, whose navigation can't know where it is.
+for (const a of document.querySelectorAll<HTMLAnchorElement>('nav[aria-label="Main"] a')) {
+  if (isCurrent(a.pathname, location.pathname)) a.setAttribute('aria-current', 'page');
+}
 
 if (slot) {
   const here = await whoIsHere();

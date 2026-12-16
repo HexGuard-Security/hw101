@@ -41,6 +41,34 @@ export function safeNext(value: string | null): string {
   }
 }
 
+/** Why a sign-in came back with an error. The server adds its own `error` after the one the page asked for. */
+export function signInError(search: string): 'disabled' | 'oauth' | null {
+  const errors = new URLSearchParams(search).getAll('error');
+  if (errors.length === 0) return null;
+  return errors.includes('BANNED_USER') ? 'disabled' : 'oauth';
+}
+
+const FRESH = 'fresh';
+const pathOf = (url: URL) => `${url.pathname}${url.search}${url.hash}`;
+
+/** The same address with a one-off query, so no cached copy can stand in for what was just written. */
+export function fresh(path: string, stamp = Date.now()): string {
+  const url = new URL(path, 'https://here.invalid');
+  url.searchParams.set(FRESH, String(stamp));
+  return pathOf(url);
+}
+
+/** The address without that query, for the address bar; null when it isn't there. */
+export function withoutFresh(path: string): string | null {
+  const url = new URL(path, 'https://here.invalid');
+  if (!url.searchParams.has(FRESH)) return null;
+  url.searchParams.delete(FRESH);
+  return pathOf(url);
+}
+
+/** Whether a page is in the section a navigation link leads to. */
+export const isCurrent = (href: string, path: string) => path === href || path.startsWith(`${href}/`);
+
 export interface Member {
   handle: string;
   displayName: string;

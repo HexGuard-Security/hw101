@@ -4,7 +4,7 @@
  * on everyone else's. Nothing is built from HTML strings.
  */
 import { FORUM_MESSAGES, forumMessage } from '../data/forum';
-import { getJson, patchJson, postJson, whoIsHere } from './api.ts';
+import { fresh, getJson, patchJson, postJson, whoIsHere, withoutFresh } from './api.ts';
 
 const el = <K extends keyof HTMLElementTagNameMap>(tag: K, props: Record<string, unknown> = {}, ...children: (Node | string)[]): HTMLElementTagNameMap[K] => {
   const node = document.createElement(tag);
@@ -12,6 +12,9 @@ const el = <K extends keyof HTMLElementTagNameMap>(tag: K, props: Record<string,
   node.append(...children);
   return node;
 };
+// Back from posting or editing (see goTo): the plain address again.
+const plain = withoutFresh(location.pathname + location.search + location.hash);
+if (plain) history.replaceState(history.state, '', plain);
 const here = encodeURIComponent(location.pathname + location.search);
 
 interface Mine {
@@ -42,14 +45,10 @@ function composer(opts: { label: string; submit: string; body?: string; title?: 
   return { form, textarea, titleInput, status, button };
 }
 
-/** Reloads the page at a post (the server renders it fresh). */
-function goTo(url: string) {
-  const target = new URL(url, location.origin);
-  if (target.pathname === location.pathname && target.search === location.search) {
-    location.hash = target.hash;
-    location.reload();
-  } else location.assign(target.toString());
-}
+/** Loads a page of the forum as it is now: pages are cached for half a minute, and this one just changed. */
+const goTo = (path: string) => location.replace(fresh(path));
+/** This page again, at a post. */
+const reloadAt = (postId: number) => goTo(`${location.pathname}${location.search}#post-${postId}`);
 
 function replyBox(slot: HTMLElement, threadId: string) {
   const box = composer({ label: 'Your reply', submit: 'Post reply', id: 'reply' });
@@ -84,7 +83,7 @@ function ownTools(post: HTMLElement, mine: Mine) {
         box.button.disabled = false;
         if (res.ok) {
           // A new title gives the thread a new address: the server redirects there.
-          location.reload();
+          reloadAt(mine.id);
           return;
         }
         box.status.textContent = forumMessage(res.body);
@@ -103,7 +102,7 @@ function ownTools(post: HTMLElement, mine: Mine) {
       return;
     }
     const res = await fetch(`/api/community/forum/posts/${mine.id}`, { method: 'DELETE', credentials: 'same-origin' }).catch(() => null);
-    if (res?.ok) location.reload();
+    if (res?.ok) reloadAt(mine.id);
     else remove.textContent = FORUM_MESSAGES.GENERIC!;
   });
   tools.append(remove);
@@ -166,16 +165,17 @@ async function start() {
   const threadId = article.dataset.thread ?? '';
   const slot = article.querySelector<HTMLElement>('[data-reply-slot]');
   const who = await whoIsHere();
-  if (!who || !slot) return;
+  if (!who) return;
   if (who.kind === 'signed-out') {
-    slot.replaceChildren(el('p', {}, el('a', { className: 'button primary', href: `/sign-in?next=${here}`, textContent: 'Sign in to reply' }), ' Anyone can read; members can post.'));
+    slot?.replaceChildren(el('p', {}, el('a', { className: 'button primary', href: `/sign-in?next=${here}`, textContent: 'Sign in to reply' }), ' Anyone can read; members can post.'));
     return;
   }
   if (!who.member) {
-    slot.replaceChildren(el('p', {}, el('a', { className: 'button primary', href: `/join?next=${here}`, textContent: 'Join HW101 to reply' })));
+    slot?.replaceChildren(el('p', {}, el('a', { className: 'button primary', href: `/join?next=${here}`, textContent: 'Join HW101 to reply' })));
     return;
   }
-  if (!article.hasAttribute('data-locked')) replyBox(slot, threadId);
+  // A hidden thread has no slot: nobody can reply to it, but its Members can still delete their posts.
+  if (slot && !article.hasAttribute('data-locked')) replyBox(slot, threadId);
   const mine = await getJson<{ posts: Mine[] }>(`/api/community/forum/mine?thread=${threadId}`);
   const own = new Map((mine.ok ? mine.body.posts : []).map((p) => [String(p.id), p]));
   const report = reportDialog();
