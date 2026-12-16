@@ -19,7 +19,7 @@ export const FORUM_MESSAGES: Record<string, string> = {
   NOT_FOUND: 'That post or thread is gone.',
   NOT_YOURS: 'You can only change your own posts.',
   EDIT_WINDOW_CLOSED: 'Posts can be edited for 24 hours after posting.',
-  HIDDEN: 'A moderator hid this post, so it can’t be edited.',
+  HIDDEN: 'A moderator hid this, so it can’t be edited or answered.',
   ALREADY_REPORTED: 'You’ve already reported this post. The moderators will look at it.',
   OWN_POST: 'You can’t report your own post.',
   NOT_MEMBER: 'Join HW101 to post.',

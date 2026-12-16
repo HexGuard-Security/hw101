@@ -2,7 +2,7 @@
  * /sign-in: an emailed code, Google or GitHub (whichever the server offers), then two-step sign-in
  * when the account has it. Afterwards a Member goes back to where they were, and anyone else to /join.
  */
-import { getJson, postJson, safeNext, signOut, whoIsHere } from './api.ts';
+import { getJson, postJson, safeNext, signInError, signOut, whoIsHere } from './api.ts';
 
 const MESSAGES = {
   working: 'One moment…',
@@ -55,7 +55,8 @@ async function twoStepPending(): Promise<boolean> {
 }
 
 async function start() {
-  if (params.get('error')) say(params.get('error') === 'banned' ? MESSAGES.disabled : MESSAGES.oauth);
+  const failed = signInError(location.search);
+  if (failed) say(MESSAGES[failed]);
   const options = await getJson<{ providers: string[] }>('/api/community/sign-in-options');
   for (const button of document.querySelectorAll<HTMLButtonElement>('[data-provider]')) button.hidden = !(options.ok && options.body.providers.includes(button.dataset.provider ?? ''));
   if (await twoStepPending()) {
