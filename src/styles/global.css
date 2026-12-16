@@ -114,3 +114,8 @@ a:hover {
     transition: none !important;
   }
 }
+/* A <button> keeps the browser's grey unless told otherwise. */
+button.button:not(.primary) {
+  background: transparent;
+  color: var(--hg-bone);
+}
