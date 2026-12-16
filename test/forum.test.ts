@@ -11,6 +11,8 @@ describe('the shell the server renders forum pages into', () => {
   it('loads the forum\'s styles and script, from this site only', () => {
     expect(css()).toContain('.forum-thread');
     expect(css()).toContain('.post-body');
+    expect(css()).toMatch(/\.post-body img\s*\{[^}]*max-width:\s*100%/);
+    expect(css()).toContain('.badge-winner');
     const scripts = shell().match(/<script\b[^>]*src="([^"]+)"/g) ?? [];
     expect(scripts.length).toBeGreaterThan(0);
     for (const tag of scripts) expect(tag).toMatch(/src="\/_astro\//);

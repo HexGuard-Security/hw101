@@ -1,9 +1,10 @@
-/** /settings: the Member's profile (display name, bio, links), leaving HW101 and signing out. */
-import { type Member, patchJson, postJson, signOut, whoIsHere } from './api.ts';
+/** /settings: the Member's profile (display name, bio, links), which emails they get, leaving HW101 and signing out. */
+import { type OwnMember, patchJson, postJson, signOut, whoIsHere } from './api.ts';
 
 const MESSAGES = {
   saving: 'Saving…',
   saved: 'Saved. Your profile shows it now.',
+  emailsSaved: 'Saved.',
   fields: 'Please check the highlighted fields. Links must start with https://.',
   tooMany: 'Too many changes for now. Please try again in an hour.',
   wrongHandle: 'That isn’t your handle. Type it exactly to leave.',
@@ -12,6 +13,8 @@ const MESSAGES = {
 
 const status = document.querySelector<HTMLElement>('[data-status]');
 const profile = document.querySelector<HTMLFormElement>('form[data-profile]');
+const emails = document.querySelector<HTMLFormElement>('form[data-emails]');
+const emailsStatus = document.querySelector<HTMLElement>('[data-emails-status]');
 const leave = document.querySelector<HTMLFormElement>('form[data-leave]');
 const displayName = document.querySelector<HTMLInputElement>('#display-name');
 const bio = document.querySelector<HTMLTextAreaElement>('#bio');
@@ -24,7 +27,16 @@ const enable = (form: HTMLFormElement | null, on: boolean) => {
   for (const b of form?.querySelectorAll('button') ?? []) b.disabled = !on;
 };
 
-function fill(member: Member) {
+const emailBox = (name: 'notifyReplies' | 'digest') => emails?.querySelector<HTMLInputElement>(`[name="${name}"]`);
+
+function fillEmails(member: OwnMember) {
+  for (const name of ['notifyReplies', 'digest'] as const) {
+    const box = emailBox(name);
+    if (box) box.checked = member[name];
+  }
+}
+
+function fill(member: OwnMember) {
   if (displayName) displayName.value = member.displayName;
   if (bio) bio.value = member.bio;
   if (count) count.textContent = String(member.bio.length);
@@ -43,7 +55,9 @@ async function start() {
   if (here.kind === 'signed-out') return location.replace('/sign-in?next=%2Fsettings');
   if (!here.member) return location.replace('/join?next=%2Fsettings');
   fill(here.member);
+  fillEmails(here.member);
   enable(profile, true);
+  enable(emails, true);
   enable(leave, true);
 }
 
@@ -52,7 +66,7 @@ profile?.addEventListener('submit', async (event) => {
   for (const el of profile.querySelectorAll('[aria-invalid]')) el.removeAttribute('aria-invalid');
   enable(profile, false);
   say(MESSAGES.saving);
-  const res = await patchJson<Member>('/api/community/me', {
+  const res = await patchJson<OwnMember>('/api/community/me', {
     displayName: displayName?.value ?? '',
     bio: bio?.value ?? '',
     links: links.map((l) => l.value.trim()).filter(Boolean),
@@ -70,6 +84,19 @@ profile?.addEventListener('submit', async (event) => {
     return say(MESSAGES.fields);
   }
   say(res.status === 429 ? MESSAGES.tooMany : MESSAGES.generic);
+});
+
+emails?.addEventListener('submit', async (event) => {
+  event.preventDefault();
+  const tell = (text: string) => {
+    if (emailsStatus) emailsStatus.textContent = text;
+  };
+  enable(emails, false);
+  tell(MESSAGES.saving);
+  const res = await patchJson<OwnMember>('/api/community/me', { notifyReplies: emailBox('notifyReplies')?.checked ?? true, digest: emailBox('digest')?.checked ?? false });
+  enable(emails, true);
+  if (res.ok) fillEmails(res.body);
+  tell(res.ok ? MESSAGES.emailsSaved : res.status === 429 ? MESSAGES.tooMany : MESSAGES.generic);
 });
 
 leave?.addEventListener('submit', async (event) => {

@@ -192,6 +192,56 @@
   border: 1px solid var(--hg-line);
   padding: 0.35rem 0.6rem;
 }
+.post-body img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border: 1px solid var(--hg-line);
+}
+/* Village badges: by a name on a post, and on the profile. */
+.badges {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 0;
+  margin: 1rem 0;
+}
+.badge {
+  display: inline-block;
+  font-family: var(--hg-font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  color: var(--hg-bone);
+  border: 1px solid var(--hg-stone-dark);
+  padding: 0.1rem 0.5rem;
+}
+.badge a {
+  color: inherit;
+}
+.badge-winner {
+  border-color: var(--hg-signal);
+  color: var(--hg-signal);
+}
+.add-image {
+  display: grid;
+  gap: 0.5rem;
+  justify-items: start;
+}
+.add-image-details {
+  display: grid;
+  gap: 0.5rem;
+  justify-items: start;
+  inline-size: 100%;
+  padding: 1rem;
+  border: 1px solid var(--hg-line);
+}
+.add-image-details input {
+  inline-size: 100%;
+}
+.add-image [hidden] {
+  display: none !important;
+}
 .post-gone {
   color: var(--hg-stone-light);
   font-style: italic;

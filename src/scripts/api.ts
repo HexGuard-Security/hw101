@@ -77,12 +77,18 @@ export interface Member {
   joinedAt: string;
 }
 
+/** The signed-in Member's own view: which emails they get, too. */
+export interface OwnMember extends Member {
+  notifyReplies: boolean;
+  digest: boolean;
+}
+
 /** Who is here: signed out, signed in but not a Member yet, or a Member. Null when the server can't say. */
-export async function whoIsHere(): Promise<{ kind: 'signed-out' } | { kind: 'signed-in'; member: Member | null } | null> {
+export async function whoIsHere(): Promise<{ kind: 'signed-out' } | { kind: 'signed-in'; member: OwnMember | null } | null> {
   const session = await getJson<{ user?: { id: string } } | null>('/api/auth/get-session');
   if (!session.ok) return null;
   if (!session.body || !(session.body as { user?: unknown }).user) return { kind: 'signed-out' };
-  const me = await getJson<{ member: Member | null }>('/api/community/me');
+  const me = await getJson<{ member: OwnMember | null }>('/api/community/me');
   return me.ok ? { kind: 'signed-in', member: me.body.member } : null;
 }
 

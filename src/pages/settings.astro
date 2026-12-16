@@ -23,6 +23,16 @@ import '../styles/forms.css';
       </form>
     </div>
 
+    <div class="panel form-panel emails">
+      <h2 class="display">Emails</h2>
+      <p class="status" role="status" aria-live="polite" data-emails-status></p>
+      <form data-emails novalidate>
+        <label class="check"><input type="checkbox" name="notifyReplies" /> <span>Someone replies in a thread I posted in <span class="muted">(at most one an hour for each thread)</span></span></label>
+        <label class="check"><input type="checkbox" name="digest" /> <span>The weekly digest: new threads, every Monday</span></label>
+        <button class="button primary" type="submit" disabled>Save</button>
+      </form>
+    </div>
+
     <div class="panel form-panel leave">
       <h2 class="display">Leave HW101</h2>
       <p class="muted">Leaving removes your profile and handle. Your account stays, so you can still sign in here and on hwdojo.com, and join again later with a new handle.</p>
@@ -40,10 +50,12 @@ import '../styles/forms.css';
   import '../scripts/settings.ts';
 </script>
 <style>
+  .emails,
   .leave {
     margin-top: 2rem;
     border-top-color: var(--hg-line);
   }
+  .emails h2,
   .leave h2 {
     font-size: 1.75rem;
     margin: 0 0 0.5rem;

@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { forumMessage } from '../src/data/forum.ts';
 import { fresh, isCurrent, safeNext, signInError, withoutFresh } from '../src/scripts/api.ts';
+import { imageMarkdown, insertBlock } from '../src/scripts/add-image.ts';
 
 describe('safeNext', () => {
   it('follows only paths on this site', () => {
@@ -39,6 +40,26 @@ describe('isCurrent', () => {
   it('marks the section a page is in', () => {
     for (const path of ['/forum', '/forum/help', '/forum/t/1-x']) expect(isCurrent('/forum', path), path).toBe(true);
     for (const path of ['/', '/forums', '/u/forum']) expect(isCurrent('/forum', path), path).toBe(false);
+  });
+});
+
+describe('imageMarkdown', () => {
+  it('puts the description and address together, whatever is typed', () => {
+    expect(imageMarkdown(' The UART pads ', '/forum/images/a.webp')).toBe('![The UART pads](/forum/images/a.webp)');
+    expect(imageMarkdown('pin [3]\\ of\n`U1` ![x](y)', '/forum/images/a.webp')).toBe('![pin 3 of U1 !x(y)](/forum/images/a.webp)');
+  });
+
+  it('goes where the cursor is, on lines of its own', () => {
+    expect(insertBlock('before after', 7, 'X')).toEqual({ text: 'before \n\nX\n\nafter', cursor: 12 });
+    expect(insertBlock('', 0, 'X')).toEqual({ text: 'X\n\n', cursor: 3 });
+    expect(insertBlock('line\n\n', 6, 'X')).toEqual({ text: 'line\n\nX\n\n', cursor: 9 });
+  });
+});
+
+describe('refusals about images', () => {
+  it('have words of their own', () => {
+    const generic = forumMessage({ code: 'NOPE' });
+    for (const code of ['TOO_MANY_IMAGES', 'NEW_MEMBER', 'BAD_IMAGE', 'TOO_LARGE', 'TOO_MANY_UPLOADS']) expect(forumMessage({ code }), code).not.toBe(generic);
   });
 });
 

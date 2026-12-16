@@ -4,7 +4,7 @@ import { join } from 'node:path';
 import { DIST, page, visibleText } from './dist.ts';
 
 // Accounts on hw101.me (plan 2): sign-in, joining and settings are pages for one person, kept out of search.
-export const ACCOUNT_ROUTES = ['/sign-in', '/join', '/settings'];
+export const ACCOUNT_ROUTES = ['/sign-in', '/join', '/settings', '/email-preferences'];
 
 describe('account pages', () => {
   it('are kept out of search, with one h1 and a title ending "· HW101"', () => {
@@ -78,6 +78,23 @@ describe('/settings', () => {
   });
 });
 
+describe('emails', () => {
+  it('/settings has a switch for emails about replies and one for the weekly digest, saying what each is', () => {
+    const html = page('/settings');
+    expect(html).toMatch(/<form[^>]*data-emails/);
+    for (const name of ['notifyReplies', 'digest']) expect(html).toMatch(new RegExp(`<input[^>]*type="checkbox"[^>]*name="${name}"`));
+    const text = visibleText(html);
+    expect(text).toContain('at most one an hour for each thread');
+    expect(text).toContain('every Monday');
+  });
+
+  it('/email-preferences changes nothing until its button is pressed', () => {
+    const html = page('/email-preferences');
+    expect(html).toMatch(/<button[^>]*data-turn-off[^>]*hidden/);
+    expect(html).toContain('href="/settings"');
+  });
+});
+
 describe('what the server needs from the build (ADR 0010 in hwdojo)', () => {
   it('a page shell with each marker exactly once, in the site\'s own frame', () => {
     const file = join(DIST, '_shell.html');
@@ -100,6 +117,12 @@ describe('what the server needs from the build (ADR 0010 in hwdojo)', () => {
     expect(cocVersion).toMatch(/^\d{4}-\d{2}-\d{2}$/);
     expect(visibleText(page('/code-of-conduct'))).toContain(`Version ${cocVersion}`);
   });
+
+  it('community.json names every village, for badges, as its page is addressed', () => {
+    const { villages } = JSON.parse(readFileSync(join(DIST, 'community.json'), 'utf8')) as { villages: { slug: string; name: string }[] };
+    expect(villages).toEqual([{ slug: 'seasides-2026', name: 'Seasides 2026' }, { slug: 'seasides-2025', name: 'Seasides 2025' }]);
+    for (const v of villages) expect(page(`/villages/${v.slug}`)).toContain('<h1');
+  });
 });
 
 describe('who is signed in, in the header', () => {
@@ -117,5 +140,6 @@ describe('/privacy', () => {
     const text = visibleText(page('/privacy'));
     for (const words of ['handle', '18 or over', 'Code of Conduct', 'Leave HW101', 'hwdojo.com/account', 'email address']) expect(text, words).toContain(words);
     expect(text).toContain('never shown');
+    for (const words of ['weekly digest', 'without signing in', 'village badges', 'where a photo was taken', 'within 30 days']) expect(text, words).toContain(words);
   });
 });
