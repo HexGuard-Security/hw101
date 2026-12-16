@@ -15,6 +15,7 @@ export const SOCIALS = [
 ] as const;
 
 export const NAV = [
+  { href: '/forum', label: 'Forum' },
   { href: '/villages', label: 'Villages' },
   { href: '/talks', label: 'Talks' },
   { href: '/news', label: 'News' },

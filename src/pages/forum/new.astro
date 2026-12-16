@@ -1,0 +1,49 @@
+---
+import Base from '../../layouts/Base.astro';
+import { FORUM_CATEGORIES } from '../../data/forum';
+import '../../styles/forms.css';
+import '../../styles/forum.css';
+---
+<Base title="Start a thread" description="Start a thread on the HW101 forum." path="/forum/new" noindex>
+  <section class="wrap account-page">
+    <div class="panel form-panel new-thread">
+      <p class="label"><a href="/forum">Forum</a></p>
+      <h1 class="display">Start a thread</h1>
+      <p class="muted">Say what you’re working on and what you tried. Good titles get answers.</p>
+      <p class="status" role="status" aria-live="polite" data-status></p>
+      <form data-new-thread novalidate>
+        <label for="thread-category">Category</label>
+        <select id="thread-category" name="category" required>
+          {FORUM_CATEGORIES.map((c) => <option value={c.slug}>{c.name}</option>)}
+        </select>
+        <label for="thread-title">Title</label>
+        <input id="thread-title" name="title" required minlength="8" maxlength="140" autocomplete="off" />
+        <label for="thread-body">Post</label>
+        <textarea id="thread-body" name="body" rows="12" required maxlength="20000"></textarea>
+        <p class="hint muted">Markdown works: **bold**, `code`, three backticks for a code block, [links](https://…). Follow the <a href="/code-of-conduct">Code of Conduct</a>.</p>
+        <button class="button primary" type="submit" disabled>Start the thread</button>
+      </form>
+    </div>
+  </section>
+</Base>
+<script>
+  import '../../scripts/forum-new.ts';
+</script>
+<style>
+  .new-thread {
+    max-width: 48rem;
+  }
+  select,
+  textarea {
+    font: inherit;
+    color: var(--hg-bone);
+    background: var(--hg-void);
+    border: 1px solid var(--hg-stone-dark);
+    padding: 0.7rem 0.8rem;
+    width: 100%;
+  }
+  textarea {
+    font-family: var(--hg-font-mono);
+    font-size: 0.9375rem;
+  }
+</style>
