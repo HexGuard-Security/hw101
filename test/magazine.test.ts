@@ -33,7 +33,13 @@ describe('January magazine publication', () => {
     expect(nav(path)).toMatch(/href="\/silicon-breach"[^>]*aria-current="location"/);
     const home = mainOf(page(magazine));
     expect(home).toContain(`href="${path}"`);
-    expect(visibleText(home)).toContain('Hardware Security Monthly');
+    const introduction = visibleText(home.split('id="latest"')[0]);
+    expect(introduction).toContain('Hardware Security Monthly');
+    expect(introduction).toContain('Silicon Breach is HexGuard’s monthly magazine');
+    expect(introduction).toContain('Reader challenge');
+    expect(introduction).not.toContain('January 2027');
+    expect(home).toContain('href="#latest"');
+    expect(home).toContain('id="latest"');
     expect(visibleText(home)).toContain('What travels with a photo?');
     expect(visibleText(home)).not.toContain('Previous issues');
   });
