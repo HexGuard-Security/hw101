@@ -19,13 +19,15 @@ Open a pull request against `main`. CI runs the same checks.
 
 ## January 2027 magazine
 
-The home page promotion, cover and public preview at `/magazine/2027-01` are off by default. To see them locally or test both builds, run these commands in this repository.
+The main navigation and footer link to the magazine home at `/silicon-breach`. The magazine home, navigation links, home page promotion, cover and issue preview at `/magazine/2027-01` are off by default. To see them locally or test both builds, run these commands in this repository.
 
 ```sh
 pnpm test
 HW101_JANUARY_2027_ENABLED=true pnpm test
 HW101_JANUARY_2027_ENABLED=true pnpm exec astro dev
 ```
+
+Keep the magazine home address stable. Add each new edition to the front of `issues` in `src/data/magazine.ts` once its issue page, cover and access terms are ready. Earlier editions move into the archive on the same page.
 
 Astro alone shows the guest view. On HW101, registration and sign-in return to the issue. A signed-in visitor who has yet to join chooses a handle first. Members see the PDF and reader kit links without a payment step.
 

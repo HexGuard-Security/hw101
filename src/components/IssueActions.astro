@@ -1,0 +1,60 @@
+---
+import { issueActions } from '../lib/issue-actions';
+
+interface Props {
+  path: string;
+  landing?: boolean;
+}
+const { path, landing = false } = Astro.props;
+const { primary, secondary } = issueActions(null, path, landing);
+---
+<div class:list={['access', { landing }]} data-issue={path} data-landing={String(landing)}>
+  <a class="button primary" href={primary.href}>{primary.text}</a>
+  {secondary && <a class="more" href={secondary.href}>{secondary.text}</a>}
+</div>
+<script>
+  import { issueActions } from '../lib/issue-actions';
+  import { initialVisitor } from '../scripts/initial-visitor';
+
+  const access = document.querySelector<HTMLElement>('[data-issue]');
+  if (access?.dataset.issue) {
+    const { primary, secondary } = issueActions(await initialVisitor, access.dataset.issue, access.dataset.landing === 'true');
+    const [action, more] = access.querySelectorAll('a');
+    if (action) Object.assign(action, { href: primary.href, textContent: primary.text });
+    if (more && secondary) Object.assign(more, { href: secondary.href, textContent: secondary.text });
+    else more?.remove();
+  }
+</script>
+<style>
+  .access {
+    grid-area: access;
+    align-self: start;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.8rem 1.25rem;
+  }
+  .button.primary {
+    background: var(--lime);
+    border-color: var(--lime);
+    letter-spacing: 0.06em;
+    justify-content: center;
+    text-align: center;
+    font-size: 0.8rem;
+    padding: 0.8em 1em;
+  }
+  .button.primary:hover {
+    background: var(--hg-bone);
+    border-color: var(--hg-bone);
+  }
+  .more {
+    text-decoration-color: var(--lime);
+    font-size: 0.91rem;
+  }
+  .more:hover { color: var(--lime); }
+  .landing .button { font-size: 0.9rem; }
+  @media (max-width: 35rem) {
+    .access { gap: 0.75rem; justify-content: center; }
+    .button { width: 100%; }
+  }
+</style>

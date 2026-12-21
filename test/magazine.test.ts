@@ -3,8 +3,9 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { issueActions } from '../src/lib/issue-actions';
 import { safeNext } from '../src/scripts/api';
-import { DIST, files, mainOf, page, visibleText } from './dist';
+import { DIST, files, mainOf, page, ROUTES, visibleText } from './dist';
 
+const magazine = '/silicon-breach';
 const path = '/magazine/2027-01';
 const enabled = process.env.HW101_JANUARY_2027_ENABLED === 'true';
 const member = { handle: 'ada', displayName: 'Ada', bio: '', links: [], joinedAt: '2027-01-01', notifyReplies: false, digest: false };
@@ -16,13 +17,31 @@ describe('January magazine publication', () => {
 
   it.skipIf(enabled)('omits the issue, cover and promotion by default', () => {
     expect(files().filter((f) => f.startsWith('magazine/'))).toEqual([]);
+    expect(files()).not.toContain('silicon-breach/index.html');
     expect(mainOf(page('/'))).not.toContain(path);
+    for (const route of ROUTES) expect(page(route)).not.toContain(magazine);
+  });
+
+  it.runIf(enabled)('links the magazine home throughout the site and highlights the current section', () => {
+    const nav = (url: string) => page(url).match(/<nav aria-label="Main"[^>]*>[\s\S]*?<\/nav>/)?.[0] ?? '';
+    for (const url of ROUTES) {
+      expect(nav(url), url).toMatch(/<a [^>]*href="\/silicon-breach"[^>]*>Silicon Breach<\/a>/);
+      const footer = page(url).match(/<nav aria-label="Footer"[^>]*>[\s\S]*?<\/nav>/)?.[0] ?? '';
+      expect(footer, url).toContain('href="/silicon-breach"');
+    }
+    expect(nav(magazine)).toMatch(/href="\/silicon-breach"[^>]*aria-current="page"/);
+    expect(nav(path)).toMatch(/href="\/silicon-breach"[^>]*aria-current="location"/);
+    const home = mainOf(page(magazine));
+    expect(home).toContain(`href="${path}"`);
+    expect(visibleText(home)).toContain('Hardware Security Monthly');
+    expect(visibleText(home)).toContain('What travels with a photo?');
+    expect(visibleText(home)).not.toContain('Previous issues');
   });
 
   it.runIf(enabled)('publishes a public teaser and cover with one path back from registration', () => {
     expect(statSync(join(DIST, path, 'cover.webp')).size).toBeLessThan(400 * 1024);
     expect(mainOf(page('/'))).toContain(`href="${path}"`);
-    for (const url of ['/', path]) {
+    for (const url of ['/', magazine, path]) {
       const html = mainOf(page(url));
       expect(html).toContain(`src="${path}/cover.webp"`);
       expect(html).toContain('href="/sign-in?next=%2Fmagazine%2F2027-01"');

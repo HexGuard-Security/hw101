@@ -1,20 +1,24 @@
 ---
 import { NAV } from '../data/site';
+import { januaryEnabled, publicationPath } from '../data/magazine';
 import Wordmark from './Wordmark.astro';
 
 interface Props {
   path: string;
 }
 const { path } = Astro.props;
-const current = (href: string) => path === href || path.startsWith(`${href}/`);
+function current(href: string) {
+  if (path === href || path.startsWith(`${href}/`)) return 'page';
+  if (href === publicationPath && path.startsWith('/magazine/')) return 'location';
+}
 ---
-<header class="site-header">
+<header class="site-header" data-magazine={januaryEnabled || undefined}>
   <div class="wrap bar">
     <Wordmark />
     <nav aria-label="Main">
       <ul>
         {NAV.map((item) => (
-          <li><a href={item.href} aria-current={current(item.href) ? 'page' : undefined}>{item.label}</a></li>
+          <li><a href={item.href} class:list={{ magazine: item.href === publicationPath }} aria-current={current(item.href)}>{item.label}</a></li>
         ))}
       </ul>
     </nav>
@@ -74,5 +78,32 @@ const current = (href: string) => path === href || path.startsWith(`${href}/`);
   }
   .account :global(a:hover) {
     border-color: var(--hg-signal);
+  }
+  .magazine {
+    color: #deff1c;
+    border-bottom: 2px solid currentColor;
+    padding-block: 0.32rem;
+  }
+  .magazine:hover, .magazine[aria-current] {
+    background: #deff1c;
+    color: var(--hg-void);
+    border-color: #deff1c;
+    box-shadow: 5px 0 #deff1c, -5px 0 #deff1c;
+  }
+  @media (max-width: 67rem) {
+    [data-magazine] .bar { gap: 0.75rem 1rem; }
+    [data-magazine] nav { order: 1; flex-basis: 100%; }
+    [data-magazine] ul { gap: 0.5rem 1.2rem; }
+    [data-magazine] .account { min-width: 0; max-width: calc(100% - 6rem); }
+    [data-magazine] .account :global(a:first-child) {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+  }
+  @media (max-width: 35rem) {
+    [data-magazine] ul { gap: 0.5rem 1rem; }
+    [data-magazine] a { font-size: 0.75rem; letter-spacing: 0.07em; }
+    [data-magazine] .account { gap: 0.5rem; }
   }
 </style>
