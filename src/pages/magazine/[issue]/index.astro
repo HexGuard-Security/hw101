@@ -1,4 +1,5 @@
 ---
+import Reader from '../../../components/Reader.astro';
 import Magazine from '../../../components/Magazine.astro';
 import { issuePath, issuePaths } from '../../../data/magazine';
 import Base from '../../../layouts/Base.astro';
@@ -13,11 +14,12 @@ const stories = [
 ---
 <Base
   title="Silicon Breach · January 2027"
-  description="Can your webcam lie to you? Read the first 96-page issue of Silicon Breach, free for all HW101 members. Includes the January challenge and reader kit."
+  description="Can your webcam lie to you? Read the first 96-page issue of Silicon Breach, free for all HW101 members. Read online in single pages or spreads."
   path={issuePath}
 >
   <div class="wrap">
     <Magazine landing />
+    <Reader stories={stories} />
     <section class="stories" aria-labelledby="inside">
       <h2 class="label" id="inside">Also in this issue</h2>
       <ol>

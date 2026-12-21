@@ -21,7 +21,7 @@ export function issueActions(here: Visitor, path: string, landing: boolean) {
   if (!landing) return { primary: { text: 'Read the full issue →', href: path }, secondary: null };
   const api = `/api/community${path}`;
   return {
-    primary: { text: 'Download issue (PDF)', href: `${api}/issue.pdf` },
-    secondary: { text: 'Reader kit (ZIP)', href: `${api}/reader-kit.zip` },
+    primary: { text: 'Read online →', href: '#reader' },
+    secondary: { text: 'Download issue (PDF)', href: `${api}/issue.pdf` },
   };
 }

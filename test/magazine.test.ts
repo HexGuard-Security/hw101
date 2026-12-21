@@ -69,11 +69,11 @@ describe('magazine links', () => {
     }
   });
 
-  it('takes members from the home page to both authenticated downloads without another signup', () => {
+  it('takes members from the home page to the reader and protected PDF without another signup', () => {
     const reader = { kind: 'signed-in', member } as const;
     expect(issueActions(reader, path, false).primary.href).toBe(path);
     const actions = issueActions(reader, path, true);
-    expect(actions.primary.href).toBe('/api/community/magazine/2027-01/issue.pdf');
-    expect(actions.secondary?.href).toBe('/api/community/magazine/2027-01/reader-kit.zip');
+    expect(actions.primary.href).toBe('#reader');
+    expect(actions.secondary?.href).toBe('/api/community/magazine/2027-01/issue.pdf');
   });
 });
