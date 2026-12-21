@@ -1,0 +1,56 @@
+---
+import Magazine from '../../../components/Magazine.astro';
+import { issuePath, issuePaths } from '../../../data/magazine';
+import Base from '../../../layouts/Base.astro';
+
+export const getStaticPaths = issuePaths;
+
+const stories = [
+  { page: '16', title: 'Who can hear you?', teaser: 'A headset button, a laptop key and an app can all say “mute”. Which one stops the microphone?' },
+  { page: '38', title: 'The 499 ms puzzle', teaser: 'Ask an Arduino to blink for half a second. Why might the timer come back one millisecond short?' },
+  { page: '78', title: 'The last frame', teaser: 'Three photos finish saving after the camera light goes dark. How many must have been taken after lights out?' },
+];
+---
+<Base
+  title="Silicon Breach · January 2027"
+  description="Can your webcam lie to you? Read the first 96-page issue of Silicon Breach, free for all HW101 members. Includes the January challenge and reader kit."
+  path={issuePath}
+>
+  <div class="wrap">
+    <Magazine landing />
+    <section class="stories" aria-labelledby="inside">
+      <h2 class="label" id="inside">Also in this issue</h2>
+      <ol>
+        {stories.map(({page, title, teaser}) => (
+          <li>
+            <span class="label">Page {page}</span>
+            <h3 class="display">{title}</h3>
+            <p class="muted">{teaser}</p>
+          </li>
+        ))}
+      </ol>
+    </section>
+  </div>
+</Base>
+<style>
+  .stories {
+    border-top: 1px solid var(--hg-line);
+    padding-block: 1rem 3rem;
+  }
+  ol {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+    gap: 2rem;
+    list-style: none;
+    margin: 1.5rem 0 0;
+    padding: 0;
+  }
+  span { color: #25e4ff; }
+  li:nth-child(2) span { color: #e0ff20; }
+  li:last-child span { color: #ff5ea5; }
+  h3 {
+    font-size: 1.9rem;
+    margin: 0.6rem 0;
+  }
+  p { margin: 0; }
+</style>

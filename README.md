@@ -17,6 +17,20 @@ pnpm test                # builds the site, then checks every page
 
 Open a pull request against `main`. CI runs the same checks.
 
+## January 2027 magazine
+
+The home page promotion, cover and public preview at `/magazine/2027-01` are off by default. To see them locally or test both builds, run these commands in this repository.
+
+```sh
+pnpm test
+HW101_JANUARY_2027_ENABLED=true pnpm test
+HW101_JANUARY_2027_ENABLED=true pnpm exec astro dev
+```
+
+Astro alone shows the guest view. On HW101, registration and sign-in return to the issue. A signed-in visitor who has yet to join chooses a handle first. Members see the PDF and reader kit links without a payment step.
+
+Only the cover belongs here. Keep both complete files outside the site and its public repository. Before enabling the switch in the HWDOJO build, approve the release and check both member downloads on that server. Check guest and account-only requests too. To withdraw the promotion, rebuild without the switch. Disable file delivery separately on the server.
+
 ## How it goes live
 
 hw101.me is served by the HWDOJO server, which pins this repository as the submodule `apps/hw101` in [HexGuard-Security/hwdojo](https://github.com/HexGuard-Security/hwdojo) (ADR 0009 there). That server also provides what isn't static: the invite form's `/api/invite`, the redirects from the old site's URLs, and the 404 and 500 pages.

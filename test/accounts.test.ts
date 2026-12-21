@@ -28,10 +28,10 @@ describe('/sign-in', () => {
     expect(html()).toContain('data-provider="github"');
   });
 
-  it('says who can join and that reading needs no account', () => {
+  it('says who can join and that reading the forum needs no account', () => {
     const text = visibleText(html());
     expect(text).toContain('You must be 18 or over to join HW101');
-    expect(text).toContain('Anyone can read without an account');
+    expect(text).toContain('Anyone can read the forum without an account');
   });
 
   it('links the Code of Conduct and the privacy notice', () => {

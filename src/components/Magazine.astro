@@ -1,0 +1,192 @@
+---
+import { issuePath } from '../data/magazine';
+import { issueActions } from '../lib/issue-actions';
+
+interface Props {
+  landing?: boolean;
+}
+const { landing = false } = Astro.props;
+const { primary, secondary } = issueActions(null, issuePath, landing);
+const Cover = landing ? 'div' : 'a';
+---
+<section class:list={['issue', landing ? 'landing' : 'promo']} aria-labelledby="issue-title">
+  <Cover class="cover" href={landing ? undefined : issuePath} aria-label={landing ? undefined : 'Preview the January issue'}>
+    <img
+      src={`${issuePath}/cover.webp`} alt="Silicon Breach, January 2027. Can your webcam lie to you?"
+      width="794" height="1122" fetchpriority="high"
+    />
+  </Cover>
+  <div class="copy">
+    <div class="heading">
+      <p class="label">January 2027 · 96&nbsp;pages</p>
+      {landing ? (
+        <>
+          <p class="masthead display">Silicon <span>Breach</span></p>
+          <h1 class="display" id="issue-title">Can your webcam <span>lie to you?</span></h1>
+        </>
+      ) : <h2 class="masthead display" id="issue-title">Silicon <span>Breach</span></h2>}
+    </div>
+    {landing ? (
+      <div class="detail">
+        <p class="teaser">Your camera light comes on. What does it actually prove? Explore what went wrong on older Macs and what the light on your laptop can tell you today.</p>
+        <p class="offer">The January issue of HexGuard’s hardware security magazine and its reader kit are free for every HW101 member.</p>
+      </div>
+    ) : (
+      <>
+        <p class="teaser">Can your webcam lie to you?</p>
+        <p class="offer">The full January issue is free for every HW101 member.</p>
+      </>
+    )}
+  </div>
+  <div class="access" data-issue={issuePath} data-landing={String(landing)}>
+    <a class="button primary" href={primary.href}>{primary.text}</a>
+    {secondary && <a class="more" href={secondary.href}>{secondary.text}</a>}
+  </div>
+</section>
+<script>
+  import { issueActions } from '../lib/issue-actions';
+  import { initialVisitor } from '../scripts/initial-visitor';
+
+  const access = document.querySelector<HTMLElement>('[data-issue]');
+  if (access?.dataset.issue) {
+    const { primary, secondary } = issueActions(await initialVisitor, access.dataset.issue, access.dataset.landing === 'true');
+    const [action, more] = access.querySelectorAll('a');
+    if (action) Object.assign(action, { href: primary.href, textContent: primary.text });
+    if (more && secondary) Object.assign(more, { href: secondary.href, textContent: secondary.text });
+    else more?.remove();
+  }
+</script>
+<style>
+  .issue {
+    --lime: #deff1c;
+    --cyan: #26e4ff;
+    display: grid;
+    grid-template-areas: "cover copy" "cover access";
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+    column-gap: clamp(1.25rem, 2vw, 2rem);
+    row-gap: 1.1rem;
+    align-items: center;
+  }
+  .promo {
+    padding: clamp(1rem, 2vw, 1.8rem);
+    border: 1px solid var(--hg-line);
+    border-top: 3px solid var(--lime);
+    background: radial-gradient(ellipse at 5% 35%, #203232 0, transparent 58%), #0c0d0e;
+  }
+  .cover {
+    grid-area: cover;
+    display: block;
+    transform: rotate(-4deg);
+    box-shadow: 1px 1px #656565, 3px 3px #111, 4px 4px #969696, 6px 8px 20px #000a;
+  }
+  a.cover:hover { outline: 2px solid var(--lime); }
+  .copy { grid-area: copy; align-self: end; }
+  p, h1, h2 { margin: 0; }
+  .label {
+    letter-spacing: 0.09em;
+    color: var(--cyan);
+    font-size: 0.7rem;
+  }
+  .masthead {
+    font-size: clamp(1.6rem, 2.65vw, 2rem);
+    letter-spacing: -0.01em;
+    margin-top: 0.55rem;
+  }
+  .masthead span, h1 span { color: var(--lime); }
+  .promo .teaser, .promo .offer { text-wrap: balance; }
+  .teaser {
+    font-weight: 700;
+    font-size: 1.25rem;
+    line-height: 1.22;
+    margin-top: 0.9rem;
+  }
+  .offer {
+    font-size: 0.98rem;
+    line-height: 1.45;
+    margin-top: 0.55rem;
+    color: #d0ccc4;
+  }
+  .access {
+    grid-area: access;
+    align-self: start;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.8rem 1.25rem;
+  }
+  .button.primary {
+    background: var(--lime);
+    border-color: var(--lime);
+    letter-spacing: 0.06em;
+    justify-content: center;
+    text-align: center;
+    font-size: 0.8rem;
+    padding: 0.8em 1em;
+  }
+  .button.primary:hover {
+    background: var(--hg-bone);
+    border-color: var(--hg-bone);
+  }
+  .more {
+    text-decoration-color: var(--lime);
+    font-size: 0.91rem;
+  }
+  .more:hover { color: var(--lime); }
+  .landing {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    padding: clamp(2rem, 6vw, 5rem) 1rem;
+    column-gap: clamp(2rem, 7vw, 6rem);
+    row-gap: 1.8rem;
+  }
+  .landing .cover {
+    box-shadow: 1px 1px #656565, 3px 3px #111, 4px 4px #969696, 0 0 6rem #26e4ff24;
+  }
+  .landing .label { font-size: 0.8rem; }
+  .landing h1 span { white-space: nowrap; }
+  .landing h1 {
+    font-size: clamp(2.6rem, 5.5vw, 4.1rem);
+    margin-top: 1.7rem;
+  }
+  .landing .teaser {
+    font-size: clamp(1rem, 1.7vw, 1.24rem);
+    line-height: 1.48;
+    font-weight: 400;
+    margin-top: 1.4rem;
+  }
+  .landing .offer {
+    font-size: 1.05rem;
+    margin-top: 1rem;
+  }
+  .landing .button { font-size: 0.9rem; }
+  @media (max-width: 60rem) {
+    .landing { padding-inline: 0.6rem; }
+    .promo { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); }
+    .promo .cover { max-width: 11rem; justify-self: center; }
+  }
+  @media (max-width: 42rem) {
+    .landing {
+      grid-template-areas: "cover heading" "detail detail" "access access";
+      grid-template-columns: minmax(0, 0.74fr) minmax(0, 1fr);
+      gap: 1.5rem;
+      padding-inline: 0;
+    }
+    .landing .copy { display: contents; }
+    .landing .heading { grid-area: heading; }
+    .landing .detail { grid-area: detail; }
+    .landing .teaser { margin-top: 0; }
+    .landing .label { font-size: 0.7rem; }
+    .landing h1 { font-size: clamp(1.65rem, 8.3vw, 3rem); margin-top: 1rem; }
+  }
+  @media (max-width: 35rem) {
+    .promo {
+      grid-template-areas: "cover copy" "access access";
+      grid-template-columns: minmax(0, 0.75fr) minmax(0, 1fr);
+      gap: 1rem;
+    }
+    .promo .label { font-size: 0.65rem; }
+    .promo .teaser { font-size: 1rem; }
+    .promo .offer { font-size: 0.9rem; }
+    .access { gap: 0.75rem; justify-content: center; }
+    .button { width: 100%; }
+  }
+</style>

@@ -1,4 +1,6 @@
 ---
+import Magazine from '../components/Magazine.astro';
+import { januaryEnabled } from '../data/magazine';
 import Base from '../layouts/Base.astro';
 import { SITE } from '../data/site';
 import { featuredVillage, iso, longDate, news, villageDates } from '../lib/content';
@@ -18,15 +20,18 @@ const pillars = [
   description="HW101 is a community of hardware hackers. Villages, badges and games at conferences, and the conversation between them. Started at Seasides."
   path="/"
 >
-  <section class="hero">
+  <section class:list={['hero', { featured: januaryEnabled }]}>
     <div class="wrap">
-      <p class="label">HW101 · Started at Seasides</p>
-      <h1 class="display">The hardware hacking community</h1>
-      <p class="lede">Villages, badges and games at conferences. The conversation between them happens here.</p>
-      <div class="actions">
-        <a class="button primary" href="/villages">See the villages</a>
-        <a class="button" href={SITE.discord}>Join the Discord</a>
+      <div class="intro">
+        <p class="label">HW101 · Started at Seasides</p>
+        <h1 class="display">The hardware hacking community</h1>
+        <p class="lede">Villages, badges and games at conferences. The conversation between them happens here.</p>
+        <div class="actions">
+          <a class="button primary" href="/villages">See the villages</a>
+          <a class="button" href={SITE.discord}>Join the Discord</a>
+        </div>
       </div>
+      {januaryEnabled && <Magazine />}
     </div>
   </section>
 
@@ -109,6 +114,34 @@ const pillars = [
     display: flex;
     flex-wrap: wrap;
     gap: 0.75rem;
+  }
+  .featured {
+    padding-block: clamp(2rem, 6vw, 5rem);
+  }
+  .featured .wrap {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+    align-items: center;
+    gap: 2rem;
+  }
+  .featured h1 {
+    max-width: none;
+    font-size: clamp(3rem, 6.2vw, 4.55rem);
+  }
+  .featured .lede {
+    font-size: 1.15rem;
+  }
+  @media (max-width: 60rem) {
+    .featured .wrap { grid-template-columns: 1fr; }
+    .featured h1 { max-width: 18ch; font-size: clamp(3rem, 9vw, 5rem); }
+  }
+  @media (max-width: 35rem) {
+    .featured { padding-block: 1.4rem; }
+    .featured .wrap { gap: 1.5rem; }
+    .featured h1 { font-size: clamp(2.4rem, 10.8vw, 3.6rem); margin-bottom: 1rem; }
+    .featured .lede { font-size: 1rem; margin-bottom: 1rem; }
+    .featured .actions { gap: 0.5rem; }
+    .featured .button { font-size: 0.73rem; letter-spacing: 0.02em; padding-inline: 0.7em; }
   }
   .pillars {
     margin-top: 4rem;
