@@ -25,7 +25,7 @@ export const issues: [Issue, ...Issue[]] = [
     pages: 96,
     title: 'Can your webcam lie to you?',
     excerpt: 'Two windows show the same moving picture. Stop the video in one and the other keeps playing. Try it yourself with a drawing in your browser, then see what your laptop’s camera light can actually tell you.',
-    offer: 'The full January issue and reader kit are free for all HW101 members.',
+    offer: 'HW101 members can read all 96 pages online for free.',
     selections: [
       { page: 46, desk: 'Workbench', title: 'Read a board like a map', teaser: 'Follow the clock signal on an Arduino Uno and spot where the manual and the circuit drawing disagree.' },
       { page: 54, desk: 'Buying guide', title: 'The clock inside the box', teaser: 'Your new phone is still sealed. How many years of security updates has it already used up?' },

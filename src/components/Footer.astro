@@ -3,54 +3,48 @@ import { NAV, SITE, SOCIALS } from '../data/site';
 import Wordmark from './Wordmark.astro';
 ---
 <footer class="site-footer">
-  <div class="wrap grid">
-    <div>
-      <Wordmark />
-      <p class="muted">The hardware hacking community. Villages, badges and games at conferences, and the conversation between them.</p>
+  <div class="wrap">
+    <div class="grid">
+      <div class="about">
+        <Wordmark />
+        <p class="muted">A hardware hacking community born at Seasides. Meet us at a village or bring your latest build to the forum.</p>
+        <a class="email" href={`mailto:${SITE.email}`}>{SITE.email}</a>
+      </div>
+      <nav aria-label="Footer">
+        <p class="label">Explore</p>
+        <ul>{NAV.map(item => <li><a href={item.href}>{item.label}</a></li>)}</ul>
+      </nav>
+      <div>
+        <p class="label">Connect</p>
+        <ul>{SOCIALS.map(s => <li><a href={s.href} rel="me">{s.label} <span aria-hidden="true">↗</span></a></li>)}</ul>
+      </div>
     </div>
-    <nav aria-label="Footer">
-      <p class="label">Site</p>
-      <ul>
-        {NAV.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
-        <li><a href="/code-of-conduct">Code of conduct</a></li>
-        <li><a href="/privacy">Privacy</a></li>
-      </ul>
-    </nav>
-    <div>
-      <p class="label">Find us</p>
-      <ul>
-        {SOCIALS.map((s) => <li><a href={s.href} rel="me">{s.label}</a> <span class="muted">{s.handle}</span></li>)}
-        <li><a href={`mailto:${SITE.email}`}>{SITE.email}</a></li>
-      </ul>
+    <div class="base">
+      <span>HW101 is run by <a href="https://hexguard.net">HexGuard Security</a></span>
+      <a href="/code-of-conduct">Code of conduct</a>
+      <a href="/privacy">Privacy</a>
+      <a href="#">Back to top ↑</a>
     </div>
-  </div>
-  <div class="wrap base">
-    <p class="muted">HW101 is run by <a href="https://hexguard.net">HexGuard Security</a>. Started at Seasides.</p>
   </div>
 </footer>
 <style>
-  .site-footer {
-    margin-top: 6rem;
-    background: var(--hg-ink);
-    border-top: 1px solid var(--hg-line);
-    padding-block: 3rem 1.5rem;
+  footer { margin-top:5rem; background:var(--hg-ink); border-top:1px solid var(--hg-line); font-size:.96rem }
+  .wrap::before { content:''; display:block; width:4rem; height:4px; background:var(--hg-signal) }
+  .grid { display:grid; grid-template-columns:1.3fr 1fr .55fr; gap:2rem; padding-block:3rem }
+  .about p { max-width:34ch; margin:.85rem 0 }
+  .label, .email, li span { color:var(--hg-signal) }
+  .label { margin:0 0 1rem }
+  ul { list-style:none; padding:0; margin:0; display:grid; gap:.55rem 1rem }
+  nav ul { grid-template-columns:repeat(2,1fr) }
+  a { text-decoration:none }
+  a:hover { color:var(--hg-signal); text-decoration:underline; text-underline-offset:.25em }
+  .base { display:flex; flex-wrap:wrap; align-items:center; gap:.75rem 1.5rem; padding-block:1.3rem 2rem; border-top:1px solid var(--hg-line); font-size:.875rem; color:var(--hg-stone-light) }
+  .base span { margin-right:auto }
+  @media(max-width:52rem) {
+    .grid { grid-template-columns:2fr 1fr; gap:2rem .75rem; padding-block:2rem }
+    .about { grid-column:1/-1 }
+    .base span { width:100% }
+    .base { gap:.75rem }
   }
-  .grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
-    gap: 2rem;
-  }
-  ul {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: grid;
-    gap: 0.4rem;
-  }
-  .base {
-    margin-top: 2.5rem;
-    padding-top: 1.25rem;
-    border-top: 1px solid var(--hg-line);
-    font-size: 0.875rem;
-  }
+  @media(max-width:30rem) { nav ul { grid-template-columns:1fr } .grid { grid-template-columns:1fr 1fr } }
 </style>

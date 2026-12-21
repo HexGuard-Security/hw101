@@ -1,0 +1,63 @@
+---
+import { issues } from '../data/magazine';
+interface Props { stories: {page:string, title:string}[] }
+const issue = issues[0];
+const contents = [{ page:1, title:'Front cover' }, ...Astro.props.stories, ...issue.selections]
+  .sort((a,b) => Number(a.page)-Number(b.page));
+---
+<dialog id="reader" aria-label="Silicon Breach reader" data-path={issue.path}>
+  <header>
+    <button id="contents" aria-controls="chapters">☰ Contents</button>
+    <strong>Silicon Breach <small> / {issue.month}</small></strong>
+    <button id="close-reader" aria-label="Close reader">✕</button>
+  </header>
+  <div class="workspace">
+    <nav id="chapters" aria-label="Issue contents">
+      <p class="label">Issue {issue.number} · Highlights</p>
+      {contents.map(({page,title}) => <button value={page}><span>{String(page).padStart(2,'0')}</span>{title}</button>)}
+    </nav>
+    <div id="stage">
+      <div id="book"></div>
+      <output role="status"></output>
+    </div>
+  </div>
+  <div class="controls">
+    <button id="prev" aria-label="Previous page">←</button>
+    <form><input aria-label="Page number" type="number" min="1" max={issue.pages} value="1" required /> / {issue.pages}</form>
+    <button id="next" aria-label="Next page">→</button>
+    <select aria-label="Page layout"><option value="1">1 page</option><option value="2">2 pages</option></select>
+    <button id="zoom" aria-pressed="false">2×</button>
+  </div>
+</dialog>
+<script>
+  import '../scripts/reader';
+</script>
+<style>
+  :global(body:has(#reader[open])) { overflow:hidden }
+  dialog { --accent:#deff1c; position:fixed; inset:0; width:100%; height:100dvh; max-width:none; max-height:none; border:0; padding:0; background:#101113; color:#fff; font-size:.94rem }
+  dialog[open] { display:grid; grid-template-rows:auto minmax(0,1fr) auto }
+  header,.controls,form { display:flex; align-items:center; gap:.6rem }
+  header,.controls { padding:.7rem; background:#17181b; justify-content:space-between }
+  small { color:#aaa; font-weight:400 }
+  .controls { justify-content:center; padding-bottom:max(.7rem,env(safe-area-inset-bottom)) }
+  button,input,select { cursor:pointer; color:inherit; background:#212328; border:1px solid #42444a; border-radius:5px; font:inherit; min-height:2.55rem; padding:0 .75rem }
+  button:hover:enabled,button[aria-pressed=true],button[aria-current] { color:var(--accent); border-color:var(--accent) }
+  button:disabled { opacity:.4; cursor:default }
+  input { width:3.1rem; padding:0; text-align:center; appearance:textfield; cursor:text }
+  input::-webkit-inner-spin-button { appearance:none }
+  .workspace { display:flex; position:relative; min-width:0 }
+  nav { flex:none; width:16rem; background:#17181b; padding:1rem; overflow:auto; z-index:2 }
+  nav button { display:flex; width:100%; gap:.8rem; text-align:left; border:0; border-radius:0; border-top:1px solid #353639; padding:1rem .25rem; background:none }
+  nav span { font-family:var(--hg-font-mono); color:var(--accent) }
+  #stage { position:relative; overflow:auto; flex:1; background:radial-gradient(#303237,#090a0c); display:flex }
+  #book { margin:auto; flex:none; display:flex; perspective:1800px; box-shadow:0 12px 34px #0009; position:relative }
+  #book :global(canvas) { height:100%; flex:1; min-width:0; width:0 }
+  #book.spread::after { content:''; position:absolute; inset:0 47%; background:linear-gradient(90deg,transparent,#0005 49%,#0007 50%,transparent); pointer-events:none }
+  output:not(:empty) { position:absolute; top:1rem; left:50%; transform:translateX(-50%); background:#161719; padding:.7rem 1rem; border-radius:5px }
+  @media(max-width:800px) {
+    nav { position:absolute; inset:0 auto 0 0; box-shadow:12px 0 40px #0008 }
+    small { display:none }
+    button,select { padding:0 .48rem }
+    .controls,form { gap:.3rem; font-size:.86rem }
+  }
+</style>
