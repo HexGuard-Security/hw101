@@ -11,7 +11,7 @@ const [current, ...archive] = issues;
 ---
 <Base
   title="Silicon Breach"
-  description="HexGuard’s monthly hardware security magazine. Explore the current issue, try a reader challenge and follow experiments on the devices you use."
+  description="Silicon Breach is HexGuard’s monthly hardware security magazine for curious readers and hardware hackers. Explore investigations, experiments and reader challenges."
   path={publicationPath}
 >
   <article class="wrap publication">
@@ -20,10 +20,50 @@ const [current, ...archive] = issues;
         <span>Hardware Security Monthly</span>
         <span>By HexGuard</span>
       </div>
-      <h1 class="display">Silicon <span>Breach</span></h1>
-      <p class="intro">Investigations, hands-on experiments and a monthly reader challenge about the devices we use every day.</p>
+      <div class="lead">
+        <h1 class="display">Silicon <span>Breach</span></h1>
+        <p class="intro">Silicon Breach is HexGuard’s monthly magazine about the security of the devices we use every day.</p>
+        <p class="muted">What does a mute button actually switch off? Who decides when a phone stops getting security updates? We follow questions like these from the screen down to the circuit board. You can start with a browser and a little curiosity, or follow along at your workbench.</p>
+        <a class="jump" href="#latest">Explore the current issue ↓</a>
+      </div>
+      <svg viewBox="-150 -150 300 300" fill="none" stroke="currentColor" aria-hidden="true">
+        {Array.from({length:4}, (_, side) => (
+          <g transform={`rotate(${90 * side})`}>
+            {Array.from({length:9}, (_, pin) => {
+              const x = (pin - 4) * 12;
+              const end = 100 + ((pin + side) % 3) * 18;
+              const offset = (pin - 4) * 7;
+              return <g>
+                <path d={`M${x} -66 V-84 l${offset} ${-Math.abs(offset)} V-${Math.max(end,90+Math.abs(offset))}`} opacity=".6" />
+                <circle cx={x+offset} cy={-Math.max(end,90+Math.abs(offset))} r="3" />
+                <path d={`M${x} -60 v-14`} stroke-width="5" />
+              </g>
+            })}
+          </g>
+        ))}
+        <rect x="-60" y="-60" width="120" height="120" rx="5" stroke-width="2" />
+        <circle cx="-47" cy="-47" r="4" fill="currentColor" />
+        <text x="0" y="16" text-anchor="middle" class="display" font-size="48" fill="currentColor">SB</text>
+      </svg>
     </header>
-    <section class="feature" aria-labelledby="current">
+    <section class="desks" aria-labelledby="desks">
+      <h2 class="label" id="desks">Inside the magazine</h2>
+      <ol>
+        <li>
+          <h3 class="display">Investigations</h3>
+          <p class="muted">We test the promises behind everyday gadgets and show what the evidence can tell you about your privacy.</p>
+        </li>
+        <li>
+          <h3 class="display">At the workbench</h3>
+          <p class="muted">Follow a signal across a board, read a schematic or run a small experiment. We explain what to look for at each step.</p>
+        </li>
+        <li>
+          <h3 class="display">Reader challenge</h3>
+          <p class="muted">Each month brings a hardware puzzle. Look for clues in the observations, work out what happened and test your explanation.</p>
+        </li>
+      </ol>
+    </section>
+    <section class="feature" id="latest" aria-labelledby="current">
       <a class="cover" href={current.path} aria-label={`Preview the ${current.month} issue`}>
         <img src={`${current.path}/cover.webp`} width="794" height="1122" fetchpriority="high"
           alt={`Silicon Breach, ${current.month}. ${current.title}`} />
@@ -71,30 +111,31 @@ const [current, ...archive] = issues;
   }
   p, h1, h2, h3 { margin: 0; }
   header {
-    display: grid;
-    grid-template-columns: minmax(0, 2.2fr) minmax(0, 1fr);
-    gap: 1.15rem 2rem;
-    align-items: center;
-    padding-bottom: 1.5rem;
-    border-bottom: 3px solid var(--lime);
+    display:grid;
+    grid-template-columns: minmax(0, 2.3fr) minmax(0, 1fr);
+    align-items:center;
+    gap:2rem;
   }
   header .label {
-    grid-column: 1 / -1;
-    display: flex;
-    justify-content: space-between;
-    color: var(--hg-bone);
+    grid-column:1/-1;
+    display:flex;
+    justify-content:space-between;
+    color:var(--hg-bone);
+    border-bottom:3px solid var(--lime);
+    padding-bottom:1rem;
   }
-  h1 {
-    font-size: min(8.5vw, 6.25rem);
-    letter-spacing: -0.025em;
-    line-height: 0.9;
-  }
-  h1 span { color: var(--lime); }
-  .intro {
-    color: #d0ccc4;
-    line-height: 1.4;
-    text-wrap: pretty;
-  }
+  h1 { font-size:min(8.4vw,6.3rem); letter-spacing:-.025em; line-height:.93 }
+  h1 span, .jump, svg { color:var(--lime) }
+  svg { width:100%; transform:rotate(12deg) scale(.88) }
+  .intro { margin:1.2rem 0 .85rem; font-size:clamp(1.25rem,2vw,1.65rem); line-height:1.25; text-wrap:balance }
+  .lead .muted { max-width:64ch; text-wrap:pretty }
+  .jump { display:inline-block; margin-top:1.2rem; font-weight:650; text-underline-offset:.35em }
+  .jump:hover { color:var(--hg-bone) }
+  .desks { margin-block:clamp(2rem,5vw,4rem) }
+  .desks li { border-color:var(--cyan); padding:0 }
+  .desks li:nth-child(2) { border-color:var(--lime) }
+  .desks li:last-child { border-color:#ff5ea5 }
+  #latest { scroll-margin-top:5rem; border-top:3px solid var(--lime) }
   .feature {
     display: grid;
     grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
@@ -145,7 +186,8 @@ const [current, ...archive] = issues;
   li:last-child .label { color: #ff5ea5; }
   h3 { margin-block: 0.7rem; font-size: 1.8rem; text-wrap: balance; }
   @media (max-width: 56rem) {
-    header { grid-template-columns: 1fr; gap: 0.8rem; }
+    header { grid-template-columns: 1fr; gap: 1.25rem; }
+    svg { display:none }
     h1 { font-size: 13vw; }
     .intro { max-width: 62ch; }
     .feature { gap: 1rem 2rem; }
@@ -163,7 +205,7 @@ const [current, ...archive] = issues;
   }
   @media (max-width: 35rem) {
     header .label, .headline .label { font-size: 0.65rem; letter-spacing: 0.04em; }
-    .intro, .detail { font-size: 1rem; line-height: 1.5; }
+    .detail { font-size: 1rem; line-height: 1.5; }
     .feature { padding: 1.5rem 1rem; gap: 1rem; }
     .metadata { font-size: 0.75rem; }
   }
