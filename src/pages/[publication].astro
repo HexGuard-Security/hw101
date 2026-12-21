@@ -1,0 +1,170 @@
+---
+import IssueActions from '../components/IssueActions.astro';
+import { issues, januaryEnabled, publicationPath } from '../data/magazine';
+import Base from '../layouts/Base.astro';
+
+export function getStaticPaths() {
+  return januaryEnabled ? [{ params: { publication: publicationPath.slice(1) } }] : [];
+}
+
+const [current, ...archive] = issues;
+---
+<Base
+  title="Silicon Breach"
+  description="HexGuard’s monthly hardware security magazine. Explore the current issue, try a reader challenge and follow experiments on the devices you use."
+  path={publicationPath}
+>
+  <article class="wrap publication">
+    <header>
+      <div class="label">
+        <span>Hardware Security Monthly</span>
+        <span>By HexGuard</span>
+      </div>
+      <h1 class="display">Silicon <span>Breach</span></h1>
+      <p class="intro">Investigations, hands-on experiments and a monthly reader challenge about the devices we use every day.</p>
+    </header>
+    <section class="feature" aria-labelledby="current">
+      <a class="cover" href={current.path} aria-label={`Preview the ${current.month} issue`}>
+        <img src={`${current.path}/cover.webp`} width="794" height="1122" fetchpriority="high"
+          alt={`Silicon Breach, ${current.month}. ${current.title}`} />
+      </a>
+      <div class="headline">
+        <p class="label">Current issue <span>/</span> {current.number}</p>
+        <h2 class="display" id="current">{current.title}</h2>
+        <p class="metadata">{current.month} · {current.pages}&nbsp;pages</p>
+      </div>
+      <div class="detail">
+        <p>{current.excerpt}</p>
+        <p class="offer">{current.offer}</p>
+      </div>
+      <IssueActions path={current.path} />
+    </section>
+    <section class="picks" aria-labelledby="picks">
+      <h2 class="label" id="picks">Editor’s picks <span>/</span> {current.month}</h2>
+      <ol>
+        {current.selections.map(({page, desk, title, teaser}) => (
+          <li>
+            <p class="label">{desk} · p. {page}</p>
+            <h3 class="display">{title}</h3>
+            <p class="muted">{teaser}</p>
+          </li>
+        ))}
+      </ol>
+    </section>
+    {archive.length > 0 && (
+      <section class="archive" aria-labelledby="past">
+        <h2 class="label" id="past">Previous issues</h2>
+        <ol>
+          {archive.map(({month, path, title}) => (
+            <li><a href={path}>{month} · {title}</a></li>
+          ))}
+        </ol>
+      </section>
+    )}
+  </article>
+</Base>
+<style>
+  .publication {
+    --lime: #deff1c;
+    --cyan: #26e4ff;
+    padding-top: clamp(1.5rem, 4vw, 3rem);
+  }
+  p, h1, h2, h3 { margin: 0; }
+  header {
+    display: grid;
+    grid-template-columns: minmax(0, 2.2fr) minmax(0, 1fr);
+    gap: 1.15rem 2rem;
+    align-items: center;
+    padding-bottom: 1.5rem;
+    border-bottom: 3px solid var(--lime);
+  }
+  header .label {
+    grid-column: 1 / -1;
+    display: flex;
+    justify-content: space-between;
+    color: var(--hg-bone);
+  }
+  h1 {
+    font-size: min(8.5vw, 6.25rem);
+    letter-spacing: -0.025em;
+    line-height: 0.9;
+  }
+  h1 span { color: var(--lime); }
+  .intro {
+    color: #d0ccc4;
+    line-height: 1.4;
+    text-wrap: pretty;
+  }
+  .feature {
+    display: grid;
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+    grid-template-areas: "headline cover" "detail cover" "access cover";
+    gap: 1.25rem clamp(1.5rem, 6vw, 5rem);
+    align-items: center;
+    padding: clamp(1.5rem, 4.5vw, 3.5rem) clamp(1.25rem, 5vw, 4rem);
+    background:
+      radial-gradient(ellipse at 80% 45%, #214441, transparent 57%),
+      radial-gradient(circle at 2px 2px, #202222 1px, transparent 0) 0 0 / 24px 24px,
+      #080a0a;
+    border-bottom: 1px solid var(--hg-line);
+  }
+  .cover {
+    grid-area: cover;
+    width: min(100%, 19rem);
+    justify-self: center;
+    transform: rotate(4deg);
+    box-shadow: 1px 1px #656565, 3px 3px #111, 4px 4px #969696, 6px 12px 32px #000a;
+  }
+  .cover:hover, .cover:focus-visible { outline: 2px solid var(--lime); }
+  .headline { grid-area: headline; align-self: end; }
+  .headline .label, .picks li:first-child .label { color: var(--cyan); }
+  .label span { margin-inline: 0.25rem; }
+  .headline h2 {
+    font-size: clamp(2.5rem, 5.3vw, 3.75rem);
+    text-wrap: balance;
+    margin-block: 0.8rem;
+  }
+  .metadata {
+    font-family: var(--hg-font-mono);
+    font-size: 0.875rem;
+    color: var(--lime);
+  }
+  .detail { grid-area: detail; text-wrap: pretty; }
+  .offer { margin-top: 0.75rem; color: #d0ccc4; }
+  .picks, .archive { margin-top: clamp(2rem, 5vw, 3rem); }
+  ol {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    padding: 0;
+    margin: 1.25rem 0 0;
+    list-style: none;
+  }
+  li { border-top: 1px solid var(--hg-line); padding-top: 1rem; }
+  li .label { color: var(--lime); letter-spacing: 0.1em; }
+  li:last-child .label { color: #ff5ea5; }
+  h3 { margin-block: 0.7rem; font-size: 1.8rem; text-wrap: balance; }
+  @media (max-width: 56rem) {
+    header { grid-template-columns: 1fr; gap: 0.8rem; }
+    h1 { font-size: 13vw; }
+    .intro { max-width: 62ch; }
+    .feature { gap: 1rem 2rem; }
+  }
+  @media (max-width: 47rem) {
+    .feature {
+      grid-template-areas: "headline cover" "detail detail" "access access";
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+      gap: 1.5rem;
+    }
+    .headline { align-self: center; }
+    .headline h2 { font-size: clamp(1.45rem, 7vw, 3rem); }
+    .cover { max-width: 12rem; }
+    ol { grid-template-columns: 1fr; gap: 1.5rem; }
+  }
+  @media (max-width: 35rem) {
+    header .label, .headline .label { font-size: 0.65rem; letter-spacing: 0.04em; }
+    .intro, .detail { font-size: 1rem; line-height: 1.5; }
+    .feature { padding: 1.5rem 1rem; gap: 1rem; }
+    .metadata { font-size: 0.75rem; }
+  }
+</style>

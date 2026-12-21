@@ -1,3 +1,5 @@
+import { januaryEnabled, publicationPath } from './magazine';
+
 /** One place for HW101's links: every page reads them from here. */
 export const SITE = {
   name: 'HW101',
@@ -16,6 +18,7 @@ export const SOCIALS = [
 
 export const NAV = [
   { href: '/forum', label: 'Forum' },
+  ...(januaryEnabled ? [{ href: publicationPath, label: 'Silicon Breach' }] : []),
   { href: '/villages', label: 'Villages' },
   { href: '/talks', label: 'Talks' },
   { href: '/news', label: 'News' },

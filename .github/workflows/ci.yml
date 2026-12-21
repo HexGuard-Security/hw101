@@ -23,3 +23,7 @@ jobs:
       - run: pnpm check
       # Builds the site, then checks every page.
       - run: pnpm test
+      - name: Check the January issue preview
+        run: pnpm test
+        env:
+          HW101_JANUARY_2027_ENABLED: 'true'
