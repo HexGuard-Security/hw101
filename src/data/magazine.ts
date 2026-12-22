@@ -5,6 +5,14 @@ export const issuePaths = () => januaryEnabled ? [{ params: { issue: '2027-01' }
 
 export const publicationPath = '/silicon-breach';
 
+/** Preview artwork only. These months do not have issue or reader pages. */
+export const coverConcepts = [
+  { id: '2027-02', month: 'February', title: 'Which mic is live?' },
+  { id: '2027-03', month: 'March', title: 'Did the update stick?' },
+  { id: '2027-04', month: 'April', title: 'What does your watch share?' },
+  { id: '2027-05', month: 'May', title: 'What can guests see on Wi-Fi?' },
+];
+
 interface Issue {
   path: string;
   number: string;

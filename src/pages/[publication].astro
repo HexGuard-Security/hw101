@@ -1,4 +1,5 @@
 ---
+import CoverStack from '../components/CoverStack.astro';
 import IssueActions from '../components/IssueActions.astro';
 import { issues, januaryEnabled, publicationPath } from '../data/magazine';
 import Base from '../layouts/Base.astro';
@@ -11,40 +12,22 @@ const [current, ...archive] = issues;
 ---
 <Base
   title="Silicon Breach"
-  description="Silicon Breach is HexGuard’s monthly hardware security magazine for curious readers and hardware hackers. Explore investigations, experiments and reader challenges."
+  description="Silicon Breach is HW101’s monthly hardware security magazine. Explore investigations, experiments and reader challenges."
   path={publicationPath}
 >
   <article class="wrap publication">
     <header>
       <div class="label">
         <span>Hardware Security Monthly</span>
-        <span>By HexGuard</span>
+        <span>By HW101</span>
       </div>
+      <h1 class="display">Silicon <span>Breach</span></h1>
+      <CoverStack />
       <div class="lead">
-        <h1 class="display">Silicon <span>Breach</span></h1>
-        <p class="intro">Silicon Breach is HexGuard’s monthly magazine about the security of the devices we use every day.</p>
-        <p class="muted">What does a mute button actually switch off? Who decides when a phone stops getting security updates? We follow questions like these from the screen down to the circuit board. You can start with a browser and a little curiosity, or follow along at your workbench.</p>
+        <p class="intro">Silicon Breach is HW101’s monthly magazine about the security of the devices we use every day.</p>
+        <p class="muted">What does a mute button switch off? Can you trust your webcam light? Each issue pairs an investigation with a hands-on experiment and a reader challenge.</p>
         <a class="jump" href="#latest">Explore the current issue ↓</a>
       </div>
-      <svg viewBox="-150 -150 300 300" fill="none" stroke="currentColor" aria-hidden="true">
-        {Array.from({length:4}, (_, side) => (
-          <g transform={`rotate(${90 * side})`}>
-            {Array.from({length:9}, (_, pin) => {
-              const x = (pin - 4) * 12;
-              const end = 100 + ((pin + side) % 3) * 18;
-              const offset = (pin - 4) * 7;
-              return <g>
-                <path d={`M${x} -66 V-84 l${offset} ${-Math.abs(offset)} V-${Math.max(end,90+Math.abs(offset))}`} opacity=".6" />
-                <circle cx={x+offset} cy={-Math.max(end,90+Math.abs(offset))} r="3" />
-                <path d={`M${x} -60 v-14`} stroke-width="5" />
-              </g>
-            })}
-          </g>
-        ))}
-        <rect x="-60" y="-60" width="120" height="120" rx="5" stroke-width="2" />
-        <circle cx="-47" cy="-47" r="4" fill="currentColor" />
-        <text x="0" y="16" text-anchor="middle" class="display" font-size="48" fill="currentColor">SB</text>
-      </svg>
     </header>
     <section class="desks" aria-labelledby="desks">
       <h2 class="label" id="desks">Inside the magazine</h2>
@@ -112,9 +95,9 @@ const [current, ...archive] = issues;
   p, h1, h2, h3 { margin: 0; }
   header {
     display:grid;
-    grid-template-columns: minmax(0, 2.3fr) minmax(0, 1fr);
-    align-items:center;
-    gap:2rem;
+    grid-template-columns: minmax(0, .84fr) minmax(0, 1.16fr);
+    align-items: center;
+    column-gap: 2rem;
   }
   header .label {
     grid-column:1/-1;
@@ -123,11 +106,14 @@ const [current, ...archive] = issues;
     color:var(--hg-bone);
     border-bottom:3px solid var(--lime);
     padding-bottom:1rem;
+    margin-bottom: 2rem;
   }
-  h1 { font-size:min(8.4vw,6.3rem); letter-spacing:-.025em; line-height:.93 }
-  h1 span, .jump, svg { color:var(--lime) }
-  svg { width:100%; transform:rotate(12deg) scale(.88) }
-  .intro { margin:1.2rem 0 .85rem; font-size:clamp(1.25rem,2vw,1.65rem); line-height:1.25; text-wrap:balance }
+  h1 { font-size:min(8.4vw,6.3rem); letter-spacing:-.025em; line-height:.93; align-self:end }
+  header :global(figure) { grid-area: 2 / 2 / 4 / 3; }
+  .lead { align-self: start; }
+  h1 span { display:block; }
+  h1 span, .jump { color:var(--lime) }
+  .intro { margin:1.2rem 0 .85rem; font-size:clamp(1.2rem,1.8vw,1.5rem); line-height:1.25; text-wrap:balance }
   .lead .muted { max-width:64ch; text-wrap:pretty }
   .jump { display:inline-block; margin-top:1.2rem; font-weight:650; text-underline-offset:.35em }
   .jump:hover { color:var(--hg-bone) }
@@ -186,10 +172,13 @@ const [current, ...archive] = issues;
   li:last-child .label { color: #ff5ea5; }
   h3 { margin-block: 0.7rem; font-size: 1.8rem; text-wrap: balance; }
   @media (max-width: 56rem) {
-    header { grid-template-columns: 1fr; gap: 1.25rem; }
-    svg { display:none }
-    h1 { font-size: 13vw; }
-    .intro { max-width: 62ch; }
+    header { grid-template-columns: minmax(0,1fr); row-gap: 1.25rem; justify-items: center; }
+    header .label { width: 100%; margin-bottom: 0; }
+    h1 { font-size: 12vw; }
+    h1 span { display: inline; }
+    header :global(figure) { grid-area: auto; max-width: 35rem; }
+    .lead { max-width: 56ch; }
+    .intro { margin-top: .4rem; }
     .feature { gap: 1rem 2rem; }
   }
   @media (max-width: 47rem) {
