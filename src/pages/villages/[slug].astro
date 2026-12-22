@@ -34,10 +34,7 @@ const galleryTitle = d.artwork === 'stickers' ? 'Poster and stickers' : 'Photo g
           {d.crew.length > 0 && <a href="#crew">People ↓</a>}
         </nav>
       </div>
-      <figure>
-        <VillageArt village={d} detail />
-        {d.artwork === 'roulette' && <figcaption>Interactive illustration inspired by Rahul Thareja’s Roulette badge.</figcaption>}
-      </figure>
+      <VillageArt village={d} detail />
     </header>
 
     <div class="v-account">
@@ -72,7 +69,7 @@ const galleryTitle = d.artwork === 'stickers' ? 'Poster and stickers' : 'Photo g
           <p class="v-tag">{d.gallery.length} images</p>
         </div>
         {d.galleryCredit && <p class="v-credit">{d.galleryCredit}</p>}
-        <ul role="list" class:list={['v-grid', { 'sticker-grid': d.artwork === 'stickers' }]}>
+        <ul role="list" class:list={['v-grid', { 'sticker-grid': d.artwork === 'stickers', 'portrait-grid': d.artwork === 'portrait' }]}>
           {d.gallery.map((image) => <li>
             <a href={image.src} data-image>
               <img src={image.src} alt={image.alt} loading="lazy" decoding="async" />

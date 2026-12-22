@@ -6,19 +6,19 @@ start: 2025-02-20
 end: 2025-02-22
 city: Goa
 venue: International Centre Goa, Dona Paula
-headline: Nine villages under one roof
-summary: Visitors switched between soldering, radio, forensics and six more stations. Badge Quest gave them another reason to explore the room, with clues to collect along the way.
+headline: Nine villages and Badge Quest
+summary: Nine villages covered topics from soldering to digital forensics. Participants collected clues for Badge Quest and competed in a hardware CTF.
 artwork: stickers
 badge: { src: /images/badges/soldering-village.webp, alt: "The Soldering Village sticker from Seasides 2025" }
 activities:
   - { name: Badge Village, text: "Participants soldered, programmed and customised their conference badges." }
-  - { name: Soldering Village, text: "Builders tried two techniques, fitting parts through holes in the board and attaching tiny components directly to its surface." }
+  - { name: Soldering Village, text: "Participants practised through-hole and surface-mount soldering." }
   - { name: HAM Village, text: "Amateur operators explained how to get on the air and what a radio licence covers." }
-  - { name: Flipper Zero Village, text: "A pocket-sized device put the radio signals from everyday electronics on display." }
+  - { name: Flipper Zero Village, text: "Visitors used a Flipper Zero to examine radio signals from everyday devices." }
   - { name: Digital forensics, text: "The forensics team showed how to preserve digital evidence while examining it." }
   - { name: Wi-Fi Village, text: "Participants explored how wireless devices find a network and who can connect." }
   - { name: ICS Village, text: "The industrial control systems team looked at how to protect the computers that run physical processes." }
-  - { name: Drone Village, text: "Flight controls and navigation brought together two different kinds of radio link." }
+  - { name: Drone Village, text: "Demos covered radio links for flight control and navigation." }
   - { name: Lock Picking Village, text: "Visitors worked with practice locks and picks to feel the mechanism move." }
 galleryCredit: Original Badge Quest poster, village artwork and stickers from the HW101 collection.
 gallery:
@@ -46,8 +46,6 @@ sources:
   - { label: "Three-day schedule", href: "https://github.com/HexGuard-Security/hw101/blob/f98f19b1133f6bff9d4b06bbcb64c723e336beec/static/js/schedule.js" }
 ---
 
-## Two ways to play
+## Badge Quest
 
-Badge Quest combined a scavenger hunt with a capture-the-flag competition. Players had to find clues around the village as well as solve puzzles. The final morning had a separate hardware CTF on the programme.
-
-Each station had a sticker of its own. Finishing challenges unlocked more designs. The collection below includes the soldering iron, the radio and drone stickers, and the original Badge Quest poster.
+Players collected clues across the nine villages and solved puzzles to earn stickers. The final morning featured a separate hardware capture-the-flag competition.
