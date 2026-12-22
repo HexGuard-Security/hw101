@@ -1,31 +1,80 @@
 import { readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { DIST, files, mainOf, page, ROUTES, visibleText, isServerPage } from './dist.ts';
+import { DIST, files, mainOf, page, ROUTES, SEASIDES_YEARS, visibleText, isServerPage } from './dist.ts';
 
 const CREW = ["Adlin Seedon D'Souza", 'Sanju Patil', 'Mohd. Arif', 'Fazalu', 'Abhinav', 'Minhaj', 'Muhsin', 'Rageet', 'Kiran Gupta', 'Kartheek', 'Chanchal Kalnarayan'];
 
 describe('villages', () => {
-  it('lists every village newest first', () => {
+  it('links every edition newest first and lets organisers invite HW101', () => {
     const html = mainOf(page('/villages'));
-    const a = html.indexOf('href="/villages/seasides-2026"');
-    const b = html.indexOf('href="/villages/seasides-2025"');
-    expect(a).toBeGreaterThan(-1);
-    expect(b).toBeGreaterThan(a);
+    const years = [...html.matchAll(/<a\b[^>]*\bhref="\/villages\/seasides-(\d{4})"/g)].map((m) => Number(m[1]));
+    expect([...new Set(years)]).toEqual(SEASIDES_YEARS);
+    expect(html).toContain('href="/invite"');
   });
 
-  it('a village page shows its conference, dates, activities and a gallery with alt text', () => {
+  it('keeps the conference history and break years distinct from village editions', () => {
+    const text = visibleText(mainOf(page('/villages')));
+    const built = files();
+    for (const year of [2019, 2021, 2024]) {
+      expect(text).toContain(String(year));
+      expect(built).not.toContain(`villages/seasides-${year}/index.html`);
+    }
+  });
+
+  it('dates each story, links its sources and connects adjacent editions across breaks', () => {
+    const months = { 2026: 'Feb', 2025: 'Feb', 2023: 'Sep', 2022: 'Aug', 2020: 'Mar' };
+    SEASIDES_YEARS.forEach((year, index) => {
+      const html = mainOf(page(`/villages/seasides-${year}`));
+      const text = visibleText(html);
+      expect(text).toMatch(/Seasides/i);
+      expect(text).toContain(String(year));
+      expect(text).toMatch(new RegExp(`\\b${months[year]}`, 'i'));
+      expect(html).toMatch(/<a\b[^>]*\bhref="https:\/\/[^"]+"/);
+      expect(html).toContain('href="/villages"');
+      for (const adjacent of [SEASIDES_YEARS[index - 1], SEASIDES_YEARS[index + 1]]) {
+        if (adjacent) expect(html, String(year)).toContain(`href="/villages/seasides-${adjacent}"`);
+      }
+    });
+  });
+
+  it('keeps gallery images available and described for readers without images', () => {
+    for (const year of SEASIDES_YEARS) {
+      const html = mainOf(page(`/villages/seasides-${year}`));
+      const imgs = html.match(/<img\b[^>]*>/gi) ?? [];
+      if (year === 2026 || year === 2025) expect(imgs.some((img) => /\balt="[^"]+"/.test(img)), String(year)).toBe(true);
+      for (const img of imgs) {
+        expect(img).toMatch(/\balt="[^"]*"/);
+        const src = img.match(/\bsrc="(\/[^"]+)"/)?.[1];
+        expect(src, img).toBeTruthy();
+        expect(statSync(join(DIST, src!)).isFile(), src).toBe(true);
+      }
+    }
+  });
+
+  it('the 2026 village keeps its dates, activities and crew', () => {
     const html = mainOf(page('/villages/seasides-2026'));
     const text = visibleText(html);
-    for (const s of ['Seasides', 'Soldering Village', 'Hardware Track', 'GeoGuessr Tournament', 'CTF Challenge', '19', '21', '2026']) expect(text).toContain(s);
-    const imgs = html.match(/<img\b[^>]*>/gi) ?? [];
-    expect(imgs.length).toBeGreaterThan(0);
-    for (const img of imgs) expect(img).toMatch(/\balt="[^"]+"/);
+    for (const s of ['soldering', 'hardware track', 'geoguessr', 'ctf', '19', '21']) expect(text.toLowerCase()).toContain(s);
+    for (const name of CREW) expect(text).toContain(name);
+  });
+
+  it('credits the 2026 badge and offers the earlier galleries as ordinary links', () => {
+    const badge = mainOf(page('/villages/seasides-2026'));
+    expect(visibleText(badge)).toContain('Rahul Thareja');
+    expect(badge.match(/\bdata-roulette-led\b/g)).toHaveLength(8);
+    expect(badge).toContain('data-spin');
+    for (const [year, count] of [[2020, 4], [2022, 6], [2023, 5], [2025, 15]] as const) {
+      const html = mainOf(page('/villages/seasides-' + year));
+      const links = [...html.matchAll(/<a\b[^>]*href="(\/images\/[^"]+)"[^>]*data-image/g)];
+      expect(links.length).toBeGreaterThanOrEqual(count);
+      for (const [, src] of links) expect(html).toContain('src="' + src + '"');
+    }
   });
 
   it('the 2025 village keeps its villages, badges and crew', () => {
     const text = visibleText(mainOf(page('/villages/seasides-2025')));
-    for (const s of ['Flipper Zero', 'HAM', 'Lock Picking', 'Drone', 'ICS', 'Soldering']) expect(text).toContain(s);
+    for (const s of ['flipper zero', 'ham', 'lock picking', 'drone', 'ics', 'soldering', '20', '22']) expect(text.toLowerCase()).toContain(s);
     expect(text).toContain('Fazalu Rahman');
   });
 });

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { DIST, page, visibleText } from './dist.ts';
+import { DIST, page, SEASIDES_YEARS, visibleText } from './dist.ts';
 
 // Accounts on hw101.me (plan 2): sign-in, joining and settings are pages for one person, kept out of search.
 export const ACCOUNT_ROUTES = ['/sign-in', '/join', '/settings', '/email-preferences'];
@@ -120,7 +120,7 @@ describe('what the server needs from the build (ADR 0010 in hwdojo)', () => {
 
   it('community.json names every village, for badges, as its page is addressed', () => {
     const { villages } = JSON.parse(readFileSync(join(DIST, 'community.json'), 'utf8')) as { villages: { slug: string; name: string }[] };
-    expect(villages).toEqual([{ slug: 'seasides-2026', name: 'Seasides 2026' }, { slug: 'seasides-2025', name: 'Seasides 2025' }]);
+    expect(villages).toEqual(SEASIDES_YEARS.map((year) => ({ slug: `seasides-${year}`, name: `Seasides ${year}` })));
     for (const v of villages) expect(page(`/villages/${v.slug}`)).toContain('<h1');
   });
 });

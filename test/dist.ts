@@ -4,8 +4,14 @@ import { fileURLToPath } from 'node:url';
 
 export const DIST = fileURLToPath(new URL('../dist', import.meta.url));
 
+/** Only years when we ran the Seasides village have pages and member badges. */
+export const SEASIDES_YEARS = [2026, 2025, 2023, 2022, 2020] as const;
+
 /** Every page the site must build, by URL. */
-export const ROUTES: string[] = ['/', '/villages', '/villages/seasides-2026', '/villages/seasides-2025', '/news', '/talks', '/crew', '/invite', '/code-of-conduct', '/privacy'];
+export const ROUTES: string[] = [
+  '/', '/villages', ...SEASIDES_YEARS.map((year) => `/villages/seasides-${year}`),
+  '/news', '/talks', '/crew', '/invite', '/code-of-conduct', '/privacy',
+];
 if (process.env.HW101_JANUARY_2027_ENABLED === 'true') ROUTES.push('/silicon-breach', '/magazine/2027-01');
 
 /** The built HTML for a URL: dist/<path>/index.html, or dist/<name>.html for 404 and 500. */
