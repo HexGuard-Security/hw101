@@ -15,6 +15,8 @@ describe('villages', () => {
 
   it('keeps the conference history and break years distinct from village editions', () => {
     const text = visibleText(mainOf(page('/villages')));
+    expect(text).toMatch(/2021.*COVID-19.*Ham Village at BSides Ahmedabad.*2022/s);
+    expect(text).not.toMatch(/Seedon|Kali on Wheels/i);
     const built = files();
     for (const year of [2019, 2021, 2024]) {
       expect(text).toContain(String(year));
@@ -59,12 +61,23 @@ describe('villages', () => {
     for (const name of CREW) expect(text).toContain(name);
   });
 
-  it('credits the 2026 badge and offers the earlier galleries as ordinary links', () => {
+  it('shows the photographed badge on both pages and credits the 2026 resources', () => {
     const badge = mainOf(page('/villages/seasides-2026'));
     expect(visibleText(badge)).toContain('Rahul Thareja');
-    expect(badge.match(/\bdata-roulette-led\b/g)).toHaveLength(8);
-    expect(badge).toContain('data-spin');
-    for (const [year, count] of [[2020, 4], [2022, 6], [2023, 5], [2025, 15]] as const) {
+    for (const html of [mainOf(page('/villages')), badge]) {
+      expect(html).toContain('src="/images/villages/2026-roulette-lit.webp"');
+      expect(html).not.toMatch(/data-roulette|data-spin/);
+    }
+    for (const href of [
+      'https://github.com/c1ph3r-fsocitey/Seasides-Roulette-2026-Badge',
+      'https://www.tindie.com/products/c1ph3r_fsocitey/seasides-goa-2026-roulette-badge-badgelife/',
+      'https://www.youtube.com/watch?v=ZQ3KkoV0kHc',
+      'https://www.youtube.com/watch?v=WI-bztF82Ww',
+    ]) expect(badge).toContain(`href="${href}"`);
+  });
+
+  it('offers the galleries as ordinary links', () => {
+    for (const [year, count] of [[2020, 4], [2022, 6], [2023, 5], [2025, 15], [2026, 4]] as const) {
       const html = mainOf(page('/villages/seasides-' + year));
       const links = [...html.matchAll(/<a\b[^>]*href="(\/images\/[^"]+)"[^>]*data-image/g)];
       expect(links.length).toBeGreaterThanOrEqual(count);

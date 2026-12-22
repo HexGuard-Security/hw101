@@ -6,18 +6,18 @@ start: 2020-03-03
 end: 2020-03-05
 city: Goa
 venue: International Centre Goa, Dona Paula
-headline: A handwritten sign and a soldering iron
-summary: A handwritten sign marked the first Hardware Hacking Village at Seasides. Visitors pulled up a chair at Seedon’s table for a closer look at tiny boards and a palm-sized drone.
+headline: USB demos and soldering
+summary: The first Hardware Hacking Village at Seasides featured USB demonstrations, soldering, development boards and a miniature drone.
 activities:
-  - name: One-to-one demos
-    text: Seedon D’Souza showed visitors how the electronics in a USB device can change what a computer thinks it has just recognised.
+  - name: USB devices
+    text: A live demonstration showed how a computer identifies a USB device.
   - name: Soldering
-    text: The table doubled as a workbench. A helping hand, a hot iron and a few parts were enough to get started.
-  - name: Boards to take home
-    text: In his account of the conference, Sachin V. remembers leaving the village with a NodeMCU V3 development board to experiment with.
+    text: The workbench had a soldering iron, a board holder and components for practice.
+  - name: Development boards
+    text: The hardware included a NodeMCU V3 development board.
 gallery:
-  - { src: /images/villages/2020-demo.webp, alt: "Seedon demonstrating a small device to visitors seated by the window" }
-  - { src: /images/villages/2020-sign.webp, alt: "Handwritten Hardware Hacking Village sign with Seedon D’Souza’s name" }
+  - { src: /images/villages/2020-demo.webp, alt: "A hardware demonstration for visitors seated by the window" }
+  - { src: /images/villages/2020-sign.webp, alt: "Handwritten Hardware Hacking Village sign at Seasides 2020" }
   - { src: /images/villages/2020-table.webp, alt: "A soldering iron, tools, boards and a miniature drone on the village table" }
   - { src: /images/villages/2020-drone.webp, alt: "A miniature quadcopter with red and blue lights resting on an open palm" }
 galleryCredit: Stills from the OWASP Seasides 2020 highlights in the HW101 archive.
@@ -30,8 +30,6 @@ sources:
   - { label: "HW101 highlights archive", href: "https://github.com/HexGuard-Security/hw101/blob/84cb8b8/village/seasides/index.html" }
 ---
 
-## A second visit
+## Open bench
 
-Akshay Koshti came over after a session on industrial controllers. He remembered how Seedon took time to explain the hardware to each person at the table.
-
-He came back to talk about a project of his own. This time, the question was how to get started building it. That second conversation is a good reason to keep a bench open between conference sessions.
+Between conference sessions, visitors could ask questions about the hardware on display and get one-to-one advice on their own projects.

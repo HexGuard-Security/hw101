@@ -1,6 +1,5 @@
 ---
 import type { CollectionEntry } from 'astro:content';
-import RouletteBadge from './RouletteBadge.astro';
 
 interface Props {
   village: CollectionEntry<'villages'>['data'];
@@ -10,9 +9,7 @@ const { village, detail = false } = Astro.props;
 const cover = village.gallery[0];
 ---
 <div class:list={['art', village.artwork, { detail }]}>
-  {village.artwork === 'roulette' ? (
-    <div class="board-wrap"><RouletteBadge interactive={detail} /></div>
-  ) : village.artwork === 'stickers' ? (
+  {village.artwork === 'stickers' ? (
     <div class="collection">
       <img src="/images/badges/ham-village.webp" alt="HAM Village sticker" />
       <img src="/images/badges/drone-village.webp" alt="Drone Village sticker" />
@@ -33,13 +30,7 @@ const cover = village.gallery[0];
     isolation: isolate;
   }
   .photo-cover { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-  .roulette, .stickers {
-    background:
-      radial-gradient(#ffffff19 1px, transparent 1.1px) center / 15px 15px,
-      radial-gradient(ellipse at 45% 33%, #284343, #0a1217 76%);
-  }
-  .board-wrap { width: 68%; max-width: 21rem; }
-  .detail .board-wrap { width: 76%; padding: .75rem 0 1.25rem; }
+  .portrait .photo-cover { object-position: 50% 56%; }
   .stickers {
     background:
       linear-gradient(25deg, #590a3900 40%, #4350b52b),

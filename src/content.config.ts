@@ -19,7 +19,7 @@ const villages = defineCollection({
     venue: z.string().optional(),
     headline: z.string(),
     summary: z.string(),
-    artwork: z.enum(['photo', 'roulette', 'stickers']).default('photo'),
+    artwork: z.enum(['photo', 'portrait', 'stickers']).default('photo'),
     badge: image.optional(),
     activities: z.array(z.object({ name: z.string(), when: z.string().optional(), text: z.string() })),
     gallery: z.array(image).default([]),

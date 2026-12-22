@@ -6,19 +6,19 @@ import '../../styles/villages.css';
 
 const all = await villages();
 ---
-<Base title="Hardware Hacking Villages" description="Explore HW101 at Seasides in Goa, from a soldering table in 2020 to the Roulette badge in 2026. Browse event photos, challenges, stickers and the crew." path="/villages">
+<Base title="Hardware Hacking Villages" description="HW101’s Hardware Hacking Villages at Seasides in Goa. Browse workshops, badge challenges, photos and results by year." path="/villages">
   <div class="villages wrap">
     <header class="v-intro">
       <div>
         <p class="v-tag">HW101 &nbsp; / &nbsp; Seasides, Goa</p>
         <h1 class="display">Hardware <br />hacking <br /><span>villages</span></h1>
-        <p class="v-lead">It started with a handwritten sign and a table of electronics. Come see what people built, flew and took home from Seasides.</p>
-        <div class="v-links"><a class="button primary" href="#editions">Browse editions ↓</a><a href="#history">The HW101 story</a></div>
+        <p class="v-lead">Workshops, badge challenges and photos from HW101 at Seasides in Goa since 2020.</p>
+        <div class="v-links"><a class="button primary" href="#editions">Browse editions ↓</a><a href="#history">HW101 timeline ↓</a></div>
       </div>
       <div class="prints" aria-hidden="true">
         <div class="print print-back"><img src="/images/villages/2023-stage.webp" alt="" /></div>
         <div class="print print-main"><img src="/images/villages/2022-soldering.webp" width="800" height="533" fetchpriority="high" alt="" /><span>Seasides · Goa, 2022</span></div>
-        <div class="print print-note"><img src="/images/villages/2020-sign.webp" alt="" /><span>Village sign · 2020</span></div>
+        <div class="print print-note"><img src="/images/villages/2020-drone.webp" alt="" /><span>Mini drone · 2020</span></div>
         <img class="iron" src="/images/badges/soldering-village.webp" alt="" />
       </div>
     </header>
@@ -51,49 +51,49 @@ const all = await villages();
     <section class="history" id="history" aria-labelledby="history-title">
       <div>
         <p class="v-tag">Community history</p>
-        <h2 class="display" id="history-title">The HW101<br />story</h2>
-        <p>Hardware Hacking 101 grew out of the Hardware Hacking Village at Seasides. In between trips to Goa, the community taught workshops, brought equipment to other conferences and put lessons online.</p>
+        <h2 class="display" id="history-title">HW101 timeline</h2>
+        <p>Hardware Hacking 101 began at Seasides in Goa. HW101 also runs workshops and villages in Kochi and Ahmedabad.</p>
         <p><a href="https://github.com/HexGuard-Security/hw101/blob/84cb8b8/village.html#L59-L136">HW101’s original event list ↗</a></p>
       </div>
       <ol role="list">
         <li><time>2019</time><div>
-          <h3>Before the village</h3>
-          <p>Goa hosted <a href="https://archive.cis-india.org/internet-governance/news/owasp-seasides-conference">OWASP Seasides in Cavelossim</a> in February. That November, Seedon D’Souza demonstrated Kali on Wheels at <a href="https://bsides-2019.netlify.app/">BSides Ahmedabad</a>.</p>
+          <h3>OWASP Seasides</h3>
+          <p><a href="https://archive.cis-india.org/internet-governance/news/owasp-seasides-conference">Seasides</a> took place in Cavelossim, Goa, in February.</p>
         </div></li>
         <li><time>2020</time><div>
-          <h3>The first Seasides bench</h3>
-          <p>In March, Seedon set up the <a href="/villages/seasides-2020">first Hardware Hacking Village at Seasides</a>. The archive still has the handwritten sign with his name on it.</p>
+          <h3>First Hardware Hacking Village</h3>
+          <p>The <a href="/villages/seasides-2020">March village at Seasides</a> featured USB demos, soldering and development boards.</p>
         </div></li>
         <li><time>2021</time><div>
-          <h3>On the air in Ahmedabad</h3>
-          <p>There was no Seasides village this year. The crew’s event archive records a trip to <a href="https://bsides-2021.netlify.app/ham-village">Ham Village at BSides Ahmedabad</a> for amateur radio.</p>
+          <h3>Amateur radio in Ahmedabad</h3>
+          <p>The Seasides village paused due to COVID-19. HW101 joined <a href="https://bsides-2021.netlify.app/ham-village">Ham Village at BSides Ahmedabad</a>.</p>
         </div></li>
         <li><time>2022</time><div>
-          <h3>From Goa to Kochi and Ahmedabad</h3>
-          <p>After the <a href="/villages/seasides-2022">August workshops in Goa</a>, the calendar included soldering at <a href="https://india.c0c0n.org/2022/IoT_Security_Village">c0c0n’s IoT Security Village</a> in Kochi. In October, Seedon hosted the <a href="https://bsides-2022.netlify.app/village">Drone Hacking Village</a> in Ahmedabad.</p>
+          <h3>Goa, Kochi and Ahmedabad</h3>
+          <p><a href="/villages/seasides-2022">Hardware and drone workshops at Seasides</a>, soldering at <a href="https://india.c0c0n.org/2022/IoT_Security_Village">c0c0n Kochi</a> and the <a href="https://bsides-2022.netlify.app/village">Drone Hacking Village at BSides Ahmedabad</a>.</p>
         </div></li>
         <li><time>2023</time><div>
-          <h3>HW101 gets a home online</h3>
-          <p>Seedon and Mohd. Arif taught a <a href="https://redteamsummit.org/redteam-summit-workshop/">hardware workshop in Kochi</a> in May. The team connected <a href="https://github.com/HexGuard-Security/hw101/commit/8483a08dacb2e66542cfbd4a79ee1f511a1984f2">hw101.me in July</a>. By September, <a href="/villages/seasides-2023">eight stations</a> filled the village in Goa.</p>
+          <h3>Workshops and hw101.me</h3>
+          <p><a href="https://redteamsummit.org/redteam-summit-workshop/">Kochi hardware workshop</a> in May, <a href="https://github.com/HexGuard-Security/hw101/commit/8483a08dacb2e66542cfbd4a79ee1f511a1984f2">hw101.me domain setup</a> in July and <a href="/villages/seasides-2023">eight stations at Seasides</a> in September.</p>
         </div></li>
         <li><time>2024</time><div>
-          <h3>Learning between conferences</h3>
-          <p>There was no Seasides village in 2024. Online, the <a href="https://github.com/HexGuard-Security/hw101/blob/0094d325a0927ffee57b6adab2b932b0b2e4b7b9/learn/index.html#L49-L88">HW101 Learning Hub</a> covered electronics, soldering and Arduino. Members also wrote about <a href="/news/ham">amateur radio</a> and <a href="/news/momentum-firmware">firmware</a>.</p>
+          <h3>HW101 Learning Hub</h3>
+          <p>No village at Seasides. The <a href="https://github.com/HexGuard-Security/hw101/blob/0094d325a0927ffee57b6adab2b932b0b2e4b7b9/learn/index.html#L49-L88">Learning Hub</a> covered electronics, soldering and Arduino. Members published guides on <a href="/news/ham">radio</a> and <a href="/news/momentum-firmware">firmware</a>.</p>
         </div></li>
         <li><time>2025</time><div>
-          <h3>A sticker for every station</h3>
-          <p>A new Badge Quest brought visitors back to Goa. The <a href="/villages/seasides-2025#gallery">sticker collection</a> is a guide to the nine villages that shared the room.</p>
+          <h3>Nine villages and Badge Quest</h3>
+          <p>Participants collected <a href="/villages/seasides-2025#gallery">village stickers</a>, solved puzzles and competed in a hardware CTF.</p>
         </div></li>
         <li><time>2026</time><div>
-          <h3>A badge with a puzzle inside</h3>
-          <p>Builders at the soldering tables assembled <a href="/villages/seasides-2026">Roulette badges</a>. A day of hardware talks and a final round of competitions followed.</p>
+          <h3>Roulette badge</h3>
+          <p><a href="/villages/seasides-2026">Badge soldering and challenges</a>, hardware talks, a CTF and a GeoGuessr tournament.</p>
         </div></li>
       </ol>
     </section>
 
     <aside class="v-invite">
       <div><p class="v-tag">For conference organisers</p><h2 class="display">Host a village</h2>
-        <p>We bring the crew, tools and badges. See what we need from your venue.</p>
+        <p>HW101 provides the crew, tools and badges.</p>
       </div>
       <a class="button primary" href="/invite">Invite HW101 →</a>
     </aside>

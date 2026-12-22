@@ -23,7 +23,7 @@ Each Markdown file in `src/content/villages` creates a public page and a village
 
 Use conference dates for the archive and note individual sessions in the programme. Include source links in the frontmatter. Each gallery image needs an alt description and a local WebP file. The first photograph doubles as the cover. The gallery links work directly when scripts are off.
 
-The original material is preserved in this repository’s history.
+The archive combines material from this repository’s history with credited external sources.
 
 | Year | Archive source |
 | --- | --- |
@@ -31,7 +31,7 @@ The original material is preserved in this repository’s history.
 | 2022 | [Six original photographs](https://github.com/HexGuard-Security/hw101/tree/c5d7918/village/seasides/media) in numerical order show the walkway, workshop, flight, classroom, garden and soldering bench. The [old highlights page](https://github.com/HexGuard-Security/hw101/blob/84cb8b8/village/seasides/index.html) identifies the year. |
 | 2023 | [Seasides film](https://github.com/HexGuard-Security/hw101/blob/84cb8b8/village/seasides/media/seasides2023.mp4) at 209, 213.79, 251, 357.4 and 360.5 seconds |
 | 2025 | [Badge Quest poster](https://github.com/HexGuard-Security/hw101/blob/f98f19b/static/media/img/news.jpeg) and the existing HW101 sticker collection |
-| 2026 | Original interactive illustration based on [Rahul Thareja’s description](https://github.com/c1ph3r-fsocitey/Seasides-Roulette-2026-Badge) of the eight LEDs on his Roulette badge. The illustration runs independently of the board firmware. |
+| 2026 | Four product photos from [Rahul Thareja’s Tindie listing](https://www.tindie.com/products/c1ph3r_fsocitey/seasides-goa-2026-roulette-badge-badgelife/). The [badge repository](https://github.com/c1ph3r-fsocitey/Seasides-Roulette-2026-Badge) documents the design and assembly count. |
 
 ## January 2027 magazine
 

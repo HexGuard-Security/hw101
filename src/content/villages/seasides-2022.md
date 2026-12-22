@@ -6,15 +6,15 @@ start: 2022-08-19
 end: 2022-08-20
 city: Goa
 venue: International Centre Goa, Dona Paula
-headline: From the workbench to the air
-summary: On Friday, the class worked on a small board with a screen and plug-in modules. On Saturday, a drone was flying above the front row.
+headline: Hardware and drone workshops
+summary: Two workshops in Abolim Hall covered IoT hardware, component identification and DJI Tello drone programming.
 activities:
   - name: Hardware workshop
     when: Friday, 19 August
-    text: The training board paired an ATmega328P with a small OLED display. Changing the plug-in module gave the class a different device to investigate.
+    text: Participants worked with an ATmega328P training board, an OLED display and interchangeable modules.
   - name: Drone workshop
     when: Saturday, 20 August
-    text: The class explored flight software and learned how to program a DJI Tello. A small quadcopter flew above the demonstration table.
+    text: Participants programmed a DJI Tello and tested flight commands in a live demonstration.
 gallery:
   - { src: /images/villages/2022-flight.webp, alt: "A quadcopter hovering over the front of the workshop room" }
   - { src: /images/villages/2022-soldering.webp, alt: "Two attendees working with a soldering iron and components at a table" }
@@ -33,8 +33,6 @@ sources:
   - { label: "HW101 photo archive", href: "https://github.com/HexGuard-Security/hw101/blob/84cb8b8/village/seasides/index.html" }
 ---
 
-## Two days in Abolim Hall
+## Reading a circuit board
 
-The same three instructors taught both workshops. On Friday they used the Damn Vulnerable IoT Device, a board made for teaching. One exercise started with the letters printed on a chip. Looking up its datasheet told the class what the chip did and which pins supplied power.
-
-On Saturday, the class moved from reading about components to programming a drone. They could watch the result of a command in the air above the table.
+The hardware workshop used the Damn Vulnerable IoT Device. Participants matched chip markings to datasheets to identify components and locate their power pins.
