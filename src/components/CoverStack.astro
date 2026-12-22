@@ -1,0 +1,90 @@
+---
+import { coverConcepts, issuePath } from '../data/magazine';
+
+// This is a design preview, separate from the catalogue of published issues.
+const covers = [
+  { month: 'January', src: `${issuePath}/cover.webp`, title: 'Can your webcam lie to you?' },
+  ...coverConcepts.map(({ id, month, title }) => ({ month, src: `/magazine/cover-concepts/${id}.webp`, title })),
+];
+---
+<figure aria-label="Silicon Breach covers">
+  <div class="spread" role="radiogroup" aria-label="Choose a cover to bring to the front" aria-describedby="cover-note">
+    {covers.map(({ month, src, title }, index) => (
+      <label>
+        <input type="radio" name="cover" value={month} checked={index === 0}
+          aria-label={`${month} 2027, ${index === 0 ? 'published issue' : 'cover concept'}. ${title}`} />
+        <span class="book">
+          <img src={src} width="794" height="1122" alt={title} fetchpriority={index === 0 ? 'high' : 'auto'} />
+        </span>
+        <span class="month">{month.slice(0, 3)}</span>
+      </label>
+    ))}
+  </div>
+  <figcaption id="cover-note">February–May 2027 are cover concepts.</figcaption>
+</figure>
+<style>
+  figure { width: 100%; margin: 0; min-width: 0; isolation: isolate; }
+  .spread {
+    display: flex;
+    position: relative;
+    justify-content: center;
+    /* Leave room for the fan of covers above the month selectors. */
+    padding-top: 67%;
+    background: radial-gradient(ellipse at 50% 42%, #213d3a 0%, #0c191cc9 39%, transparent 69%);
+  }
+  label { width: min(19%, 4.25rem); cursor: pointer; }
+  input { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); }
+  .month {
+    display: grid;
+    place-items: center;
+    min-height: 2.75rem;
+    font: 500 .83rem/1 var(--hg-font-mono);
+    text-transform: uppercase;
+    letter-spacing: .08em;
+    color: #c1bdb6;
+    border-bottom: 2px solid var(--hg-line);
+  }
+  label:hover .month { color: white; border-color: var(--hg-stone-light); }
+  input:checked ~ .month { color: var(--lime); border-color: var(--lime); }
+  input:focus-visible ~ .month { outline: 2px solid var(--lime); outline-offset: 2px; }
+  figcaption { color: #b4b0a8; text-align: center; font-size: .87rem; line-height: 1.4; margin-top: .85rem; }
+  /* Positions run from -2 to +2, with the selected cover in the middle.
+     Native radios keep both touch and keyboard selection available without JS. */
+  .spread { --jan: 0; --feb: 1; --mar: 2; --apr: -2; --may: -1; }
+  .spread:has([value="February"]:checked) { --jan: -1; --feb: 0; --mar: 1; --apr: 2; --may: -2; }
+  .spread:has([value="March"]:checked) { --jan: -2; --feb: -1; --mar: 0; --apr: 1; --may: 2; }
+  .spread:has([value="April"]:checked) { --jan: 2; --feb: -2; --mar: -1; --apr: 0; --may: 1; }
+  .spread:has([value="May"]:checked) { --jan: 1; --feb: 2; --mar: -2; --apr: -1; --may: 0; }
+  label:nth-child(1) { --slot: var(--jan); }
+  label:nth-child(2) { --slot: var(--feb); }
+  label:nth-child(3) { --slot: var(--mar); }
+  label:nth-child(4) { --slot: var(--apr); }
+  label:nth-child(5) { --slot: var(--may); }
+  .book {
+    --depth: max(var(--slot), calc(-1 * var(--slot)));
+    position: absolute;
+    z-index: calc(3 - var(--depth));
+    left: 30%;
+    top: 3%;
+    width: 40%;
+    aspect-ratio: 794 / 1122;
+    background: #000;
+    border-radius: 2% 1px 1px 1.8%;
+    overflow: hidden;
+    box-shadow: 0 0 0 1px #bbb8aa57, 0 2px #b8b6b1, 0 3px #6c6c68, 0 4px #c7c6bf, 0 .75rem 1.5rem #000a, 0 0 1.25rem #0007;
+    transform: translate(calc(var(--slot) * 30%), calc(var(--depth) * 3%)) rotate(calc(var(--slot) * 13deg)) scale(calc(1 - var(--depth) * .08));
+    transition: transform .42s cubic-bezier(.22, .68, .24, 1), filter .25s;
+  }
+  .book img { width: 100%; height: 100%; }
+  .book::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, #fff3, #ffffff0a 1.25%, #0006 2.4%, #ffffff19 3.7%, transparent 6%),
+      linear-gradient(115deg, #fff1, transparent 35%, transparent 76%, #fff1);
+  }
+  input:checked + .book { cursor: default; }
+  @media (hover:hover) {
+    input:not(:checked) + .book:hover { filter: brightness(1.25); }
+  }
+</style>
