@@ -17,6 +17,22 @@ pnpm test                # builds the site, then checks every page
 
 Open a pull request against `main`. CI runs the same checks.
 
+## Village archive
+
+Each Markdown file in `src/content/villages` creates a public page and a village entry in the community badge list. Keep the file name stable. Use the timeline in `src/pages/villages/index.astro` for conference history, other workshops and online milestones. In particular, 2019 provides conference context and there were no Seasides village editions in 2021 or 2024.
+
+Use conference dates for the archive and note individual sessions in the programme. Include source links in the frontmatter. Each gallery image needs an alt description and a local WebP file. The first photograph doubles as the cover. The gallery links work directly when scripts are off.
+
+The original material is preserved in this repository’s history.
+
+| Year | Archive source |
+| --- | --- |
+| 2020 | [OWASP Seasides film](https://github.com/HexGuard-Security/hw101/blob/84cb8b8/village/seasides/media/2020-highlights.mp4) at 22.5, 25.5, 29.5 and 30.5 seconds |
+| 2022 | [Six original photographs](https://github.com/HexGuard-Security/hw101/tree/c5d7918/village/seasides/media) in numerical order show the walkway, workshop, flight, classroom, garden and soldering bench. The [old highlights page](https://github.com/HexGuard-Security/hw101/blob/84cb8b8/village/seasides/index.html) identifies the year. |
+| 2023 | [Seasides film](https://github.com/HexGuard-Security/hw101/blob/84cb8b8/village/seasides/media/seasides2023.mp4) at 209, 213.79, 251, 357.4 and 360.5 seconds |
+| 2025 | [Badge Quest poster](https://github.com/HexGuard-Security/hw101/blob/f98f19b/static/media/img/news.jpeg) and the existing HW101 sticker collection |
+| 2026 | Original interactive illustration based on [Rahul Thareja’s description](https://github.com/c1ph3r-fsocitey/Seasides-Roulette-2026-Badge) of the eight LEDs on his Roulette badge. The illustration runs independently of the board firmware. |
+
 ## January 2027 magazine
 
 The main navigation and footer link to the magazine home at `/silicon-breach`. The magazine home, navigation links, home page promotion, cover and issue preview at `/magazine/2027-01` are off by default. To see them locally or test both builds, run these commands in this repository.

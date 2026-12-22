@@ -1,145 +1,131 @@
 ---
 import { render } from 'astro:content';
-import PageHead from '../../components/PageHead.astro';
 import Base from '../../layouts/Base.astro';
+import VillageArt from '../../components/VillageArt.astro';
 import { crew, villageDates, villages } from '../../lib/content';
+import '../../styles/villages.css';
 
 export async function getStaticPaths() {
-  return (await villages()).map((v) => ({ params: { slug: v.id }, props: { v } }));
+  const all = await villages();
+  return all.map((v, index) => ({
+    params: { slug: v.id },
+    props: { v, older: all[index + 1], newer: all[index - 1] },
+  }));
 }
-const { v } = Astro.props;
+const { v, older, newer } = Astro.props;
 const { Content } = await render(v);
-const photos = new Map((await crew()).filter((c) => c.data.photo).map((c) => [c.data.name, c.data.photo!]));
 const d = v.data;
-// Faces only when the whole crew has one: a list with one photo in twenty reads as a mistake.
-const showPhotos = d.crew.length > 0 && d.crew.every((name) => photos.has(name));
+const photos = new Map((await crew()).filter((c) => c.data.photo).map((c) => [c.data.name, c.data.photo!]));
+const showPhotos = d.crew.every((name) => photos.has(name));
+const galleryTitle = d.artwork === 'stickers' ? 'Poster and stickers' : 'Photo gallery';
 ---
-<Base title={`${d.conference} ${d.year}`} description={d.summary} path={`/villages/${v.id}`}>
-  <PageHead label={`Village · ${villageDates(d)}${d.city ? ` · ${d.city}` : ''}`} title={`${d.conference} ${d.year}`} lede={d.summary} />
+<Base title={d.title} description={d.summary} path={'/villages/' + v.id}>
+  <article class="villages wrap">
+    <nav class="v-back" aria-label="Village archive"><a href="/villages">← All villages</a></nav>
+    <header class="v-detail">
+      <div>
+        <p class="v-tag">Hardware Hacking Village</p>
+        <h1 class="display">{d.conference} <span>{d.year}</span></h1>
+        <p class="v-place">{villageDates(d)}{d.venue && <span>{d.venue}</span>}</p>
+        <p class="v-lead">{d.summary}</p>
+        <nav class="v-links" aria-label="On this page">
+          <a href="#programme">Programme ↓</a>
+          {d.gallery.length > 0 && <a href="#gallery">{galleryTitle} ↓</a>}
+          {d.crew.length > 0 && <a href="#crew">People ↓</a>}
+        </nav>
+      </div>
+      <figure>
+        <VillageArt village={d} detail />
+        {d.artwork === 'roulette' && <figcaption>Interactive illustration inspired by Rahul Thareja’s Roulette badge.</figcaption>}
+      </figure>
+    </header>
 
-  <section class="wrap block" aria-labelledby="what">
-    <h2 id="what" class="label">What we ran</h2>
-    <ul class="activities">
-      {d.activities.map((a) => (
-        <li class="panel">
-          <h3>{a.name}</h3>
-          {a.when && <p class="label">{a.when}</p>}
-          <p class="muted">{a.text}</p>
-        </li>
-      ))}
-    </ul>
-  </section>
+    <div class="v-account">
+      <section class="v-story">
+        <p class="v-tag">{d.conference} &nbsp; / &nbsp; {d.year}</p>
+        <Content />
+        {d.links.length > 0 && <ul role="list">
+          {d.links.map((link) => <li><a href={link.href}>{link.label} →</a></li>)}
+        </ul>}
+      </section>
+      <section id="programme" aria-labelledby="programme-title">
+        <h2 id="programme-title" class="display">Programme</h2>
+        <ol class="v-programme" role="list">
+          {d.activities.map((step,i) => (
+            <li>
+              <span aria-hidden="true">{String(i+1).padStart(2,'0')}</span>
+              <div>
+                {step.when && <p class="v-time">{step.when}</p>}
+                <h3>{step.name}</h3>
+                <p>{step.text}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </section>
+    </div>
 
-  {d.gallery.length > 0 && (
-    <section class="wrap block" aria-labelledby="gallery">
-      <h2 id="gallery" class="label">Badges and pictures</h2>
-      <ul class="gallery">
-        {d.gallery.map((g) => (
-          <li><img src={g.src} alt={g.alt} loading="lazy" /></li>
-        ))}
+    {d.gallery.length > 0 && (
+      <section id="gallery" data-gallery aria-labelledby="gallery-title">
+        <div class="v-section">
+          <h2 id="gallery-title" class="display">{galleryTitle}</h2>
+          <p class="v-tag">{d.gallery.length} images</p>
+        </div>
+        {d.galleryCredit && <p class="v-credit">{d.galleryCredit}</p>}
+        <ul role="list" class:list={['v-grid', { 'sticker-grid': d.artwork === 'stickers' }]}>
+          {d.gallery.map((image) => <li>
+            <a href={image.src} data-image>
+              <img src={image.src} alt={image.alt} loading="lazy" decoding="async" />
+              <span aria-hidden="true">↗</span>
+            </a>
+          </li>)}
+        </ul>
+        <dialog class="v-viewer" aria-label={galleryTitle + ', ' + d.year}>
+          <div class="v-toolbar">
+            <p class="v-tag">{d.conference} {d.year}</p>
+            <button type="button" aria-label="Close viewer" data-close autofocus>×</button>
+          </div>
+          <div class="v-full" data-full></div>
+          <div class="v-toolbar">
+            <button type="button" aria-label="Previous image" data-prev>←</button>
+            <p aria-live="polite" aria-atomic="true" data-caption></p>
+            <button type="button" aria-label="Next image" data-next>→</button>
+          </div>
+        </dialog>
+      </section>
+    )}
+
+    {d.crew.length > 0 && (
+      <section id="crew" aria-labelledby="crew-title">
+        <div class="v-section">
+          <h2 class="display" id="crew-title">{d.crewLabel}</h2>
+          <a href="/crew">Meet the crew →</a>
+        </div>
+        <ul class="v-people" role="list">
+          {d.crew.map((name) => <li>
+            {showPhotos && <img src={photos.get(name)} alt={'Photo of ' + name} width="48" height="48" loading="lazy" />}
+            {name}
+          </li>)}
+        </ul>
+      </section>
+    )}
+
+    <section class="v-sources" aria-labelledby="sources-title">
+      <h2 class="v-tag" id="sources-title">Sources</h2>
+      <ul role="list">
+        {d.sources.map((source) => <li><a href={source.href}>{source.label} <span aria-hidden="true">↗</span></a></li>)}
       </ul>
     </section>
-  )}
-
-  <section class="wrap block">
-    <div class="prose"><Content /></div>
-  </section>
-
-  {d.crew.length > 0 && (
-    <section class="wrap block" aria-labelledby="crew">
-      <h2 id="crew" class="label">Crew that year</h2>
-      <ul class="crew">
-        {d.crew.map((name) => (
-          <li>
-            {showPhotos && <img src={photos.get(name)} alt={`Photo of ${name}`} width="48" height="48" loading="lazy" />}
-            <span>{name}</span>
-          </li>
-        ))}
-      </ul>
-    </section>
-  )}
-
-  {d.links.length > 0 && (
-    <section class="wrap block">
-      <ul class="links">
-        {d.links.map((l) => <li><a class="button" href={l.href}>{l.label}</a></li>)}
-      </ul>
-    </section>
-  )}
-
-  <section class="wrap block">
-    <p><a href="/villages">← All villages</a></p>
-  </section>
+    <nav class="neighbours" aria-label="More villages">
+      {older && <a href={'/villages/' + older.id} rel="prev">
+        <span>← Earlier edition</span><strong class="display">{older.data.conference} {older.data.year}</strong>
+      </a>}
+      {newer && <a href={'/villages/' + newer.id} rel="next">
+        <span>Later edition →</span><strong class="display">{newer.data.conference} {newer.data.year}</strong>
+      </a>}
+    </nav>
+  </article>
 </Base>
-<style>
-  .block {
-    margin-top: 3rem;
-  }
-  .activities {
-    list-style: none;
-    padding: 0;
-    margin: 1rem 0 0;
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
-    gap: 1rem;
-  }
-  .activities h3 {
-    font-size: 1.25rem;
-    margin: 0 0 0.25rem;
-  }
-  .activities .label {
-    margin: 0 0 0.75rem;
-    color: var(--hg-signal);
-  }
-  .gallery {
-    list-style: none;
-    padding: 0;
-    margin: 1rem 0 0;
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr));
-    gap: 1rem;
-  }
-  .gallery li {
-    background: var(--hg-ink);
-    border: 1px solid var(--hg-line);
-    padding: 0.75rem;
-    display: grid;
-    place-items: center;
-    aspect-ratio: 1;
-  }
-  .gallery img {
-    max-height: 100%;
-    object-fit: contain;
-  }
-  .gallery li:first-child {
-    grid-column: span 2;
-    grid-row: span 2;
-  }
-  .crew {
-    list-style: none;
-    padding: 0;
-    margin: 1rem 0 0;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.75rem 1.5rem;
-  }
-  .crew li {
-    display: flex;
-    align-items: center;
-    gap: 0.6rem;
-  }
-  .crew img {
-    width: 48px;
-    height: 48px;
-    border-radius: 50%;
-    object-fit: cover;
-    filter: grayscale(1);
-  }
-  .links {
-    list-style: none;
-    padding: 0;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.75rem;
-  }
-</style>
+<script>
+  import '../../scripts/village-gallery.ts';
+</script>

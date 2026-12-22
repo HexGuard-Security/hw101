@@ -12,17 +12,23 @@ const villages = defineCollection({
     title: z.string(),
     conference: z.string(),
     year: z.number().int(),
-    /** Exact dates, when we have them on record; otherwise only the year shows. */
+    /** Conference dates. A workshop may occupy only part of the programme. */
     start: z.coerce.date().optional(),
     end: z.coerce.date().optional(),
     city: z.string().optional(),
+    venue: z.string().optional(),
+    headline: z.string(),
     summary: z.string(),
+    artwork: z.enum(['photo', 'roulette', 'stickers']).default('photo'),
     badge: image.optional(),
     activities: z.array(z.object({ name: z.string(), when: z.string().optional(), text: z.string() })),
     gallery: z.array(image).default([]),
+    galleryCredit: z.string().optional(),
     /** The crew that year, by name. */
     crew: z.array(z.string()).default([]),
+    crewLabel: z.string().default('Village crew'),
     links: z.array(link).default([]),
+    sources: z.array(z.object({ label: z.string(), href: z.url({ protocol: /^https$/ }) })).min(1),
   }),
 });
 

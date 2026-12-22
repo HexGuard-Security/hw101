@@ -5,38 +5,39 @@ year: 2026
 start: 2026-02-19
 end: 2026-02-21
 city: Goa
-summary: Three days of soldering, hardware security talks, challenges and hands-on hacking, with a daily swag drop and a badge that hid a challenge.
+venue: International Centre Goa, Dona Paula
+headline: Eight lights and a hidden challenge
+summary: Visitors built a working Roulette badge, then tried to discover what else it could do. The Hardware Track filled Friday, with a CTF and GeoGuessr tournament on Saturday.
+artwork: roulette
 activities:
-  - name: Daily Swag Drop
-    when: All three days
-    text: Stickers, limited-edition t-shirts and other goodies, different every day, first come first served.
   - name: Soldering Village
-    when: Days 1 and 2, drop in any time
-    text: Build your own badge, from first-timers to old hands. The badge hid a hardware and firmware challenge with prizes for those who cracked it. Can't solder? Post about the conference and take one home anyway.
+    when: 19–20 February
+    text: Volunteers helped first-time builders assemble a badge, check the solder joints and bring the lights to life.
+  - name: Badge challenge
+    when: 19–20 February
+    text: A working badge was the starting point. Players had until Friday to investigate the puzzle in its hardware and firmware and submit a solution.
   - name: Hardware Track
-    when: Day 2
-    text: A day of talks on embedded systems, satellite and RF hacking, OT and ICS security, hardware reverse engineering and IoT.
-  - name: GeoGuessr Tournament
-    when: Day 3
-    text: A hundred players, geo OSINT challenges, prizes for the top finishers and bragging rights for life.
+    when: 20 February
+    text: Friday’s programme covered embedded devices, industrial systems, firmware analysis, satellites and radio.
   - name: CTF Challenge
-    when: Day 3
-    text: Hardware security challenges, reverse engineering puzzles and some web exploitation, with a live leaderboard.
+    when: 21 February
+    text: The capture-the-flag competition mixed hardware, reverse engineering and web puzzles on a live scoreboard.
+  - name: GeoGuessr tournament
+    when: 21 February
+    text: Up to 100 players could enter the location challenge. Their task was to work out where an image was taken from the clues in the scene.
+  - name: Daily swag drop
+    when: All three days
+    text: Each morning brought a different selection of stickers, limited-run shirts and other giveaways.
 crew: ["Adlin Seedon D'Souza", Sanju Patil, Mohd. Arif, Fazalu, Abhinav, Minhaj, Muhsin, Rageet, Kiran Gupta, Kartheek, Chanchal Kalnarayan]
+sources:
+  - { label: "Rahul Thareja’s Roulette badge", href: "https://github.com/c1ph3r-fsocitey/Seasides-Roulette-2026-Badge" }
+  - { label: "HW101 event programme", href: "https://github.com/HexGuard-Security/hw101/blob/0d796d2daefaf0a8021dd4148b152f3f160a005c/index.html#L1075-L1114" }
 ---
 
-## Schedule
+## Inside the Roulette badge
 
-**Day 1, 19 February.** Swag drop, the Soldering Village opens, the badge challenge begins, and a lot of meeting other hardware hackers.
+Eight lights, one tiny controller. Rahul Thareja designed the badge around an ATtiny85. To control all eight LEDs with so few pins, he added a second chip that remembers which lights should be on.
 
-**Day 2, 20 February.** Swag drop, the last day to build your badge, the Hardware Track all day, and badge challenge submissions.
+That chip, a 74HC595 shift register, lets the controller send the pattern one bit at a time. Once the pattern is ready, the lights change together.
 
-**Day 3, 21 February.** Final swag drop, the CTF and the GeoGuessr tournament, prizes for the badge challenge, CTF and GeoGuessr winners, and a closing celebration.
-
-## The call for papers
-
-The Hardware Track asked for original research and practical demonstrations: real-world case studies and tools, technical deep dives for intermediate to advanced audiences, in 30 to 45 minute slots. Topics ran from embedded systems, satellites and OT/ICS to side channels, firmware analysis, RF, JTAG and chip decapping.
-
-## Prizes
-
-Limited-edition swag that money can't buy, mystery prizes for outstanding hacks and creative solutions, and eternal glory: your name in hardware hacking history.
+In his project notes, Rahul reports that more than 300 people assembled the badge at Seasides.

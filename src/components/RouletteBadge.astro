@@ -1,0 +1,226 @@
+---
+// Original illustration inspired by Rahul Thareja's 2026 Roulette badge.
+// https://github.com/c1ph3r-fsocitey/Seasides-Roulette-2026-Badge
+interface Props { interactive?: boolean }
+const { interactive = false } = Astro.props;
+const id = (part: string) => (interactive ? 'roulette-play-' : 'roulette-art-') + part;
+const paint = (part: string) => 'url(#' + id(part) + ')';
+const lights = Array.from({ length: 8 }, (_, n) => n);
+const chips = [
+  { x: -33, y: 5, pins: 4, width: 84, height: 49, name: 'ATtiny85' },
+  { x: 0, y: 82, pins: 8, width: 120, height: 29, name: '74HC595' },
+];
+---
+
+<div class="roulette" data-roulette={interactive ? '' : undefined}>
+  <svg class="board" xmlns="http://www.w3.org/2000/svg" viewBox="-252 -252 504 504" role="img"
+    aria-label="Illustration of the Seasides 2026 Roulette badge with eight amber LEDs around an ATtiny85 chip">
+    <defs>
+      <linearGradient id={id('mask')} x1="15%" y1="0%" x2="75%" y2="100%">
+        <stop stop-color="#268e88" />
+        <stop offset=".3" stop-color="#0f625e" />
+        <stop offset=".64" stop-color="#063e40" />
+        <stop offset="1" stop-color="#031f29" />
+      </linearGradient>
+      <linearGradient id={id('gold')} x1="20%" y1="0%" x2="75%" y2="100%">
+        <stop stop-color="#ffec9d" />
+        <stop offset=".28" stop-color="#c28332" />
+        <stop offset=".6" stop-color="#ffdf83" />
+        <stop offset="1" stop-color="#956222" />
+      </linearGradient>
+      <linearGradient id={id('tin')}>
+        <stop stop-color="#73797f" />
+        <stop offset=".25" stop-color="#fff" />
+        <stop offset=".7" stop-color="#a5acb2" />
+        <stop offset="1" stop-color="#363c43" />
+      </linearGradient>
+      <linearGradient id={id('case')} x1="0%" y1="0%" x2="50%" y2="100%">
+        <stop stop-color="#42454b" />
+        <stop offset="1" stop-color="#14151a" />
+      </linearGradient>
+      <radialGradient id={id('lens')} cx=".32" cy=".24" r=".8">
+        <stop stop-color="#fff8bf" />
+        <stop offset=".28" stop-color="#ffbd44" />
+        <stop offset=".82" stop-color="#e2530b" />
+        <stop offset="1" stop-color="#8e290b" />
+      </radialGradient>
+      <radialGradient id={id('bloom')}>
+        <stop stop-color="#ffffd6" />
+        <stop offset=".24" stop-color="#ffcf19" stop-opacity=".98" />
+        <stop offset=".45" stop-color="#ff8d03" stop-opacity=".56" />
+        <stop offset="1" stop-color="#ff5f00" stop-opacity="0" />
+      </radialGradient>
+      <path id={id('cut')} fill-rule="evenodd"
+        d="M-84-222H-52L-35-241Q-33-244-28-244H28Q33-244 35-241L52-222H84Q92-222 99-215L215-99Q222-92 222-84V84Q222 92 215 99L99 215Q92 222 84 222H-84Q-92 222-99 215L-215 99Q-222 92-222 84V-84Q-222-92-215-99L-99-215Q-92-222-84-222Z M-20-231a7 7 0 0 0 0 14h40a7 7 0 0 0 0-14Z" />
+      <g id={id('via')}>
+        <circle r="3.1" fill={paint('gold')} /><circle r="1.65" fill="#032326" />
+      </g>
+      <g id={id('sector')}>
+        <path stroke="#021c1e" stroke-width="5" stroke-opacity=".48" fill="none"
+          d="M-15-161v36l16 16v16m17-59v18l13 13v21m8-72v26l8 8v25M-9-191h24l18 18v28l-4 4M-40-180v33l9 9v31" />
+        <path stroke="#64dfbd" stroke-width="1.75" stroke-opacity=".34" fill="none"
+          d="M-15-161v36l16 16v16m17-59v18l13 13v21m8-72v26l8 8v25M-9-191h24l18 18v28l-4 4M-40-180v33l9 9v31" />
+        <path d="M-64-181A192 192 0 0 1-26-190M26-190A192 192 0 0 1 64-181M-44-112A120 120 0 0 1 44-112"
+          fill="none" stroke="#a6edcf" stroke-width="1.6" opacity=".72" />
+        <path d="M-79-194l8 20m-12 11 15 7M79-194l-8 20m12 11-15 7" fill="none" stroke="#eed688" stroke-width="2" />
+        <g fill={paint('gold')}>
+          {[-2,-1,0,1,2].map((i) => <rect x={i * 10 - 3} y="-212" width="6" height="9" rx="2" />)}
+        </g>
+        <use href={'#' + id('via')} x="-40" y="-180" />
+        <use href={'#' + id('via')} x="39" y="-172" />
+        <use href={'#' + id('via')} x="48" y="-137" />
+        <use href={'#' + id('via')} x="-31" y="-135" />
+        <g transform="translate(-58 -145) rotate(-22)">
+          <rect x="-7" y="-16" width="14" height="32" rx="2" fill="#042322" />
+          <rect x="-5.5" y="-15" width="11" height="26" rx="2" fill={paint('tin')} />
+          <rect x="-5.5" y="-10" width="11" height="16" fill="#191c1c" />
+          <path d="M-5-8V4" stroke="#515555" stroke-width="1.5" />
+        </g>
+        <circle r="23" cy="-154" stroke="#b4d7c5" stroke-width="1.6" fill="#083e3d" />
+        <circle r="19" cy="-152" fill="#030d0e" opacity=".71" />
+        <rect x="-20" y="-160" width="40" height="12" rx="3" fill={paint('tin')} />
+        <circle r="16" cy="-154" fill={paint('gold')} />
+        <circle r="14" cy="-154" fill="#521e08" />
+        <circle r="12.5" cy="-154" fill={paint('lens')} />
+        <path d="M-9-157Q-7-164 1-164" stroke="#fffbca" stroke-width="2.5" fill="none" stroke-linecap="round" />
+      </g>
+    </defs>
+    <g transform="translate(0 3) rotate(-12) skewX(3) scale(.985 .916)" text-anchor="middle">
+      <use href={'#' + id('cut')} y="9" fill="#010d10" stroke="#000" stroke-width="4" />
+      <use href={'#' + id('cut')} y="7" fill="#104748" stroke="#457973" stroke-width="2" />
+      <use href={'#' + id('cut')} y="4" fill="#082525" />
+      <use href={'#' + id('cut')} fill={paint('mask')} stroke="#69c2ac" stroke-width="2.4" />
+      <use href={'#' + id('cut')} transform="scale(.966)" fill="none" stroke={paint('gold')} stroke-width="1.6" />
+      <rect x="-29" y="-233" width="58" height="18" rx="9" stroke={paint('gold')} stroke-width="4" fill="#030c0e" />
+      <circle r="176" stroke="#00181d" stroke-opacity=".2" stroke-width="67" fill="none" />
+      <circle r="198" stroke="#d8f9d2" stroke-dasharray="2 6" pathLength="1280" stroke-width="5" fill="none" opacity=".5" />
+      {lights.map((i) => (
+        <g transform={'rotate(' + i * 45 + ')'} data-roulette-led={i} class:list={['led', { lit: i === 1 }]}>
+          <use href={'#' + id('sector')} />
+          <g class="shine">
+            <circle r="53" cy="-154" fill={paint('bloom')} />
+            <circle r="12" cy="-154" fill="#ffffdd" />
+            <path d="M-6-122 0-129 6-122Z" fill="#fff" />
+          </g>
+          <text transform={'translate(0 -188) rotate(' + -i * 45 + ')'} y="5" font-weight="500" font-size="16" fill="#f8e8bc">{i + 1}</text>
+        </g>
+      ))}
+      <circle r="112" fill="#032c30" fill-opacity=".77" stroke="#86bda3" stroke-width="1.2" />
+      <path d="M-108-29h13l17 17v33l-15 15h-9m-1 7h18l14-14V9m-24 46h27l26-26M95-37 73-15v36l21 21h10M52-27v42L75 38v11l-9 9h-13M19-24v37l18 18v20l9 9v13M-48 70V26m11 3v15l8 8h19l9 9v15"
+        stroke="#2d8073" stroke-width="2.5" fill="none" />
+      <g fill="#dcf8df" font-weight="500">
+        <text y="-85" font-size="14" letter-spacing="1.5">SEASIDES</text>
+        <text y="-45" class="title" textLength="160" lengthAdjust="spacingAndGlyphs">ROULETTE</text>
+        <path d="M-48-89h-13m109 0h13" stroke="#ffcb71" stroke-width="3" />
+        <text x="51" y="50" font-size="12" letter-spacing="1">2026</text>
+      </g>
+      {chips.map(({ x, y, pins, width, height, name }) => (
+        <g transform={'translate(' + x + ' ' + y + ')'}>
+          {Array.from({ length: pins }, (_, n) => (
+            <rect x={(n - (pins - 1) / 2) * (width / pins) - 4} y={-height / 2 - 10} width="8" height={height + 20}
+              fill={paint('tin')} stroke="#062225" rx="2" />
+          ))}
+          <rect x={-width / 2} y={-height / 2 + 3} width={width} height={height + 1} rx="3" fill="#050909" />
+          <rect x={-width / 2} y={-height / 2} width={width} height={height} rx="3" fill={paint('case')} stroke="#090c0c" stroke-width="2" />
+          <path d={'M' + (-width / 2 + 2) + ' ' + (height / 2 - 3) + 'v-' + (height - 5) + 'h' + (width - 4)}
+            fill="none" stroke="#727677" stroke-opacity=".7" stroke-width="2" />
+          <circle cx={-width / 2 + 8} cy={-height / 2 + 8} r="3" fill="#101313" />
+          <text y="5" font-size="14" font-weight="500" fill="#dfded6">{name}</text>
+        </g>
+      ))}
+      <g transform="translate(52 2)">
+        <rect x="-32" y="-18" width="64" height="36" rx="3" fill={paint('tin')} />
+        <rect x="-26" y="-24" width="52" height="54" rx="6" fill="#061114" />
+        <rect x="-24" y="-24" width="48" height="48" rx="5" fill={paint('tin')} stroke="#101a18" stroke-width="2" />
+        <path d="M-17-17h34m0 34h-34" fill="none" stroke="#283138" stroke-dasharray=".1 33.9" stroke-linecap="round" stroke-width="6" />
+        <circle r="17" fill="#1a2022" />
+        <circle r="14" fill="#8a310f" />
+        <circle cy="-3" r="13" fill="#ff6523" stroke="#ff9e51" stroke-width="1.5" />
+      </g>
+    </g>
+  </svg>
+  {interactive && (
+    <div class="controls">
+      <button type="button" data-spin hidden>
+        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M17 8a7.3 7.3 0 1 0-.5 6M12 8h5.5V2.5" />
+        </svg>
+        Spin LEDs
+      </button>
+      <span role="status" aria-atomic="true"></span>
+    </div>
+  )}
+</div>
+
+<script>
+  for (const badge of document.querySelectorAll<HTMLElement>('[data-roulette]')) {
+    const button = badge.querySelector<HTMLButtonElement>('[data-spin]')!;
+    const status = badge.querySelector<HTMLElement>('[role="status"]')!;
+    const lights = Array.from(badge.querySelectorAll('[data-roulette-led]'));
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let current = lights.findIndex((light) => light.classList.contains('lit'));
+    button.hidden = false;
+    button.addEventListener('click', () => {
+      if (button.getAttribute('aria-disabled') === 'true') return;
+      button.setAttribute('aria-disabled', 'true');
+      const steps = lights.length + 1 + Math.floor(Math.random() * (lights.length - 1));
+      const start = current;
+      function advance(step: number) {
+        if (motion.matches) step = steps;
+        lights[current]!.classList.remove('lit');
+        current = (start + step) % lights.length;
+        lights[current]!.classList.add('lit');
+        if (step < steps) {
+          window.setTimeout(() => advance(step + 1), 62 + 185 * (step / steps) ** 4);
+        } else {
+          button.removeAttribute('aria-disabled');
+          status.textContent = 'Stopped on LED ' + (current + 1) + '.';
+        }
+      }
+      advance(1);
+    });
+  }
+</script>
+
+<style>
+  .roulette { width: 100%; min-width: 0; }
+  .board {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1;
+    overflow: visible;
+    filter: drop-shadow(0 .8rem .75rem #0009);
+    font-family: var(--hg-font-mono);
+  }
+  .title { font: 800 37px/1 var(--hg-font-text); font-stretch: 75%; fill: #fff1cd; stroke: #fff1cd; stroke-width: 1; }
+  .led .shine { opacity: 0; transition: opacity .14s ease-out; }
+  .led.lit .shine { opacity: 1; transition: none; }
+  .controls { display: flex; justify-content: center; position: relative; }
+  button:not([hidden]) {
+    display: inline-flex;
+    align-items: center;
+    gap: .55rem;
+    min-height: 2.75rem;
+    padding: .55rem 1rem;
+    color: var(--hg-bone);
+    background: #141614;
+    border: 1px solid #81705a;
+    border-radius: .3rem;
+    font: 500 .875rem/1.2 var(--hg-font-mono);
+    cursor: pointer;
+  }
+  button svg { color: var(--hg-signal); }
+  button:hover, button[aria-disabled] { border-color: var(--hg-signal); }
+  button[aria-disabled] { cursor: progress; }
+  [role="status"] {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    overflow: hidden;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .led .shine { transition: none; }
+  }
+</style>
