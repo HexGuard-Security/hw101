@@ -36,7 +36,9 @@ describe('January magazine publication', () => {
     expect(home).toContain(`href="${path}"`);
     const introduction = visibleText(home.split('id="latest"')[0]);
     expect(introduction).toContain('Hardware Security Monthly');
-    expect(introduction).toContain('Silicon Breach is HexGuard’s monthly magazine');
+    expect(introduction).toContain('By HW101');
+    expect(introduction).toContain('Silicon Breach is HW101’s monthly magazine');
+    expect(page(magazine)).toContain('description" content="Silicon Breach is HW101’s monthly hardware security magazine.');
     expect(introduction).toContain('Reader challenge');
     expect(introduction).not.toContain('January 2027');
     expect(home).toContain('href="#latest"');
@@ -67,12 +69,13 @@ describe('January magazine publication', () => {
     expect(mainOf(page('/'))).toContain(`href="${path}"`);
     for (const url of ['/', magazine, path]) {
       const html = mainOf(page(url));
+      expect(visibleText(html)).not.toMatch(/HexGuard’s (monthly|hardware security) magazine/i);
       expect(html).toContain(`src="${path}/cover.webp"`);
       expect(html).toContain('href="/sign-in?next=%2Fmagazine%2F2027-01"');
       expect(html).not.toContain('/api/community/magazine');
       expect(visibleText(html)).toContain('Register free to read');
     }
-    expect(visibleText(page(path))).toContain('free for every HW101 member');
+    expect(visibleText(page(path))).toContain('HW101’s hardware security magazine is free for every HW101 member');
     expect(visibleText(page(path))).toContain('The 499 ms puzzle');
     expect(visibleText(page(path))).toContain('Three photos finish saving after the camera light goes dark');
   });
