@@ -1,20 +1,16 @@
 ---
-/** The HW101 text wordmark, until the hw101-brand repo supplies the logo. */
+/** The HW101 logo, linked home. The file is hw101-lockup-horizontal-color-on-dark.svg from hw101-brand. */
 ---
-<a class="wordmark" href="/" aria-label="HW101 home"><span class="hw">HW</span><span class="n">101</span></a>
+<a class="wordmark" href="/" aria-label="HW101 home"><img src="/logo.svg" alt="" width="1344" height="382" /></a>
 <style>
   .wordmark {
-    font-stretch: 75%;
-    font-weight: 800;
-    font-size: 1.6rem;
-    letter-spacing: 0.02em;
-    text-decoration: none;
-    line-height: 1;
+    display: block;
+    flex: none;
   }
-  .n {
-    color: var(--pop-lime);
-  }
-  .wordmark:hover {
-    color: var(--hg-bone);
+  /* The file has clear space built in, so it is pulled left to line the hexagon up with the page. */
+  img {
+    width: auto;
+    height: 2.25rem;
+    margin-left: -0.19rem;
   }
 </style>
