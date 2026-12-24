@@ -297,6 +297,7 @@ const pillars = [
   .feature img {
     height: 27rem;
     object-position: 50% 56%;
+    mask-image: linear-gradient(#000 70%, #0000);
   }
   /* The shade belongs to the words, so they stay readable over any photo and at any length. */
   .photo .words {
@@ -409,6 +410,9 @@ const pillars = [
     font: 800 1.625rem / 1.1 var(--hg-font-display);
     text-transform: uppercase;
     text-decoration: none;
+  }
+  .forum-recent :global(.recent-threads a:focus-visible) {
+    box-shadow: none;
   }
 
   /* A solid lime page to close on, so its label, button and focus ring turn black. */

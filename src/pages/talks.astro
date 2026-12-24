@@ -62,7 +62,9 @@ const today = iso(new Date());
     font-size: clamp(1.875rem, 1.25rem + 2.5vw, 3rem);
     text-wrap: balance;
   }
+  /* A block, so focus draws one ring round the title and not one for each line. */
   h2 a {
+    display: inline-block;
     text-decoration: none;
   }
   .who,
@@ -94,6 +96,7 @@ const today = iso(new Date());
   }
   .soon a:focus-visible {
     outline-color: var(--hg-void);
+    box-shadow: 0 0 0 3px var(--colour);
   }
   .soon .mag-tag {
     background: var(--hg-void);

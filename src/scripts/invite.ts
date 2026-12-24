@@ -1,4 +1,6 @@
 /** /invite: posts to /api/invite (Turnstile token in a header) and says what happens next. */
+import { showStatus } from './status.ts';
+
 declare global {
   interface Window {
     turnstile?: { getResponse(el?: Element): string | undefined; reset(el?: Element): void };
@@ -26,7 +28,7 @@ form?.addEventListener('submit', async (event) => {
   for (const name of FIELDS) field(name)?.removeAttribute('aria-invalid');
   const values = Object.fromEntries(FIELDS.map((name) => [name, field(name)?.value.trim() ?? '']));
   if (button) button.disabled = true;
-  if (status) status.textContent = MESSAGES.sending;
+  showStatus(status, MESSAGES.sending, false);
   try {
     const res = await fetch('/api/invite', {
       method: 'POST',
@@ -36,7 +38,7 @@ form?.addEventListener('submit', async (event) => {
     });
     if (res.ok) {
       form.reset();
-      if (status) status.textContent = MESSAGES.sent.replace('{email}', values.email ?? '');
+      showStatus(status, MESSAGES.sent.replace('{email}', values.email ?? ''), false);
       return;
     }
     const body = (await res.json().catch(() => ({}))) as { code?: string; fields?: string[] };
@@ -45,9 +47,9 @@ form?.addEventListener('submit', async (event) => {
       for (const name of bad) field(name)?.setAttribute('aria-invalid', 'true');
       if (bad[0]) field(bad[0])?.focus();
     }
-    if (status) status.textContent = body.code === 'INVALID' ? MESSAGES.fields : body.code === 'TURNSTILE_FAILED' ? MESSAGES.turnstile : body.code === 'TOO_MANY' ? MESSAGES.tooMany : MESSAGES.generic;
+    showStatus(status, body.code === 'INVALID' ? MESSAGES.fields : body.code === 'TURNSTILE_FAILED' ? MESSAGES.turnstile : body.code === 'TOO_MANY' ? MESSAGES.tooMany : MESSAGES.generic, true);
   } catch {
-    if (status) status.textContent = MESSAGES.generic;
+    showStatus(status, MESSAGES.generic, true);
   } finally {
     if (button) button.disabled = false;
     if (widget) window.turnstile?.reset(widget);

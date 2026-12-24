@@ -2,14 +2,13 @@
 import { forumMessage } from '../data/forum';
 import { addImage } from './add-image.ts';
 import { postJson, whoIsHere } from './api.ts';
+import { showStatus } from './status.ts';
 
 const form = document.querySelector<HTMLFormElement>('form[data-new-thread]');
 const status = document.querySelector<HTMLElement>('[data-status]');
 const button = form?.querySelector<HTMLButtonElement>('button[type="submit"]');
 const field = <T extends HTMLElement>(name: string) => form?.querySelector<T>(`[name="${name}"]`) ?? null;
-const say = (text: string) => {
-  if (status) status.textContent = text;
-};
+const say = (text: string) => showStatus(status, text, text !== 'Posting…');
 
 const wanted = new URLSearchParams(location.search).get('category');
 const select = field<HTMLSelectElement>('category');

@@ -234,6 +234,10 @@
   text-decoration: none;
   overflow-wrap: anywhere;
 }
+/* Its lines are close together: the gap round one would cover the line above. */
+.thread-title:focus-visible {
+  box-shadow: none;
+}
 .thread-title:hover {
   text-decoration: underline 2px;
 }
@@ -298,7 +302,7 @@
   border: 1px solid var(--hg-line);
   border-top: 3px solid var(--colour);
   font-size: clamp(2rem, 1.4rem + 2.8vw, 3.75rem);
-  text-wrap: balance;
+  text-wrap: pretty;
   overflow-wrap: anywhere;
 }
 .notice {
@@ -420,6 +424,9 @@
   border: 1px solid var(--hg-stone-light);
   padding: 0.2rem 0.45rem;
 }
+.post-meta .badge {
+  margin-block: 0.15rem;
+}
 .badge a,
 .badge a:hover {
   color: inherit;
@@ -534,7 +541,7 @@
   opacity: 0.55;
   cursor: default;
 }
-/* Progress, success and errors all land here and only their words differ, so the box takes no side. */
+/* Progress, success and errors all land here; the scripts mark an error with data-state. */
 .forum-status {
   margin: 0;
 }
@@ -543,6 +550,12 @@
   border: 1px solid var(--hg-stone-light);
   border-left: 4px solid var(--hg-bone);
   background: var(--hg-void);
+  overflow-wrap: anywhere;
+}
+.forum-status[data-state='error'] {
+  border-color: var(--hg-danger);
+  border-left-width: 0.75rem;
+  font-weight: 600;
 }
 /* The script puts the dialog outside <main>, so it needs the forum's colour of its own. */
 .forum-dialog {

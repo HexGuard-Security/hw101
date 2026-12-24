@@ -93,6 +93,17 @@ function current(href: string) {
     border-color: var(--colour);
     text-decoration: none;
   }
+  /* On phones the logo and the account share a row, with the links below. */
+  @media (max-width: 42rem) {
+    .bar { gap: 0.75rem 1rem; }
+    nav { order: 1; flex-basis: 100%; }
+    .account { min-width: 0; max-width: calc(100% - 6rem); }
+    .account :global(a:first-child) {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+  }
   @media (max-width: 67rem) {
     [data-magazine] .bar { gap: 0.75rem 1rem; }
     [data-magazine] nav { order: 1; flex-basis: 100%; }

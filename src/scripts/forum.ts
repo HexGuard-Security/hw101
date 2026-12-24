@@ -6,6 +6,7 @@
 import { FORUM_MESSAGES, forumMessage } from '../data/forum';
 import { addImage } from './add-image.ts';
 import { fresh, getJson, patchJson, postJson, whoIsHere, withoutFresh } from './api.ts';
+import { showStatus } from './status.ts';
 
 const el = <K extends keyof HTMLElementTagNameMap>(tag: K, props: Record<string, unknown> = {}, ...children: (Node | string)[]): HTMLElementTagNameMap[K] => {
   const node = document.createElement(tag);
@@ -58,11 +59,11 @@ function replyBox(slot: HTMLElement, threadId: string) {
     event.preventDefault();
     if (!box.textarea.value.trim()) return void box.textarea.focus();
     box.button.disabled = true;
-    box.status.textContent = 'Posting…';
+    showStatus(box.status, 'Posting…', false);
     const res = await postJson<{ url: string }>(`/api/community/forum/threads/${threadId}/posts`, { body: box.textarea.value });
     box.button.disabled = false;
     if (res.status === 201) return goTo(res.body.url);
-    box.status.textContent = forumMessage(res.body);
+    showStatus(box.status, forumMessage(res.body), true);
   });
   slot.replaceChildren(el('h2', { className: 'section-title', textContent: 'Reply' }), box.form);
 }
@@ -88,7 +89,7 @@ function ownTools(post: HTMLElement, mine: Mine) {
           reloadAt(mine.id);
           return;
         }
-        box.status.textContent = forumMessage(res.body);
+        showStatus(box.status, forumMessage(res.body), true);
       });
       body.replaceWith(box.form);
       tools.remove();
@@ -150,13 +151,13 @@ function reportDialog() {
     send.disabled = true;
     const res = await postJson(`/api/community/forum/posts/${postId}/report`, { reason: reason.value, ...(note.value.trim() ? { note: note.value.trim() } : {}) });
     send.disabled = false;
-    status.textContent = res.status === 201 ? 'Thanks. The moderators will look at it.' : forumMessage(res.body);
+    showStatus(status, res.status === 201 ? 'Thanks. The moderators will look at it.' : forumMessage(res.body), res.status !== 201);
     if (res.status === 201) setTimeout(() => dialog.close(), 1500);
   });
   return (id: number) => {
     postId = id;
     form.reset();
-    status.textContent = '';
+    showStatus(status, null, false);
     dialog.showModal();
   };
 }

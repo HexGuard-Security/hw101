@@ -101,7 +101,7 @@
 .form-panel .link-button:hover {
   color: var(--colour);
 }
-/* Progress, success and errors share this box and mostly only their words differ, so it takes no side. */
+/* Progress, success and errors share this box; the scripts mark an error with data-state. */
 .form-panel .status {
   margin: 0;
 }
@@ -113,9 +113,11 @@
   margin: 0.5rem 0 0;
   overflow-wrap: anywhere;
 }
-/* While a field is marked wrong, the words are about that. */
-.form-panel:has([aria-invalid='true']) > .status:not(:empty) {
+/* An error is red with a thick bar, as a field that is wrong is. */
+.form-panel .status[data-state='error'] {
   border-color: var(--hg-danger);
+  border-left-width: 0.75rem;
+  font-weight: 600;
 }
 .form-panel .providers {
   display: flex;
@@ -162,11 +164,14 @@
 }
 @media (max-width: 47.99rem) {
   .form-front > .page-head > .cover.photo > .words {
-    padding-top: 3rem;
+    padding-top: 4.5rem;
   }
-  /* The words start higher than PageHead's, so the photo fades sooner. */
+  /* The words start higher than PageHead's, so the photo is shorter and fades sooner. */
+  .form-front > .page-head > .cover.photo > img {
+    height: 13rem;
+  }
   .form-front > .page-head > .cover.photo::before {
-    background: linear-gradient(#0006, #0000 3rem, #000c 6.5rem, #000 13rem);
+    background: linear-gradient(#0006, #0000 3rem, #000b 8.5rem, #000 13rem);
   }
 }
 @media (min-width: 56rem) {

@@ -5,6 +5,8 @@ import { villageDates, villages } from '../../lib/content';
 import '../../styles/villages.css';
 
 const all = await villages();
+/** A name with a number, such as "Chandrayaan-3", stays on one line. */
+const parts = (text: string) => text.split(/(\S+-\d+)/);
 /** A card's headline and its coloured ending: what follows the last "and", or else the last word. */
 const split = (text: string) => {
   const and = text.lastIndexOf(' and ');
@@ -46,7 +48,7 @@ const cards = all.map((v) => ({ v, headline: split(v.data.headline) }));
                 <span class="v-year mag-tag">{v.data.year}</span>
               </div>
               <div class="v-caption">
-                <h3 class="mag-heading">{headline[0]}<span>{headline[1]}</span></h3>
+                <h3 class="mag-heading">{parts(headline[0]).map((part, i) => (i % 2 ? <b>{part}</b> : part))}<span>{headline[1]}</span></h3>
                 <p class="v-meta">{villageDates(v.data)} <span class="v-arrow" aria-hidden="true">→</span></p>
               </div>
             </a>

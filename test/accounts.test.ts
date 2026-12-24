@@ -107,7 +107,7 @@ describe('what the server needs from the build (ADR 0010 in hwdojo)', () => {
     expect(shell).toMatch(/<title><!--hw101:title--><\/title>/);
     expect(shell).toContain('<meta name="description" content="<!--hw101:description-->"');
     expect(shell).toContain('<link rel="canonical" href="<!--hw101:canonical-->"');
-    expect(shell).toMatch(/<main id="main"><!--hw101:main--><\/main>/);
+    expect(shell).toMatch(/<main id="main" data-colour="green"><!--hw101:main--><\/main>/);
     expect(shell).toContain('<meta name="color-scheme" content="dark"');
     expect(shell).toContain('class="site-header"');
   });

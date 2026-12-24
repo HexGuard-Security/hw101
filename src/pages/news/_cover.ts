@@ -2,9 +2,13 @@
  * How each cover is shown. Most are small drawings on white, which would blur or lose their point as a
  * full-bleed photo, so a cover is printed whole on a coloured plate unless it is listed here.
  */
-const KINDS: Record<string, 'photo' | 'pixels'> = {
+const KINDS: Record<string, 'photo' | 'pixels' | 'negative' | 'fine'> = {
   '/images/news/flipper-zero-cover.webp': 'photo',
   '/images/news/momentum-firmware-cover.webp': 'photo',
+  // Drawn in light on black: printed as a negative, so its black doesn't make a box on the plate.
+  '/images/news/scada-cover.webp': 'negative',
+  // Hairlines, which need more ink to show on a small card.
+  '/images/news/ai-cover.webp': 'fine',
   // 105 px wide pixel art: the only cover that can be enlarged.
   '/images/news/flip-cover.webp': 'pixels',
 };

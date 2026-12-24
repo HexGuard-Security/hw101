@@ -1,5 +1,6 @@
 /** /settings: the Member's profile (display name, bio, links), which emails they get, leaving HW101 and signing out. */
 import { type OwnMember, patchJson, postJson, signOut, whoIsHere } from './api.ts';
+import { showStatus } from './status.ts';
 
 const MESSAGES = {
   saving: 'Saving…',
@@ -20,9 +21,7 @@ const displayName = document.querySelector<HTMLInputElement>('#display-name');
 const bio = document.querySelector<HTMLTextAreaElement>('#bio');
 const count = document.querySelector('[data-bio-count]');
 const links = [...document.querySelectorAll<HTMLInputElement>('input[name="link"]')];
-const say = (text: string | null) => {
-  if (status) status.textContent = text ?? '';
-};
+const say = (text: string | null) => showStatus(status, text, text !== MESSAGES.saving && text !== MESSAGES.saved);
 const enable = (form: HTMLFormElement | null, on: boolean) => {
   for (const b of form?.querySelectorAll('button') ?? []) b.disabled = !on;
 };
@@ -88,9 +87,7 @@ profile?.addEventListener('submit', async (event) => {
 
 emails?.addEventListener('submit', async (event) => {
   event.preventDefault();
-  const tell = (text: string) => {
-    if (emailsStatus) emailsStatus.textContent = text;
-  };
+  const tell = (text: string) => showStatus(emailsStatus, text, text !== MESSAGES.saving && text !== MESSAGES.emailsSaved);
   enable(emails, false);
   tell(MESSAGES.saving);
   const res = await patchJson<OwnMember>('/api/community/me', { notifyReplies: emailBox('notifyReplies')?.checked ?? true, digest: emailBox('digest')?.checked ?? false });

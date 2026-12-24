@@ -2,7 +2,6 @@
   --paper: #f3efdf;
   --soft: #c9c6c0;
   --section: clamp(3rem, 6vw, 5.5rem);
-  --wrap: 78rem;
   --frame: var(--hg-line);
   overflow-wrap: anywhere;
 }
@@ -84,6 +83,7 @@
 .v-cover .v-year { position: absolute; z-index: 1; left: 0; top: 0; font-size: 1.75rem; }
 .v-caption { position: relative; z-index: 1; flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 1rem; margin-top: -2.75rem; padding: 0 1.125rem 1rem; }
 .v-caption h3.mag-heading { font-size: clamp(1.75rem, 3vw, 2.5rem); line-height: .98; text-wrap: balance; }
+.v-caption b { font-weight: inherit; white-space: nowrap; }
 .editions li:nth-child(-n+2) h3.mag-heading { font-size: clamp(2.25rem, 4.2vw, 3.25rem); }
 .v-meta { display: flex; align-items: center; justify-content: space-between; gap: .75rem; padding-top: .75rem; border-top: 1px solid var(--frame); font-size: 1rem; font-weight: 600; line-height: 1.35; }
 .v-arrow { display: grid; place-items: center; flex: none; width: 2.5rem; height: 2.5rem; background: var(--colour); color: var(--hg-void); font-size: 1.4rem; line-height: 1; }
@@ -113,7 +113,7 @@
 .villages .v-invite h2 span { display: inline-block; padding: .04em .12em .06em; }
 .v-invite p:last-child { font-size: 1.125rem; font-weight: 600; }
 .v-invite .button.primary { border: 2px solid var(--hg-void); }
-.v-invite :focus-visible { outline-color: var(--hg-void); }
+.v-invite :focus-visible { outline-color: var(--hg-void); box-shadow: 0 0 0 3px var(--colour); }
 
 /* Inside an edition. */
 .v-back { margin-block: 1rem .75rem; }
@@ -246,6 +246,7 @@ html:has(.v-viewer[open]) { overflow: hidden; }
   .v-links, .v-detail .v-links { gap: .25rem .875rem; }
   .v-links a:not(.button) { font-size: .95rem; }
   .v-intro .button { padding-inline: .7rem; }
+  .print-main span { font-size: 2.5vw; }
   .editions { grid-template-columns: minmax(0,1fr); }
   .v-section { gap: .625rem; margin-bottom: 1rem; }
   .years { width: 100%; gap: .25rem; }

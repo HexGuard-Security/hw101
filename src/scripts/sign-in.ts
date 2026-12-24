@@ -3,6 +3,7 @@
  * when the account has it. Afterwards a Member goes back to where they were, and anyone else to /join.
  */
 import { getJson, postJson, safeNext, signInError, signOut, whoIsHere } from './api.ts';
+import { showStatus } from './status.ts';
 
 const MESSAGES = {
   working: 'One moment…',
@@ -30,9 +31,7 @@ const providers = document.querySelector<HTMLElement>('[data-providers]');
 const widget = document.querySelector('.cf-turnstile') ?? undefined;
 let email = '';
 
-const say = (text: string | null) => {
-  if (status) status.textContent = text ?? '';
-};
+const say = (text: string | null) => showStatus(status, text, text !== MESSAGES.working);
 function busy(form: HTMLFormElement, on: boolean) {
   for (const b of form.querySelectorAll('button')) b.disabled = on;
   form.setAttribute('aria-busy', String(on));

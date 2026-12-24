@@ -82,7 +82,7 @@ describe('the frame on every page', () => {
 describe('the home page', () => {
   it('tells newcomers what HW101 is and where to go', () => {
     const html = page('/');
-    expect(html).toMatch(/<h1\b[^>]*>\s*The hardware hacking community\s*<\/h1>/i);
+    expect(visibleText(html.match(/<h1\b[\s\S]*?<\/h1>/i)?.[0] ?? '').trim()).toBe('The hardware hacking community');
     expect(html).toContain('href="/villages"');
     expect(html).toContain('href="/invite"');
     expect(html).toContain('Started at Seasides');

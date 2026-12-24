@@ -24,13 +24,19 @@ const { src, alt, loading = 'lazy' } = Astro.props;
     inset: 0;
     margin: auto;
     max-width: calc(100% - 3rem);
-    max-height: calc(100% - 4.5rem);
+    max-height: calc(100% - var(--margin, 4.5rem));
     filter: grayscale(1) brightness(0.75) contrast(2);
     mix-blend-mode: multiply;
   }
   .pixels img {
     width: 210px;
     image-rendering: pixelated;
+  }
+  .negative img {
+    filter: grayscale(1) invert(1) brightness(1.6) contrast(2.4);
+  }
+  .fine img {
+    filter: grayscale(1) brightness(0.63) contrast(4);
   }
   .photo img {
     width: 100%;

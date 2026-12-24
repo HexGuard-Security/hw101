@@ -3,6 +3,7 @@
  * in where the cursor is. The server re-encodes it and removes what the camera recorded.
  */
 import { forumMessage } from '../data/forum.ts';
+import { showStatus } from './status.ts';
 
 /** The Markdown for an uploaded image. The description can't break out of it. */
 export function imageMarkdown(description: string, url: string): string {
@@ -50,17 +51,17 @@ export function addImage(textarea: HTMLTextAreaElement): HTMLElement {
     if (!chosen) return;
     if (chosen.size > MAX_BYTES) {
       close();
-      status.textContent = forumMessage({ code: 'TOO_LARGE' });
+      showStatus(status, forumMessage({ code: 'TOO_LARGE' }), true);
       return;
     }
-    status.textContent = '';
+    showStatus(status, null, false);
     open.hidden = true;
     details.hidden = false;
     description.focus();
   });
   cancel.addEventListener('click', () => {
     close();
-    status.textContent = '';
+    showStatus(status, null, false);
     open.focus();
   });
   // Enter in the description adds the image; it never sends the post around it.
@@ -73,23 +74,23 @@ export function addImage(textarea: HTMLTextAreaElement): HTMLElement {
     const chosen = file.files?.[0];
     if (!chosen) return;
     if (!description.value.trim()) {
-      status.textContent = 'Say in a few words what the image shows.';
+      showStatus(status, 'Say in a few words what the image shows.', true);
       description.focus();
       return;
     }
     add.disabled = true;
-    status.textContent = 'Uploading…';
+    showStatus(status, 'Uploading…', false);
     const res = await fetch('/api/community/forum/images', { method: 'POST', credentials: 'same-origin', headers: { 'content-type': 'application/octet-stream' }, body: chosen }).catch(() => null);
     const body = ((await res?.json().catch(() => null)) ?? {}) as { url?: string; code?: string };
     add.disabled = false;
     if (res?.status !== 201 || !body.url) {
-      status.textContent = forumMessage(body);
+      showStatus(status, forumMessage(body), true);
       return;
     }
     const next = insertBlock(textarea.value, textarea.selectionEnd ?? textarea.value.length, imageMarkdown(description.value, body.url));
     textarea.value = next.text;
     close();
-    status.textContent = 'Image added to your post.';
+    showStatus(status, 'Image added to your post.', false);
     textarea.focus();
     textarea.setSelectionRange(next.cursor, next.cursor);
   });

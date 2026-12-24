@@ -1,5 +1,6 @@
 /** /join: a signed-in person chooses a handle and accepts the Code of Conduct. */
 import { type Member, postJson, safeNext, whoIsHere } from './api.ts';
+import { showStatus } from './status.ts';
 
 const MESSAGES = {
   working: 'One moment…',
@@ -25,9 +26,7 @@ const adult = form?.querySelector<HTMLInputElement>('[name="adult"]');
 const coc = form?.querySelector<HTMLInputElement>('[name="coc"]');
 const preview = document.querySelector('[data-handle-preview]');
 const widget = document.querySelector('.cf-turnstile') ?? undefined;
-const say = (text: string | null) => {
-  if (status) status.textContent = text ?? '';
-};
+const say = (text: string | null) => showStatus(status, text, text !== MESSAGES.working);
 const goTo = (member: Member) => location.assign(params.has('next') ? safeNext(params.get('next')) : `/u/${member.handle}`);
 
 handle?.addEventListener('input', () => {
