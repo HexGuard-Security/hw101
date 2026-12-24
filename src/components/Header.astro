@@ -60,7 +60,9 @@ function current(href: string) {
     text-decoration: none;
   }
   a[aria-current='page'] {
-    color: var(--hg-signal);
+    color: var(--colour);
+    text-decoration: underline 2px;
+    text-underline-offset: 0.45em;
   }
   .account {
     display: flex;
@@ -77,18 +79,19 @@ function current(href: string) {
     padding: 0.4rem 0.7rem;
   }
   .account :global(a:hover) {
-    border-color: var(--hg-signal);
+    border-color: var(--colour);
   }
+  /* The magazine is a label, not a plain link: outlined, and solid when current or hovered. */
   .magazine {
-    color: #deff1c;
-    border-bottom: 2px solid currentColor;
-    padding-block: 0.32rem;
+    color: var(--colour);
+    border: 1px solid currentColor;
+    padding: 0.25rem 0.5rem;
   }
   .magazine:hover, .magazine[aria-current] {
-    background: #deff1c;
+    background: var(--colour);
     color: var(--hg-void);
-    border-color: #deff1c;
-    box-shadow: 5px 0 #deff1c, -5px 0 #deff1c;
+    border-color: var(--colour);
+    text-decoration: none;
   }
   @media (max-width: 67rem) {
     [data-magazine] .bar { gap: 0.75rem 1rem; }

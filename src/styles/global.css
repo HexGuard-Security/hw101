@@ -21,15 +21,17 @@ img {
 }
 a {
   color: inherit;
-  text-decoration-color: var(--hg-signal);
+  text-decoration-color: var(--colour);
   text-underline-offset: 0.2em;
 }
 a:hover {
-  color: var(--hg-signal);
+  color: var(--colour);
 }
+/* The black gap inside the outline keeps focus visible on solid pop colours too. */
 :focus-visible {
-  outline: 3px solid var(--hg-signal);
+  outline: 3px solid var(--colour);
   outline-offset: 3px;
+  box-shadow: 0 0 0 3px var(--hg-void);
   border-radius: 2px;
 }
 .wrap {
@@ -38,12 +40,57 @@ a:hover {
   padding-inline: var(--gutter);
 }
 .display {
-  font-family: var(--hg-font-text);
-  font-stretch: 75%;
+  font-family: var(--hg-font-display);
   font-weight: 800;
   text-transform: uppercase;
-  letter-spacing: 0.01em;
+  letter-spacing: 0;
   line-height: 0.95;
+}
+/* A page's headline, as on a Silicon Breach cover. Put the coloured ending in a direct <span>. */
+.mag-title {
+  margin: 0;
+  font: 800 clamp(2.25rem, 1.5rem + 4vw, 5rem) / 0.94 var(--hg-font-display);
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.mag-title > span {
+  display: inline-block;
+  max-width: 100%;
+  color: var(--colour);
+}
+/* A section heading inside a page, with the same coloured ending. */
+.mag-heading {
+  margin: 0;
+  font: 800 clamp(1.75rem, 3vw, 2.375rem) / 1 var(--hg-font-display);
+  letter-spacing: 0;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+.mag-heading > span {
+  color: var(--colour);
+}
+/* The solid label in a cover's top left corner. */
+.mag-tag {
+  width: fit-content;
+  max-width: 100%;
+  margin: 0;
+  padding: 0.5rem 0.875rem;
+  background: var(--colour);
+  color: var(--hg-void);
+  font: 800 1.375rem / 1 var(--hg-font-display);
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+/* The same label, small, for cards and rows. */
+.mag-tag.small {
+  padding: 0.25rem 0.5rem;
+  font-size: 1.0625rem;
+}
+a.mag-tag:hover,
+.mag-tag a:hover {
+  color: var(--hg-void);
 }
 .label {
   font-family: var(--hg-font-mono);
@@ -69,9 +116,13 @@ a:hover {
   letter-spacing: 0.12em;
   text-decoration: none;
 }
+.button:hover {
+  border-color: var(--colour);
+}
+/* The main button is lime in every section. */
 .button.primary {
-  background: var(--hg-signal);
-  border-color: var(--hg-signal);
+  background: var(--pop-lime);
+  border-color: var(--pop-lime);
   color: var(--hg-void);
 }
 .button.primary:hover {
@@ -92,7 +143,7 @@ a:hover {
   left: 1rem;
   top: 1rem;
   z-index: 10;
-  background: var(--hg-signal);
+  background: var(--pop-lime);
   color: var(--hg-void);
   padding: 0.5rem 1rem;
 }
@@ -100,8 +151,10 @@ a:hover {
   max-width: 42rem;
 }
 .prose h2 {
-  font-size: 1.5rem;
-  margin-top: 2.5rem;
+  font: 800 clamp(1.75rem, 3vw, 2.125rem) / 1.05 var(--hg-font-display);
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+  margin: 2.5rem 0 0.75rem;
 }
 .prose li + li {
   margin-top: 0.4rem;
