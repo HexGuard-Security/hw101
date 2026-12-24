@@ -3,7 +3,7 @@ title: "Flipper Zero"
 date: 2024-11-22
 author: "Monica"
 summary: "1. Smart homes: Remote controls, garage door openers, smoke alarms, motion sensors. Home automation, security systems, and energy management. 1. Logistics and Asset Tracking Devices: GPS trackers, RFID tags, vehicle…"
-cover: { src: "/images/news/flipper-zero-cover.webp", alt: "Cover image for Flipper Zero" }
+cover: { src: "/images/badges/flipper-zero-village.webp", alt: "Flipper Zero Village sticker from Seasides 2025" }
 writeUp: true
 ---
 # FLIPPER ZERO

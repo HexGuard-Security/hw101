@@ -3,7 +3,7 @@ title: "SCADA Systems The Nervous System of Machines"
 date: 2024-12-13
 author: "Rishabh Soni"
 summary: "Exploring the vulnerabilities of industrial control systems and how hackers can exploit them"
-cover: { src: "/images/news/scada-cover.webp", alt: "Cover image for SCADA Systems The Nervous System of Machines" }
+cover: { src: "/images/badges/ics-village.webp", alt: "ICS/SCADA Village sticker from Seasides 2025" }
 writeUp: true
 ---
 ## Exploring the vulnerabilities of industrial control systems and how hackers can exploit them

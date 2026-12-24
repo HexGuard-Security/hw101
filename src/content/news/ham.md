@@ -3,7 +3,7 @@ title: "HAM Radio: When All Other Communication Fails, Hams Save the Day"
 date: 2024-12-08
 author: "Rageeth"
 summary: "HAM Radio: When All Other Communication Fails, Hams Save the Day 📡"
-cover: { src: "/images/news/ham-cover.webp", alt: "Cover image for HAM Radio: When All Other Communication Fails, Hams Save the Day" }
+cover: { src: "/images/badges/ham-village.webp", alt: "HAM Village sticker from Seasides 2025" }
 writeUp: true
 ---
 # HAM Radio: When All Other Communication Fails, Hams Save the Day 📡

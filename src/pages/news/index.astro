@@ -3,7 +3,7 @@ import PageHead from '../../components/PageHead.astro';
 import Base from '../../layouts/Base.astro';
 import { iso, longDate, news } from '../../lib/content';
 import Cover from './_Cover.astro';
-import { ending } from './_cover.ts';
+import { coverColour, ending } from './_cover.ts';
 
 const letters = (s: string) => s.replace(/[^\p{L}\p{N}]/gu, '').toLowerCase();
 const posts = (await news()).map(({ id, data }) => {
@@ -19,11 +19,11 @@ const posts = (await news()).map(({ id, data }) => {
 });
 ---
 <Base title="News" description="News from HW101: the next village, badge drops and calls for papers, plus write-ups by members." path="/news" colour="pink">
-  <PageHead label="News" title="News and write-ups" accent="write-ups" lede="What's next for HW101, and what members have written up." />
+  <PageHead label="News" title="News and write-ups" accent="write-ups" lede="What's next for HW101, and what members have written up." photo={{ src: '/images/villages/2026-roulette-components.webp' }} focus="50% 62%" size="tall" />
   <section class="wrap">
     <ol class="posts">
       {posts.map((p, i) => (
-        <li class:list={['card', { lead: i === 0, solid: !p.cover }]}>
+        <li class:list={['card', { lead: i === 0, solid: !p.cover }]} data-colour={p.cover ? coverColour(p.cover.src) : 'pink'}>
           {p.cover && <div class="plate"><Cover src={p.cover.src} alt="" loading={i < 4 ? 'eager' : 'lazy'} /></div>}
           <p class="kind mag-tag small">{p.writeUp ? 'Write-up' : 'News'}</p>
           <div class="text">
@@ -62,16 +62,9 @@ const posts = (await news()).map(({ id, data }) => {
     position: relative;
     aspect-ratio: 3 / 2;
   }
-  /* Every other plate is paper, so a page of drawings isn't one block of colour. */
-  .card:nth-child(odd) {
-    --plate: var(--hg-bone);
-  }
   .kind {
     position: absolute;
     inset: 0 auto auto 0;
-  }
-  .card:nth-child(even) .kind,
-  .solid .kind {
     background: var(--hg-void);
     color: var(--colour);
   }

@@ -1,0 +1,73 @@
+---
+/**
+ * A talk's poster: a drawing in the pop colours on the card's own colour.
+ * radar: scanning and reconnaissance. cloud: cloud security. waves: anything else.
+ */
+interface Props {
+  kind: 'radar' | 'cloud' | 'waves';
+}
+const { kind } = Astro.props;
+---
+<svg class={kind} viewBox="0 0 600 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <rect class="ground" width="600" height="300" />
+  {kind === 'radar' && (
+    <>
+      <circle class="ink" cx="300" cy="300" r="270" />
+      <circle class="one" cx="300" cy="300" r="205" />
+      <circle class="ink" cx="300" cy="300" r="140" />
+      <circle class="two" cx="300" cy="300" r="75" />
+      <path class="paper" d="M300 300 L418 57 A270 270 0 0 1 496 114 Z" />
+      <circle class="ink" cx="300" cy="300" r="24" />
+      <circle class="paper" cx="152" cy="190" r="13" />
+      <circle class="two" cx="222" cy="92" r="13" />
+      <circle class="one" cx="518" cy="226" r="13" />
+    </>
+  )}
+  {kind === 'cloud' && (
+    <>
+      <path class="ink" d="M60 215 a55 55 0 0 1 20 -106 a85 85 0 0 1 160 -28 a62 62 0 0 1 92 50 a43 43 0 0 1 -6 84 Z" />
+      <path class="one" d="M250 262 a50 50 0 0 1 12 -98 a82 82 0 0 1 154 -30 a62 62 0 0 1 92 44 a43 43 0 0 1 -4 84 Z" />
+      <path class="paper" d="M0 186 H215 V198 H0 Z M0 232 H150 V244 H0 Z M470 66 H600 V78 H470 Z M420 40 H600 V52 H420 Z" />
+      <path class="ink" d="M384 160 l34 14 v26 q0 28 -34 44 q-34 -16 -34 -44 v-26 Z" />
+      <path class="two" d="M378 182 h12 v28 h-12 Z M378 216 h12 v12 h-12 Z" />
+    </>
+  )}
+  {kind === 'waves' && (
+    <>
+      <path class="ink" d="M0 190 Q75 90 150 190 T300 190 T450 190 T600 190 V300 H0 Z" />
+      <path class="one" d="M0 230 Q75 130 150 230 T300 230 T450 230 T600 230 V300 H0 Z" />
+      <path class="two" d="M0 270 Q75 170 150 270 T300 270 T450 270 T600 270 V300 H0 Z" />
+    </>
+  )}
+</svg>
+<style>
+  svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    --one: var(--pop-pink);
+    --two: var(--pop-lime);
+  }
+  :global([data-colour='pink'] .art) > svg {
+    --one: var(--pop-cyan);
+  }
+  :global([data-colour='lime'] .art) > svg {
+    --one: var(--pop-cyan);
+    --two: var(--pop-pink);
+  }
+  .ground {
+    fill: var(--colour);
+  }
+  .one {
+    fill: var(--one);
+  }
+  .two {
+    fill: var(--two);
+  }
+  .ink {
+    fill: var(--hg-void);
+  }
+  .paper {
+    fill: var(--hg-bone);
+  }
+</style>
