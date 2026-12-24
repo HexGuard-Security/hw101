@@ -17,6 +17,14 @@ describe('the frame on every page', () => {
     expect(css).toMatch(/body\{[^}]*background:var\(--hg-void\)/);
   });
 
+  it('shows the HW101 logo linked home, and links icons that are in the build', () => {
+    for (const [path, html] of pages()) {
+      expect(html.match(/<a class="wordmark" href="\/" aria-label="HW101 home"[^>]*><img src="\/logo\.svg" alt=""/g), path).toHaveLength(2);
+      for (const icon of ['favicon.ico', 'favicon.svg', 'apple-touch-icon.png']) expect(html, path).toContain(`href="/${icon}"`);
+    }
+    expect(files()).toEqual(expect.arrayContaining(['logo.svg', 'favicon.ico', 'favicon.svg', 'apple-touch-icon.png']));
+  });
+
   it('has one h1, a title ending "· HW101", a description and a canonical on hw101.me', () => {
     for (const path of ROUTES) {
       const html = page(path);
