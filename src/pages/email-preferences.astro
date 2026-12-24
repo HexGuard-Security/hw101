@@ -1,15 +1,17 @@
 ---
+import PageHead from '../components/PageHead.astro';
 import Base from '../layouts/Base.astro';
 import '../styles/forms.css';
 ---
-<Base title="Emails from HW101" description="Turn off a kind of email from HW101." path="/email-preferences" noindex>
+<Base title="Emails from HW101" description="Turn off a kind of email from HW101." path="/email-preferences" colour="lime" noindex>
   <section class="wrap account-page">
-    <div class="panel form-panel">
-      <p class="label">Members</p>
-      <h1 class="display">Emails</h1>
-      <p class="status" role="status" aria-live="polite" data-status>One moment…</p>
-      <p><button class="button primary" type="button" data-turn-off hidden>Turn off</button></p>
-      <p class="muted small">You can change every email setting, and turn emails back on, in <a href="/settings">your settings</a>. Sign-in codes always come when you ask for one.</p>
+    <div class="form-front">
+      <PageHead label="Members" title="Emails" />
+      <div class="panel form-panel">
+        <p class="status" role="status" aria-live="polite" data-status>One moment…</p>
+        <p><button class="button primary" type="button" data-turn-off hidden>Turn off</button></p>
+        <p class="muted small">You can change every email setting, and turn emails back on, in <a href="/settings">your settings</a>. Sign-in codes always come when you ask for one.</p>
+      </div>
     </div>
   </section>
 </Base>

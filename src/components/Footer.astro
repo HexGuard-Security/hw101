@@ -11,11 +11,11 @@ import Wordmark from './Wordmark.astro';
         <a class="email" href={`mailto:${SITE.email}`}>{SITE.email}</a>
       </div>
       <nav aria-label="Footer">
-        <p class="label">Explore</p>
+        <p class="mag-tag small">Explore</p>
         <ul>{NAV.map(item => <li><a href={item.href}>{item.label}</a></li>)}</ul>
       </nav>
       <div>
-        <p class="label">Connect</p>
+        <p class="mag-tag small">Connect</p>
         <ul>{SOCIALS.map(s => <li><a href={s.href} rel="me">{s.label} <span aria-hidden="true">↗</span></a></li>)}</ul>
       </div>
     </div>
@@ -29,15 +29,15 @@ import Wordmark from './Wordmark.astro';
 </footer>
 <style>
   footer { margin-top:5rem; background:var(--hg-ink); border-top:1px solid var(--hg-line); font-size:.96rem }
-  .wrap::before { content:''; display:block; width:4rem; height:4px; background:var(--hg-signal) }
+  .wrap::before { content:''; display:block; width:4rem; height:6px; background:var(--colour) }
   .grid { display:grid; grid-template-columns:1.3fr 1fr .55fr; gap:2rem; padding-block:3rem }
   .about p { max-width:34ch; margin:.85rem 0 }
-  .label, .email, li span { color:var(--hg-signal) }
-  .label { margin:0 0 1rem }
+  .email, li span { color:var(--colour) }
+  .mag-tag { margin:0 0 1rem }
   ul { list-style:none; padding:0; margin:0; display:grid; gap:.55rem 1rem }
   nav ul { grid-template-columns:repeat(2,1fr) }
   a { text-decoration:none }
-  a:hover { color:var(--hg-signal); text-decoration:underline; text-underline-offset:.25em }
+  a:hover { color:var(--colour); text-decoration:underline; text-underline-offset:.25em }
   .base { display:flex; flex-wrap:wrap; align-items:center; gap:.75rem 1.5rem; padding-block:1.3rem 2rem; border-top:1px solid var(--hg-line); font-size:.875rem; color:var(--hg-stone-light) }
   .base span { margin-right:auto }
   @media(max-width:52rem) {

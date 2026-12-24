@@ -6,43 +6,50 @@ import { SITE } from '../data/site';
 import { featuredVillage, iso, longDate, news, villageDates } from '../lib/content';
 
 const featured = await featuredVillage();
+// A village shown as stickers has no photo to lead with; its card stays plain black.
+const photo = featured && featured.village.data.artwork !== 'stickers' ? featured.village.data.gallery[0] : undefined;
 const latest = (await news()).slice(0, 3);
 
 const pillars = [
-  { n: '01', title: 'Villages', text: 'A corner of a conference turned into a hardware lab: benches, irons, logic analysers and people who will show you how.' },
-  { n: '02', title: 'Badges', text: 'Every village has its own badge. You build it, solder it, flash it, and then you find out what else it can do.' },
-  { n: '03', title: 'Games', text: 'Hardware CTFs, puzzles hidden in boards, and the odd GeoGuessr tournament. Prizes are mostly glory.' },
-  { n: '04', title: 'Talks', text: 'Teardowns, firmware, fault injection and radio, from people who did the work and are happy to share it.' },
+  { n: '01', colour: 'cyan', title: 'Villages', text: 'A corner of a conference turned into a hardware lab: benches, irons, logic analysers and people who will show you how.' },
+  { n: '02', colour: 'lime', title: 'Badges', text: 'Every village has its own badge. You build it, solder it, flash it, and then you find out what else it can do.' },
+  { n: '03', colour: 'pink', title: 'Games', text: 'Hardware CTFs, puzzles hidden in boards, and the odd GeoGuessr tournament. Prizes are mostly glory.' },
+  { n: '04', colour: 'green', title: 'Talks', text: 'Teardowns, firmware, fault injection and radio, from people who did the work and are happy to share it.' },
 ];
 ---
 <Base
   title="The hardware hacking community"
   description="HW101 is a community of hardware hackers. Villages, badges and games at conferences, and the conversation between them. Started at Seasides."
   path="/"
+  colour="lime"
 >
-  <section class:list={['hero', { featured: januaryEnabled }]}>
-    <div class="wrap">
-      <div class="intro">
-        <p class="label">HW101 · Started at Seasides</p>
-        <h1 class="display">The hardware hacking community</h1>
+  <section class:list={['wrap', 'hero', { featured: januaryEnabled }]}>
+    <div class="cover">
+      <img
+        src="/images/villages/2022-soldering.webp" alt="Two attendees working with a soldering iron and components at a table"
+        width="800" height="533" fetchpriority={januaryEnabled ? 'auto' : 'high'}
+      />
+      <p class="mag-tag">HW101 · Started at Seasides</p>
+      <div class="words">
+        <h1 class="mag-title">The hardware <span>hacking community</span></h1>
         <p class="lede">Villages, badges and games at conferences. The conversation between them happens here.</p>
         <div class="actions">
           <a class="button primary" href="/villages">See the villages</a>
           <a class="button" href={SITE.discord}>Join the Discord</a>
         </div>
       </div>
-      {januaryEnabled && <Magazine />}
     </div>
+    {januaryEnabled && <Magazine />}
   </section>
 
   <section class="wrap pillars" aria-labelledby="what">
-    <h2 id="what" class="label">What we do</h2>
+    <h2 id="what" class="mag-heading">What we <span>do</span></h2>
     <ol>
       {pillars.map((p) => (
-        <li class="panel">
+        <li data-colour={p.colour}>
           <span class="num">{p.n}</span>
           <h3 class="display">{p.title}</h3>
-          <p class="muted">{p.text}</p>
+          <p>{p.text}</p>
         </li>
       ))}
     </ol>
@@ -50,41 +57,46 @@ const pillars = [
 
   <section class="wrap latest">
     {featured && (
-      <a class="panel feature" href={`/villages/${featured.village.id}`}>
-        <p class="label">{featured.upcoming ? 'Next village' : 'Latest village'}</p>
-        <h2 class="display">{featured.village.data.conference} {featured.village.data.year}</h2>
-        <p class="muted">{villageDates(featured.village.data)}{featured.village.data.city ? ` · ${featured.village.data.city}` : ''}</p>
-        <p>{featured.village.data.summary}</p>
-        <span class="more">See the village →</span>
+      <a class:list={['feature', { photo }]} data-colour="cyan" href={`/villages/${featured.village.id}`}>
+        {photo && <img src={photo.src} alt="" loading="lazy" decoding="async" />}
+        <p class="mag-tag">{featured.upcoming ? 'Next village' : 'Latest village'}</p>
+        <div class="words">
+          <h2 class="mag-title">{featured.village.data.conference} <span>{featured.village.data.year}</span></h2>
+          <p class="when">{villageDates(featured.village.data)}{featured.village.data.city ? ` · ${featured.village.data.city}` : ''}</p>
+          <p>{featured.village.data.summary}</p>
+          <span class="more">See the village →</span>
+        </div>
       </a>
     )}
-    <div class="news">
-      <h2 class="label">Latest news</h2>
+    <div class="news" data-colour="pink">
+      <h2 class="mag-heading">Latest <span>news</span></h2>
       <ol>
         {latest.map((p) => (
           <li>
             <a href={`/news/${p.id}`}>
-              <time class="label" datetime={iso(p.data.date)}>{longDate(p.data.date)}</time>
-              <span>{p.data.title}</span>
+              <time class="mag-tag small" datetime={iso(p.data.date)}>{longDate(p.data.date)}</time>
+              <span class="title">{p.data.title}</span>
             </a>
           </li>
         ))}
       </ol>
-      <a class="all" href="/news">All news →</a>
+      <a class="more" href="/news">All news →</a>
     </div>
   </section>
 
-  <section class="wrap forum-recent" data-forum-recent aria-labelledby="forum-h">
-    <h2 id="forum-h" class="label">Latest on the forum</h2>
-    <div data-forum-list><p><a href="/forum">Go to the forum</a>: questions, teardowns, badges and talks.</p></div>
+  <section class="wrap" data-colour="green" data-forum-recent aria-labelledby="forum-h">
+    <div class="forum-recent">
+      <h2 id="forum-h" class="mag-title">Latest on the <span>forum</span></h2>
+      <div data-forum-list><p><a href="/forum">Go to the forum</a>: questions, teardowns, badges and talks.</p></div>
+    </div>
   </section>
 
   <section class="wrap invite">
-    <div class="panel invite-panel">
+    <div class="invite-panel">
       <div>
-        <p class="label">Running a conference?</p>
-        <h2 class="display">Bring HW101 to your event</h2>
-        <p class="muted">We bring the benches, the badges and the crew. You bring a room and some power strips.</p>
+        <p class="mag-tag">Running a conference?</p>
+        <h2 class="mag-title">Bring HW101 to your event</h2>
+        <p>We bring the benches, the badges and the crew. You bring a room and some power strips.</p>
       </div>
       <a class="button primary" href="/invite">Invite us</a>
     </div>
@@ -94,161 +106,358 @@ const pillars = [
   import '../scripts/home-forum.ts';
 </script>
 <style>
+  p,
+  h3 {
+    margin: 0;
+  }
+  section + section {
+    margin-top: clamp(3rem, 7vw, 5rem);
+  }
+
+  /* The front cover. Upright by default: photo on top, words where it fades. */
   .hero {
-    padding-block: clamp(4rem, 12vw, 9rem) clamp(3rem, 8vw, 6rem);
-    border-bottom: 1px solid var(--hg-line);
-    background-image: radial-gradient(circle at 1px 1px, var(--hg-line) 1px, transparent 0);
-    background-size: 24px 24px;
+    padding-top: clamp(1rem, 2.5vw, 1.5rem);
+  }
+  .cover,
+  .feature {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: flex-start;
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid var(--hg-line);
+    border-top: 3px solid var(--colour);
+    background: var(--hg-void);
+  }
+  .words {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: start;
+    gap: 1rem;
+    width: 100%;
+    padding: 0 clamp(1.125rem, 3vw, 2.25rem) clamp(1.5rem, 3vw, 2.25rem);
+  }
+  .cover img,
+  .feature img {
+    position: absolute;
+    z-index: -2;
+    inset: 0 0 auto;
+    width: 100%;
+    height: 20rem;
+    object-fit: cover;
+  }
+  .cover img {
+    object-position: 50% 35%;
+  }
+  .cover::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    background: linear-gradient(#0000 5rem, #000c 12rem, #000 18rem);
+  }
+  .cover .words {
+    padding-top: 9.5rem;
   }
   h1 {
-    font-size: clamp(3.25rem, 10vw, 8rem);
-    max-width: 12ch;
-    margin: 1rem 0 1.5rem;
+    max-width: 6em;
+    font-size: clamp(2.5rem, 13.5vw, 6.5rem);
+    line-height: 0.88;
   }
   .lede {
-    font-size: clamp(1.15rem, 2.2vw, 1.4rem);
     max-width: 34rem;
-    margin: 0 0 2rem;
+    font-size: clamp(1.0625rem, 1.6vw, 1.3rem);
+    line-height: 1.45;
+    text-wrap: pretty;
   }
   .actions {
     display: flex;
     flex-wrap: wrap;
     gap: 0.75rem;
-  }
-  .featured {
-    padding-block: clamp(2rem, 6vw, 5rem);
-  }
-  .featured .wrap {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
-    align-items: center;
-    gap: 2rem;
-  }
-  .featured h1 {
-    max-width: none;
-    font-size: clamp(3rem, 6.2vw, 4.55rem);
-  }
-  .featured .lede {
-    font-size: 1.15rem;
-  }
-  @media (max-width: 60rem) {
-    .featured .wrap { grid-template-columns: 1fr; }
-    .featured h1 { max-width: 18ch; font-size: clamp(3rem, 9vw, 5rem); }
+    margin-top: 0.5rem;
   }
   @media (max-width: 35rem) {
-    .featured { padding-block: 1.4rem; }
-    .featured .wrap { gap: 1.5rem; }
-    .featured h1 { font-size: clamp(2.4rem, 10.8vw, 3.6rem); margin-bottom: 1rem; }
-    .featured .lede { font-size: 1rem; margin-bottom: 1rem; }
-    .featured .actions { gap: 0.5rem; }
-    .featured .button { font-size: 0.73rem; letter-spacing: 0.02em; padding-inline: 0.7em; }
+    .actions { gap: 0.5rem; }
+    .actions .button { font-size: 0.73rem; letter-spacing: 0.02em; padding-inline: 0.7em; }
   }
-  .pillars {
-    margin-top: 4rem;
+  /* On its own on a wide screen the cover lies flat: photo to the right, clear of the words. */
+  @media (min-width: 48rem) {
+    .hero:not(.featured) .cover {
+      min-height: clamp(30rem, 50vw, 38rem);
+    }
+    .hero:not(.featured) img {
+      left: 38%;
+      width: 62%;
+      height: 100%;
+      object-position: 35% 50%;
+    }
+    .hero:not(.featured) .cover::before {
+      background: linear-gradient(90deg, #000 40%, #000b 58%, #0000 86%), linear-gradient(#0000 60%, #000a);
+    }
+    .hero:not(.featured) .words {
+      width: 66%;
+      padding-top: 3rem;
+    }
+    .hero:not(.featured) h1 {
+      font-size: min(10vw, 7.5rem);
+    }
   }
-  .pillars ol {
-    list-style: none;
-    padding: 0;
-    margin: 1rem 0 0;
+  /* With an issue to promote, two covers stand side by side. */
+  .featured {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
-    gap: 1px;
-    background: var(--hg-line);
-    border: 1px solid var(--hg-line);
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+  }
+  @media (min-width: 60rem) {
+    .featured {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+    }
+    .featured h1 {
+      font-size: clamp(3rem, 6.4vw, 4.75rem);
+    }
+  }
+
+  /* What we do: four solid blocks, one in each colour. */
+  .pillars ol {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    margin: 1.25rem 0 0;
+    padding: 0;
+    list-style: none;
   }
   .pillars li {
-    border: 0;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-content: start;
+    align-items: end;
+    gap: 0.75rem 1rem;
+    padding: 1.25rem 1.25rem 1.75rem;
+    background: var(--colour);
+    color: var(--hg-void);
   }
   .num {
-    font-family: var(--hg-font-mono);
-    color: var(--hg-signal);
-    font-size: 0.875rem;
+    font: 800 4.5rem / 0.8 var(--hg-font-display);
   }
   h3 {
-    font-size: 2rem;
-    margin: 0.5rem 0 0.75rem;
+    font-size: 2.5rem;
+    line-height: 0.85;
   }
-  .invite {
-    margin-top: 4rem;
+  .pillars p {
+    grid-column: 1 / -1;
+    font-weight: 500;
+    line-height: 1.45;
   }
+  @media (min-width: 36rem) {
+    .pillars ol {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .pillars li {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1rem;
+    }
+    .num {
+      margin-bottom: 2.5rem;
+      font-size: 7.5rem;
+    }
+    .pillars p {
+      grid-column: auto;
+    }
+  }
+  @media (min-width: 64rem) {
+    .pillars ol {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
   .latest {
-    margin-top: 4rem;
     display: grid;
     grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
-    gap: 2rem;
+    gap: clamp(1.5rem, 4vw, 3rem);
   }
   @media (max-width: 52rem) {
     .latest {
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
     }
   }
   .feature {
-    display: block;
+    gap: 2.5rem;
     text-decoration: none;
-    border-top: 4px solid var(--hg-signal);
+  }
+  .feature.photo {
+    min-height: 40rem;
+  }
+  .feature:hover {
+    outline: 2px solid var(--colour);
+    outline-offset: 2px;
+    color: var(--hg-bone);
+  }
+  .feature img {
+    height: 27rem;
+    object-position: 50% 56%;
+    mask-image: linear-gradient(#000 70%, #0000);
+  }
+  /* The shade belongs to the words, so they stay readable over any photo and at any length. */
+  .photo .words {
+    padding-top: 6rem;
+    background: linear-gradient(#0000, #000c 5.5rem, #000 10rem);
   }
   .feature h2 {
-    font-size: clamp(2.25rem, 5vw, 3.5rem);
-    margin: 0.5rem 0;
+    font-size: clamp(2.75rem, 7vw, 4.75rem);
   }
-  .feature:hover h2,
-  .feature:hover .more {
-    color: var(--hg-signal);
+  .when {
+    color: var(--colour);
+    font-weight: 700;
   }
   .more {
-    font-family: var(--hg-font-mono);
-    font-size: 0.85rem;
+    font: 800 1.375rem / 1.1 var(--hg-font-display);
     text-transform: uppercase;
-    letter-spacing: 0.12em;
+  }
+  .feature .more {
+    color: var(--colour);
+  }
+  .feature:hover .more {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  .news {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
   }
   .news ol {
-    list-style: none;
-    padding: 0;
-    margin: 1rem 0;
-    border-top: 1px solid var(--hg-line);
-  }
-  .news a {
+    flex: 1;
     display: grid;
-    gap: 0.3rem;
-    padding: 1rem 0;
+    width: 100%;
+    margin: 1.25rem 0 0;
+    padding: 0;
+    border-top: 3px solid var(--colour);
+    list-style: none;
+  }
+  .news li {
     border-bottom: 1px solid var(--hg-line);
+  }
+  .news li a {
+    display: grid;
+    align-content: start;
+    justify-items: start;
+    gap: 0.75rem;
+    height: 100%;
+    padding-block: 1.25rem;
     text-decoration: none;
   }
-  .news a:hover span {
-    color: var(--hg-signal);
-  }
-  .news .all {
-    border: 0;
-    font-family: var(--hg-font-mono);
-    font-size: 0.85rem;
+  .title {
+    max-width: 100%;
+    font: 800 clamp(1.625rem, 2.6vw, 2.125rem) / 1 var(--hg-font-display);
     text-transform: uppercase;
-    letter-spacing: 0.12em;
+    text-wrap: balance;
+    overflow-wrap: anywhere;
   }
+  .news .more {
+    margin-top: 1.25rem;
+  }
+
+  /* The forum, set like a contents page. The script fills the list, so its rows are styled globally. */
+  .forum-recent {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    gap: 1.5rem clamp(1.5rem, 5vw, 4rem);
+    padding-top: 1.5rem;
+    border-top: 3px solid var(--colour);
+  }
+  .forum-recent h2 {
+    font-size: clamp(2.75rem, 6vw, 4.5rem);
+  }
+  @media (max-width: 52rem) {
+    .forum-recent {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  .forum-recent :global(.recent-threads) {
+    display: grid;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: thread;
+  }
+  .forum-recent :global(.recent-threads li) {
+    position: relative;
+    min-height: 3.75rem;
+    padding: 0.875rem 0 0.875rem 3.5rem;
+    border-bottom: 1px solid var(--hg-line);
+    counter-increment: thread;
+    overflow-wrap: anywhere;
+  }
+  .forum-recent :global(.recent-threads li:first-child) {
+    padding-top: 0;
+  }
+  .forum-recent :global(.recent-threads li::before) {
+    content: counter(thread);
+    position: absolute;
+    left: 0;
+    display: grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2rem;
+    background: var(--colour);
+    color: var(--hg-void);
+    font: 800 1.375rem / 1 var(--hg-font-display);
+  }
+  .forum-recent :global(.recent-threads a) {
+    font: 800 1.625rem / 1.1 var(--hg-font-display);
+    text-transform: uppercase;
+    text-decoration: none;
+  }
+  .forum-recent :global(.recent-threads a:focus-visible) {
+    box-shadow: none;
+  }
+
+  /* A solid lime page to close on, so its label, button and focus ring turn black. */
   .invite-panel {
     display: flex;
     flex-wrap: wrap;
-    align-items: center;
+    align-items: end;
     justify-content: space-between;
-    gap: 1.5rem;
-    border-left: 4px solid var(--hg-signal);
+    gap: 1.75rem 2rem;
+    padding: 0 clamp(1.125rem, 4vw, 2.5rem) clamp(1.5rem, 4vw, 2.5rem);
+    background: var(--colour);
+    color: var(--hg-void);
+  }
+  .invite-panel > div {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+    max-width: 44rem;
+  }
+  .invite .mag-tag {
+    background: var(--hg-void);
+    color: var(--colour);
   }
   .invite h2 {
-    font-size: clamp(2rem, 4vw, 3rem);
-    margin: 0.5rem 0;
+    margin-top: 1.25rem;
+    font-size: clamp(3rem, 9vw, 6rem);
+    line-height: 0.88;
   }
-  .forum-recent {
-    margin-block: 3rem;
-    padding-top: 2rem;
-    border-top: 1px solid var(--hg-line);
+  .invite p:last-child {
+    max-width: 34rem;
+    font-size: 1.125rem;
+    font-weight: 500;
   }
-  .forum-recent :global(.recent-threads) {
-    list-style: none;
-    padding: 0;
-    margin: 1rem 0 0;
-    display: grid;
-    gap: 0.6rem;
+  .invite .button {
+    background: var(--hg-void);
+    border-color: var(--hg-void);
+    color: var(--colour);
+    font-size: 1rem;
   }
-  .forum-recent :global(.recent-threads a) {
-    font-weight: 700;
+  .invite .button:hover {
+    background: var(--hg-bone);
+    color: var(--hg-void);
+  }
+  .invite .button:focus-visible {
+    outline-color: var(--hg-void);
+    box-shadow: 0 0 0 3px var(--colour);
   }
 </style>

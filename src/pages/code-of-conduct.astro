@@ -3,8 +3,8 @@ import PageHead from '../components/PageHead.astro';
 import Base from '../layouts/Base.astro';
 import { COC_VERSION, SITE } from '../data/site';
 ---
-<Base title="Code of conduct" description="How we treat each other at HW101: at the villages, on the Discord and on the forum." path="/code-of-conduct">
-  <PageHead label="Community" title="Code of conduct" lede="HW101 is for anyone who wants to hack hardware with other people. These rules keep it that way." />
+<Base title="Code of conduct" description="How we treat each other at HW101: at the villages, on the Discord and on the forum." path="/code-of-conduct" colour="lime">
+  <PageHead label="Community" title="Code of conduct" accent="of conduct" lede="HW101 is for anyone who wants to hack hardware with other people. These rules keep it that way." />
   <section class="wrap prose">
     <p>They apply everywhere HW101 meets: at our villages, on the Discord, on the forum and anywhere else we gather.</p>
     <h2>Be kind</h2>
@@ -21,3 +21,20 @@ import { COC_VERSION, SITE } from '../data/site';
     <p class="muted">Version {COC_VERSION}. Joining HW101 means accepting this version.</p>
   </section>
 </Base>
+<style>
+  /* Each rule or topic opens with a short bar of the section's colour. */
+  section h2::before {
+    content: '';
+    display: block;
+    width: 3rem;
+    height: 4px;
+    margin-bottom: 0.875rem;
+    background: var(--colour);
+  }
+  section h2 {
+    margin-top: 3rem;
+  }
+  section h2:first-child {
+    margin-top: 0;
+  }
+</style>

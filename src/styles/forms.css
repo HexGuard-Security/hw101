@@ -1,19 +1,28 @@
-/* Forms on hw101.me's account pages (sign-in, join, settings), as on the invite form. */
+/* Forms on hw101.me: the account pages, the invite and a new thread. */
 /* The steps show one at a time: "hidden" wins over the display rules below. */
 .form-panel [hidden] {
   display: none !important;
 }
+.account-page {
+  padding-block: clamp(1rem, 2.5vw, 1.5rem) 3rem;
+}
+.page-head + .account-page {
+  padding-top: 0;
+}
 .form-panel {
   max-width: 34rem;
   margin-inline: auto;
-  border-top: 4px solid var(--hg-signal);
+  border-top: 3px solid var(--colour);
 }
-.form-panel h1 {
-  font-size: clamp(2.25rem, 6vw, 3.25rem);
-  margin: 0.25rem 0 0.75rem;
+.form-panel > :first-child {
+  margin-top: 0;
+}
+.form-panel > :last-child {
+  margin-bottom: 0;
 }
 .form-panel form {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 0.4rem;
   margin-top: 1.25rem;
 }
@@ -34,50 +43,81 @@
   letter-spacing: normal;
 }
 .form-panel input:not([type='checkbox']),
-.form-panel textarea {
+.form-panel textarea,
+.form-panel select {
   font: inherit;
   color: var(--hg-bone);
   background: var(--hg-void);
-  border: 1px solid var(--hg-stone-dark);
+  border: 1px solid var(--hg-stone-light);
+  border-radius: 0;
   padding: 0.7rem 0.8rem;
   width: 100%;
 }
 .form-panel input[type='checkbox'] {
+  flex: none;
   inline-size: 1.15rem;
   block-size: 1.15rem;
-  margin-top: 0.2rem;
-  accent-color: var(--hg-signal);
+  margin: 0.2rem 0 0;
+  accent-color: var(--colour);
 }
-.form-panel input:focus-visible,
-.form-panel textarea:focus-visible {
-  border-color: var(--hg-signal);
+.form-panel :is(input, textarea, select):focus-visible {
+  border-color: var(--colour);
 }
-.form-panel [aria-invalid='true'] {
-  border-color: var(--hg-signal);
-  outline: 1px solid var(--hg-signal);
+/* Red edge and a thick bar at the start. The focus outline stays: the scripts focus the first bad field. */
+.form-panel :is(input, textarea, select)[aria-invalid='true'] {
+  border-color: var(--hg-danger);
+  box-shadow: inset 5px 0 0 var(--hg-danger);
+}
+.form-panel :is(input, textarea, select)[aria-invalid='true']:focus-visible {
+  box-shadow: inset 5px 0 0 var(--hg-danger), 0 0 0 3px var(--hg-void);
 }
 .form-panel .hint {
   font-size: 0.875rem;
   margin: 0;
+  overflow-wrap: anywhere;
 }
 .form-panel button {
   margin-top: 1.25rem;
   justify-self: start;
   cursor: pointer;
 }
+.form-panel button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
 .form-panel .link-button {
   background: none;
   border: 0;
   padding: 0;
+  min-height: 2rem;
   margin-top: 0.75rem;
   color: var(--hg-bone);
+  text-align: left;
   text-decoration: underline;
+  text-decoration-color: var(--colour);
+  text-underline-offset: 0.2em;
   font: inherit;
+}
+.form-panel .link-button:hover {
+  color: var(--colour);
+}
+/* Progress, success and errors share this box; the scripts mark an error with data-state. */
+.form-panel .status {
+  margin: 0;
 }
 .form-panel .status:not(:empty) {
   padding: 0.75rem 1rem;
-  border: 1px solid var(--hg-signal);
+  border: 1px solid var(--hg-stone-light);
+  border-left: 4px solid var(--hg-bone);
+  background: var(--hg-void);
   margin: 0.5rem 0 0;
+  overflow-wrap: anywhere;
+}
+/* An error is red with a thick bar, as a field that is wrong is. */
+.form-panel .status[data-state='error'] {
+  border-color: var(--hg-danger);
+  border-left-width: 0.75rem;
+  font-weight: 600;
 }
 .form-panel .providers {
   display: flex;
@@ -88,13 +128,72 @@
 .form-panel .providers button {
   margin: 0;
 }
+/* The spam check is 300px wide, more than a small phone has here: it scrolls, not the page. */
 .form-panel .cf-turnstile {
+  max-width: 100%;
   margin-top: 1rem;
+  overflow-x: auto;
 }
 .form-panel .small {
   font-size: 0.875rem;
   margin-top: 1.5rem;
 }
-.account-page {
-  padding-block: 3rem;
+
+/* One magazine page for a short form: PageHead's cover, and the form beside it (below it on a phone).
+   The long selectors win over PageHead's own scoped styles. */
+.form-front {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  border: 1px solid var(--hg-line);
+  border-top: 3px solid var(--colour);
+  background: var(--hg-ink);
+}
+.form-front > .page-head.wrap {
+  width: 100%;
+  max-width: none;
+  padding: 0;
+}
+.form-front > .page-head > .cover.slim {
+  height: 100%;
+  border: 0;
+}
+.form-front > .form-panel {
+  width: 100%;
+  max-width: none;
+  border: 0;
+}
+@media (max-width: 47.99rem) {
+  .form-front > .page-head > .cover.photo > .words {
+    padding-top: 4.5rem;
+  }
+  /* The words start higher than PageHead's, so the photo is shorter and fades sooner. */
+  .form-front > .page-head > .cover.photo > img {
+    height: 13rem;
+  }
+  .form-front > .page-head > .cover.photo::before {
+    background: linear-gradient(#0006, #0000 3rem, #000b 8.5rem, #000 13rem);
+  }
+}
+@media (min-width: 56rem) {
+  .form-front {
+    grid-template-columns: minmax(0, 1fr) 28rem;
+    min-height: 24rem;
+  }
+  .form-front:has(.photo) {
+    min-height: 38rem;
+  }
+  .form-front > .form-panel {
+    align-self: center;
+  }
+  /* The cover is upright here, so the photo fills it and fades down to the words. */
+  .form-front > .page-head > .cover.photo > img {
+    left: 0;
+    width: 100%;
+  }
+  .form-front > .page-head > .cover.photo > .words {
+    width: 100%;
+  }
+  .form-front > .page-head > .cover.photo::before {
+    background: linear-gradient(#0000 25%, #000b 60%, #000 85%);
+  }
 }

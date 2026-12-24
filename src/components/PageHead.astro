@@ -1,30 +1,119 @@
 ---
+/**
+ * The top of a page as a Silicon Breach cover: a solid label, a two-colour headline and one line, over
+ * a photo that fades to black, or on plain black without one. It holds the page's h1. The default
+ * slot holds what the page adds: buttons, facts, notes. Its colour is the page's (Base's `colour`).
+ */
 interface Props {
   label: string;
   title: string;
-  lede?: string;
+  lede?: string | undefined;
+  /** The title's coloured ending. The last word when left out, or when the title doesn't end with it. */
+  accent?: string | undefined;
+  photo?: { src: string; alt?: string | undefined } | undefined;
+  /** Where the photo's subject is, as CSS object-position. */
+  focus?: string | undefined;
+  /** `slim` for pages people come to read or fill in; `tall` for pages that open a section. */
+  size?: 'tall' | 'slim' | undefined;
 }
-const { label, title, lede } = Astro.props;
+const { label, title, lede, accent, photo, focus = '50% 40%', size = 'slim' } = Astro.props;
+const end = accent && title.endsWith(accent) ? accent : title.slice(title.lastIndexOf(' ') + 1);
+const start = title.slice(0, title.length - end.length);
 ---
 <header class="page-head wrap">
-  <p class="label">{label}</p>
-  <h1 class="display">{title}</h1>
-  {lede && <p class="lede">{lede}</p>}
-  <slot />
+  <div class:list={['cover', size, { photo }]}>
+    {photo && <img src={photo.src} alt={photo.alt ?? ''} fetchpriority="high" decoding="async" style={`object-position: ${focus}`} />}
+    <p class="mag-tag">{label}</p>
+    <div class="words">
+      <h1 class="mag-title">{start}<span>{end}</span></h1>
+      {lede && <p class="lede">{lede}</p>}
+      <slot />
+    </div>
+  </div>
 </header>
 <style>
   .page-head {
-    padding-block: clamp(3rem, 8vw, 5.5rem) 2rem;
+    padding-block: clamp(1rem, 2.5vw, 1.5rem) clamp(2rem, 4vw, 3rem);
+  }
+  .cover {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 2.5rem;
+    overflow: hidden;
+    border: 1px solid var(--hg-line);
+    border-top: 3px solid var(--colour);
+    background: var(--hg-void);
+  }
+  .tall {
+    min-height: clamp(22rem, 36vw, 30rem);
+  }
+  .slim {
+    min-height: clamp(15rem, 22vw, 18rem);
+    gap: 1.5rem;
+  }
+  .words {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: start;
+    gap: 0.875rem;
+    width: 100%;
+    padding: 0 clamp(1.125rem, 3vw, 2.5rem) clamp(1.5rem, 3vw, 2.25rem);
   }
   h1 {
-    font-size: clamp(2.75rem, 7vw, 5.5rem);
-    margin: 0.75rem 0 1rem;
-    max-width: 16ch;
+    max-width: 18ch;
+  }
+  .slim h1 {
+    max-width: 24ch;
+    font-size: clamp(2.25rem, 1.5rem + 3.5vw, 4.25rem);
   }
   .lede {
-    font-size: 1.2rem;
-    max-width: 40rem;
+    max-width: 52ch;
     margin: 0;
-    color: var(--hg-stone-light);
+    font-size: clamp(1.0625rem, 1.4vw, 1.25rem);
+    line-height: 1.5;
+    text-wrap: pretty;
+  }
+  img {
+    position: absolute;
+    z-index: -2;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .photo::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+  }
+  /* On wide screens the photo keeps to the right, clear of the words. */
+  @media (min-width: 48rem) {
+    img {
+      left: 34%;
+      width: 66%;
+    }
+    .photo .words {
+      width: 58%;
+    }
+    .photo::before {
+      background: linear-gradient(90deg, #000 36%, #000c 56%, #0000 88%), linear-gradient(#0000 55%, #000b);
+    }
+  }
+  /* On phones it keeps to the top, and the words start where it fades. */
+  @media (max-width: 47.99rem) {
+    img {
+      height: 19rem;
+    }
+    .photo .words {
+      padding-top: 5rem;
+    }
+    .photo::before {
+      background: linear-gradient(#0006, #0000 4rem, #000c 9rem, #000 16rem);
+    }
   }
 </style>

@@ -1,13 +1,14 @@
 ---
+import PageHead from '../components/PageHead.astro';
 import Base from '../layouts/Base.astro';
 import '../styles/forms.css';
 ---
-<Base title="Your settings" description="Your HW101 profile, and leaving HW101." path="/settings" noindex>
-  <section class="wrap account-page">
+<Base title="Your settings" description="Your HW101 profile, and leaving HW101." path="/settings" colour="lime" noindex>
+  <PageHead label="Members" title="Your profile">
+    <p class="line">Everything here is public on <a data-profile-link>your profile</a>. Your email never is.</p>
+  </PageHead>
+  <section class="wrap account-page panels">
     <div class="panel form-panel">
-      <p class="label">Members</p>
-      <h1 class="display">Your profile</h1>
-      <p class="muted">Everything here is public on <a data-profile-link>your profile</a>. Your email never is.</p>
       <p class="status" role="status" aria-live="polite" data-status></p>
       <form data-profile novalidate>
         <label for="display-name">Display name</label>
@@ -24,7 +25,7 @@ import '../styles/forms.css';
     </div>
 
     <div class="panel form-panel emails">
-      <h2 class="display">Emails</h2>
+      <h2 class="mag-heading">Emails</h2>
       <p class="status" role="status" aria-live="polite" data-emails-status></p>
       <form data-emails novalidate>
         <label class="check"><input type="checkbox" name="notifyReplies" /> <span>Someone replies in a thread I posted in <span class="muted">(at most one an hour for each thread)</span></span></label>
@@ -34,7 +35,7 @@ import '../styles/forms.css';
     </div>
 
     <div class="panel form-panel leave">
-      <h2 class="display">Leave HW101</h2>
+      <h2 class="mag-heading">Leave HW101</h2>
       <p class="muted">Leaving removes your profile and handle. Your account stays, so you can still sign in here and on hwdojo.com, and join again later with a new handle.</p>
       <form data-leave novalidate>
         <label for="leave-handle">Type your handle to confirm</label>
@@ -50,14 +51,34 @@ import '../styles/forms.css';
   import '../scripts/settings.ts';
 </script>
 <style>
-  .emails,
-  .leave {
-    margin-top: 2rem;
-    border-top-color: var(--hg-line);
+  .line {
+    max-width: 52ch;
+    margin: 0;
+    font-size: clamp(1.0625rem, 1.4vw, 1.25rem);
+    line-height: 1.5;
   }
-  .emails h2,
-  .leave h2 {
-    font-size: 1.75rem;
-    margin: 0 0 0.5rem;
+  .panels {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+  }
+  .panels > .form-panel {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+  }
+  .panels > .leave {
+    border-top-color: var(--hg-stone-light);
+  }
+  /* The profile on the left; emails and leaving beside it. */
+  @media (min-width: 56rem) {
+    .panels {
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      grid-template-rows: auto 1fr;
+      align-items: start;
+    }
+    .panels > :first-child {
+      grid-row: span 2;
+    }
   }
 </style>

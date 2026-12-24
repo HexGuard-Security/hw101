@@ -17,7 +17,7 @@ const Cover = landing ? 'div' : 'a';
   </Cover>
   <div class="copy">
     <div class="heading">
-      <p class="label">January 2027 · 96&nbsp;pages</p>
+      <p class="mag-tag small" data-colour="cyan">January 2027 · 96&nbsp;pages</p>
       {landing ? (
         <>
           <p class="masthead display">Silicon <span>Breach</span></p>
@@ -41,8 +41,6 @@ const Cover = landing ? 'div' : 'a';
 </section>
 <style>
   .issue {
-    --lime: #deff1c;
-    --cyan: #26e4ff;
     display: grid;
     grid-template-areas: "cover copy" "cover access";
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
@@ -51,9 +49,10 @@ const Cover = landing ? 'div' : 'a';
     align-items: center;
   }
   .promo {
+    align-content: center;
     padding: clamp(1rem, 2vw, 1.8rem);
     border: 1px solid var(--hg-line);
-    border-top: 3px solid var(--lime);
+    border-top: 3px solid var(--pop-lime);
     background: radial-gradient(ellipse at 5% 35%, #203232 0, transparent 58%), #0c0d0e;
   }
   .cover {
@@ -62,20 +61,17 @@ const Cover = landing ? 'div' : 'a';
     transform: rotate(-4deg);
     box-shadow: 1px 1px #656565, 3px 3px #111, 4px 4px #969696, 6px 8px 20px #000a;
   }
-  a.cover:hover { outline: 2px solid var(--lime); }
+  a.cover:hover { outline: 2px solid var(--pop-lime); }
   .copy { grid-area: copy; align-self: end; }
   p, h1, h2 { margin: 0; }
-  .label {
-    letter-spacing: 0.09em;
-    color: var(--cyan);
-    font-size: 0.7rem;
-  }
   .masthead {
-    font-size: clamp(1.6rem, 2.65vw, 2rem);
+    font-size: clamp(1.75rem, 3vw, 2.375rem);
     letter-spacing: -0.01em;
-    margin-top: 0.55rem;
+    margin-top: 0.75rem;
   }
-  .masthead span, h1 span { color: var(--lime); }
+  .promo .masthead { font-size: clamp(2.25rem, 5vw, 4rem); line-height: 0.88; }
+  .promo .masthead span { display: block; }
+  .masthead span, h1 span { color: var(--pop-lime); }
   .promo .teaser, .promo .offer { text-wrap: balance; }
   .teaser {
     font-weight: 700;
@@ -96,13 +92,12 @@ const Cover = landing ? 'div' : 'a';
     row-gap: 1.8rem;
   }
   .landing .cover {
-    box-shadow: 1px 1px #656565, 3px 3px #111, 4px 4px #969696, 0 0 6rem #26e4ff24;
+    box-shadow: 1px 1px #656565, 3px 3px #111, 4px 4px #969696, 0 0 6rem color-mix(in srgb, var(--pop-cyan) 14%, transparent);
   }
-  .landing .label { font-size: 0.8rem; }
   .landing h1 span { white-space: nowrap; }
   .landing h1 {
-    font-size: clamp(2.6rem, 5.5vw, 4.1rem);
-    margin-top: 1.7rem;
+    font-size: clamp(3rem, 6.6vw, 5rem);
+    margin-top: 1.25rem;
   }
   .landing .teaser {
     font-size: clamp(1rem, 1.7vw, 1.24rem);
@@ -130,8 +125,8 @@ const Cover = landing ? 'div' : 'a';
     .landing .heading { grid-area: heading; }
     .landing .detail { grid-area: detail; }
     .landing .teaser { margin-top: 0; }
-    .landing .label { font-size: 0.7rem; }
-    .landing h1 { font-size: clamp(1.65rem, 8.3vw, 3rem); margin-top: 1rem; }
+    .landing .mag-tag { font-size: 0.9375rem; }
+    .landing h1 { font-size: clamp(1.75rem, 9vw, 4rem); margin-top: 1rem; }
   }
   @media (max-width: 35rem) {
     .promo {
@@ -139,7 +134,7 @@ const Cover = landing ? 'div' : 'a';
       grid-template-columns: minmax(0, 0.75fr) minmax(0, 1fr);
       gap: 1rem;
     }
-    .promo .label { font-size: 0.65rem; }
+    .promo .mag-tag { font-size: 0.9375rem; }
     .promo .teaser { font-size: 1rem; }
     .promo .offer { font-size: 0.9rem; }
   }

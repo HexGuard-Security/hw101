@@ -2,20 +2,35 @@
 import PageHead from '../../components/PageHead.astro';
 import Base from '../../layouts/Base.astro';
 import { iso, longDate, news } from '../../lib/content';
+import Cover from './_Cover.astro';
+import { ending } from './_cover.ts';
 
-const posts = await news();
+const letters = (s: string) => s.replace(/[^\p{L}\p{N}]/gu, '').toLowerCase();
+const posts = (await news()).map(({ id, data }) => {
+  const end = ending(data.title);
+  return {
+    id,
+    ...data,
+    end,
+    start: data.title.slice(0, data.title.length - end.length),
+    // Some write-ups' summaries only repeat the title.
+    line: letters(data.summary) === letters(data.title) ? undefined : data.summary,
+  };
+});
 ---
-<Base title="News" description="News from HW101: the next village, badge drops and calls for papers, plus write-ups by members." path="/news">
-  <PageHead label="News" title="News and write-ups" lede="What's next for HW101, and what members have written up." />
+<Base title="News" description="News from HW101: the next village, badge drops and calls for papers, plus write-ups by members." path="/news" colour="pink">
+  <PageHead label="News" title="News and write-ups" accent="write-ups" lede="What's next for HW101, and what members have written up." />
   <section class="wrap">
     <ol class="posts">
-      {posts.map((p) => (
-        <li>
-          <a href={`/news/${p.id}`}>
-            <span class="label"><time datetime={iso(p.data.date)}>{longDate(p.data.date)}</time>{p.data.writeUp ? ' · Write-up' : ''}{p.data.author ? ` · ${p.data.author}` : ''}</span>
-            <span class="title">{p.data.title}</span>
-            <span class="muted">{p.data.summary}</span>
-          </a>
+      {posts.map((p, i) => (
+        <li class:list={['card', { lead: i === 0, solid: !p.cover }]}>
+          {p.cover && <div class="plate"><Cover src={p.cover.src} alt="" loading={i < 4 ? 'eager' : 'lazy'} /></div>}
+          <p class="kind mag-tag small">{p.writeUp ? 'Write-up' : 'News'}</p>
+          <div class="text">
+            <h2 class="mag-title"><a href={`/news/${p.id}`}>{p.start}<span>{p.end}</span></a></h2>
+            {p.line && <p class="line">{p.line}</p>}
+            <p class="end"><time datetime={iso(p.date)}>{longDate(p.date)}</time>{p.author && <span>{p.author}</span>}</p>
+          </div>
         </li>
       ))}
     </ol>
@@ -26,22 +41,145 @@ const posts = await news();
     list-style: none;
     padding: 0;
     margin: 0;
-    border-top: 1px solid var(--hg-line);
-  }
-  a {
     display: grid;
-    gap: 0.4rem;
-    padding: 1.5rem 0;
-    border-bottom: 1px solid var(--hg-line);
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+    gap: 1.25rem;
+  }
+  .card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    background: var(--hg-ink);
+    border: 1px solid var(--hg-line);
+  }
+  .card:hover,
+  .card:has(a:focus-visible) {
+    outline: 3px solid var(--colour);
+    outline-offset: 3px;
+  }
+  .plate {
+    position: relative;
+    aspect-ratio: 3 / 2;
+  }
+  /* Every other plate is paper, so a page of drawings isn't one block of colour. */
+  .card:nth-child(odd) {
+    --plate: var(--hg-bone);
+  }
+  .kind {
+    position: absolute;
+    inset: 0 auto auto 0;
+  }
+  .card:nth-child(even) .kind,
+  .solid .kind {
+    background: var(--hg-void);
+    color: var(--colour);
+  }
+  .text {
+    flex: 1;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto 1fr auto;
+    gap: 0.75rem;
+    padding: 1.25rem 1.125rem 1rem;
+  }
+  h2 {
+    font-size: clamp(1.75rem, 1.5rem + 0.8vw, 2.125rem);
+    line-height: 0.98;
+  }
+  h2 a {
     text-decoration: none;
-    max-width: 48rem;
   }
-  .title {
-    font-size: 1.4rem;
-    font-weight: 700;
-    line-height: 1.25;
+  /* The card shows the focus, all the way round. */
+  h2 a:focus-visible {
+    outline: none;
+    box-shadow: none;
   }
-  a:hover .title {
-    color: var(--hg-signal);
+  h2 a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+  h2 a > span {
+    display: inline-block;
+    max-width: 100%;
+    color: var(--colour);
+  }
+  .line {
+    margin: 0;
+    font-size: 1rem;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+    text-wrap: pretty;
+  }
+  .end {
+    grid-row: 3;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.25rem 1rem;
+    margin: 0;
+    padding-top: 0.625rem;
+    border-top: 1px solid var(--hg-stone-dark);
+    color: var(--hg-stone-light);
+    font-size: 0.9375rem;
+  }
+
+  /* Without a cover, the headline is the cover. */
+  .solid {
+    background: var(--colour);
+    border-color: var(--colour);
+    color: var(--hg-void);
+  }
+  .solid .text {
+    padding-top: 3.5rem;
+  }
+  .solid h2 {
+    font-size: clamp(2.25rem, 1.75rem + 1.5vw, 2.75rem);
+  }
+  .solid h2 a,
+  .solid h2 a > span,
+  .solid .end {
+    color: var(--hg-void);
+  }
+  .solid h2 a:hover {
+    text-decoration: underline;
+    text-decoration-color: currentColor;
+    text-decoration-thickness: 0.06em;
+    text-underline-offset: 0.08em;
+  }
+  .solid .end {
+    border-color: var(--hg-void);
+  }
+
+  /* The newest story leads the page. */
+  .lead {
+    grid-column: 1 / -1;
+  }
+  .lead h2 {
+    max-width: 18ch;
+    font-size: clamp(2.75rem, 1.5rem + 5vw, 5.5rem);
+    line-height: 0.92;
+  }
+  .lead .line {
+    max-width: 52ch;
+    font-size: clamp(1.0625rem, 1.4vw, 1.25rem);
+  }
+  @media (min-width: 48rem) {
+    .lead .text {
+      min-height: 22rem;
+      padding: 4rem clamp(1.5rem, 3vw, 2.5rem) 1.25rem;
+    }
+    .lead:not(.solid) {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+    .lead:not(.solid) h2 {
+      font-size: clamp(2.5rem, 4.5vw, 4rem);
+    }
+    .lead:not(.solid) .plate {
+      aspect-ratio: auto;
+      min-height: 22rem;
+    }
   }
 </style>

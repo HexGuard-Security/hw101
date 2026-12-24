@@ -9,11 +9,13 @@ export function getStaticPaths() {
 }
 
 const [current, ...archive] = issues;
+const colours = ['cyan', 'lime', 'pink'];
 ---
 <Base
   title="Silicon Breach"
   description="Silicon Breach is HW101’s monthly hardware security magazine. Explore investigations, experiments and reader challenges."
   path={publicationPath}
+  colour="lime"
 >
   <article class="wrap publication">
     <header>
@@ -30,17 +32,17 @@ const [current, ...archive] = issues;
       </div>
     </header>
     <section class="desks" aria-labelledby="desks">
-      <h2 class="label" id="desks">Inside the magazine</h2>
+      <h2 class="mag-heading" id="desks">Inside the <span>magazine</span></h2>
       <ol>
-        <li>
+        <li data-colour="cyan">
           <h3 class="display">Investigations</h3>
           <p class="muted">We test the promises behind everyday gadgets and show what the evidence can tell you about your privacy.</p>
         </li>
-        <li>
+        <li data-colour="lime">
           <h3 class="display">At the workbench</h3>
           <p class="muted">Follow a signal across a board, read a schematic or run a small experiment. We explain what to look for at each step.</p>
         </li>
-        <li>
+        <li data-colour="pink">
           <h3 class="display">Reader challenge</h3>
           <p class="muted">Each month brings a hardware puzzle. Look for clues in the observations, work out what happened and test your explanation.</p>
         </li>
@@ -52,7 +54,7 @@ const [current, ...archive] = issues;
           alt={`Silicon Breach, ${current.month}. ${current.title}`} />
       </a>
       <div class="headline">
-        <p class="label">Current issue <span>/</span> {current.number}</p>
+        <p class="mag-tag small" data-colour="cyan">Current issue <span>/</span> {current.number}</p>
         <h2 class="display" id="current">{current.title}</h2>
         <p class="metadata">{current.month} · {current.pages}&nbsp;pages</p>
       </div>
@@ -63,11 +65,11 @@ const [current, ...archive] = issues;
       <IssueActions path={current.path} />
     </section>
     <section class="picks" aria-labelledby="picks">
-      <h2 class="label" id="picks">Editor’s picks <span>/</span> {current.month}</h2>
+      <h2 class="mag-heading" id="picks">Editor’s picks <span>/</span> {current.month}</h2>
       <ol>
-        {current.selections.map(({page, desk, title, teaser}) => (
-          <li>
-            <p class="label">{desk} · p. {page}</p>
+        {current.selections.map(({page, desk, title, teaser}, i) => (
+          <li data-colour={colours[i % colours.length]}>
+            <p class="mag-tag small">{desk} · p. {page}</p>
             <h3 class="display">{title}</h3>
             <p class="muted">{teaser}</p>
           </li>
@@ -76,7 +78,7 @@ const [current, ...archive] = issues;
     </section>
     {archive.length > 0 && (
       <section class="archive" aria-labelledby="past">
-        <h2 class="label" id="past">Previous issues</h2>
+        <h2 class="mag-heading" id="past">Previous <span>issues</span></h2>
         <ol>
           {archive.map(({month, path, title}) => (
             <li><a href={path}>{month} · {title}</a></li>
@@ -88,8 +90,6 @@ const [current, ...archive] = issues;
 </Base>
 <style>
   .publication {
-    --lime: #deff1c;
-    --cyan: #26e4ff;
     padding-top: clamp(1.5rem, 4vw, 3rem);
   }
   p, h1, h2, h3 { margin: 0; }
@@ -104,24 +104,21 @@ const [current, ...archive] = issues;
     display:flex;
     justify-content:space-between;
     color:var(--hg-bone);
-    border-bottom:3px solid var(--lime);
+    border-bottom:3px solid var(--pop-lime);
     padding-bottom:1rem;
     margin-bottom: 2rem;
   }
-  h1 { font-size:min(8.4vw,6.3rem); letter-spacing:-.025em; line-height:.93; align-self:end }
+  h1 { font-size:min(10.5vw,8rem); letter-spacing:-.01em; line-height:.88; align-self:end }
   header :global(figure) { grid-area: 2 / 2 / 4 / 3; }
   .lead { align-self: start; }
   h1 span { display:block; }
-  h1 span, .jump { color:var(--lime) }
+  h1 span, .jump { color:var(--pop-lime) }
   .intro { margin:1.2rem 0 .85rem; font-size:clamp(1.2rem,1.8vw,1.5rem); line-height:1.25; text-wrap:balance }
   .lead .muted { max-width:64ch; text-wrap:pretty }
   .jump { display:inline-block; margin-top:1.2rem; font-weight:650; text-underline-offset:.35em }
   .jump:hover { color:var(--hg-bone) }
   .desks { margin-block:clamp(2rem,5vw,4rem) }
-  .desks li { border-color:var(--cyan); padding:0 }
-  .desks li:nth-child(2) { border-color:var(--lime) }
-  .desks li:last-child { border-color:#ff5ea5 }
-  #latest { scroll-margin-top:5rem; border-top:3px solid var(--lime) }
+  #latest { scroll-margin-top:5rem; border-top:3px solid var(--pop-lime) }
   .feature {
     display: grid;
     grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
@@ -142,19 +139,17 @@ const [current, ...archive] = issues;
     transform: rotate(4deg);
     box-shadow: 1px 1px #656565, 3px 3px #111, 4px 4px #969696, 6px 12px 32px #000a;
   }
-  .cover:hover, .cover:focus-visible { outline: 2px solid var(--lime); }
+  .cover:hover { outline: 2px solid var(--pop-lime); }
   .headline { grid-area: headline; align-self: end; }
-  .headline .label, .picks li:first-child .label { color: var(--cyan); }
-  .label span { margin-inline: 0.25rem; }
   .headline h2 {
-    font-size: clamp(2.5rem, 5.3vw, 3.75rem);
+    font-size: clamp(2.75rem, 6.2vw, 4.5rem);
     text-wrap: balance;
     margin-block: 0.8rem;
   }
   .metadata {
     font-family: var(--hg-font-mono);
     font-size: 0.875rem;
-    color: var(--lime);
+    color: var(--pop-lime);
   }
   .detail { grid-area: detail; text-wrap: pretty; }
   .offer { margin-top: 0.75rem; color: #d0ccc4; }
@@ -167,14 +162,13 @@ const [current, ...archive] = issues;
     margin: 1.25rem 0 0;
     list-style: none;
   }
-  li { border-top: 1px solid var(--hg-line); padding-top: 1rem; }
-  li .label { color: var(--lime); letter-spacing: 0.1em; }
-  li:last-child .label { color: #ff5ea5; }
-  h3 { margin-block: 0.7rem; font-size: 1.8rem; text-wrap: balance; }
+  /* Labels hang from the rule, as on a cover. */
+  li { border-top: 3px solid var(--colour); }
+  h3 { margin-block: 1rem 0.7rem; font-size: 2.25rem; text-wrap: balance; }
   @media (max-width: 56rem) {
     header { grid-template-columns: minmax(0,1fr); row-gap: 1.25rem; justify-items: center; }
     header .label { width: 100%; margin-bottom: 0; }
-    h1 { font-size: 12vw; }
+    h1 { font-size: 13vw; }
     h1 span { display: inline; }
     header :global(figure) { grid-area: auto; max-width: 35rem; }
     .lead { max-width: 56ch; }
@@ -188,12 +182,13 @@ const [current, ...archive] = issues;
       gap: 1.5rem;
     }
     .headline { align-self: center; }
-    .headline h2 { font-size: clamp(1.45rem, 7vw, 3rem); }
+    .headline h2 { font-size: clamp(1.625rem, 8vw, 3.5rem); }
     .cover { max-width: 12rem; }
     ol { grid-template-columns: 1fr; gap: 1.5rem; }
   }
   @media (max-width: 35rem) {
-    header .label, .headline .label { font-size: 0.65rem; letter-spacing: 0.04em; }
+    header .label { font-size: 0.65rem; letter-spacing: 0.04em; }
+    .headline .mag-tag { font-size: 0.9375rem; }
     .detail { font-size: 1rem; line-height: 1.5; }
     .feature { padding: 1.5rem 1rem; gap: 1rem; }
     .metadata { font-size: 0.75rem; }
