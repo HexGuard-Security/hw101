@@ -1,27 +1,30 @@
 ---
 import PageHead from '../components/PageHead.astro';
+import TalkArt from '../components/TalkArt.astro';
 import Base from '../layouts/Base.astro';
+import { COLOURS } from '../lib/colours';
 import { iso, longDate, talks } from '../lib/content';
 
-const all = await talks();
 const today = iso(new Date());
+/** The first card is the page's cyan; the rest take turns through the other colours. */
+const order = [COLOURS[1], COLOURS[2], COLOURS[3], COLOURS[0]] as const;
+const all = (await talks()).map(({ data }, i) => ({ ...data, soon: iso(data.date) > today, colour: order[i % 4]! }));
 ---
 <Base title="Talks" description="Talks and workshops by the HW101 crew and members at security conferences, newest first." path="/talks" colour="cyan">
-  <PageHead label="Talks" title="Talks by the crew and members" accent="crew and members" lede="Where HW101 people have been on stage. Spoken somewhere? Tell us at hello@hw101.me and we'll add it." />
+  <PageHead label="Talks" title="Talks by the crew and members" accent="crew and members" lede="Where HW101 people have been on stage. Spoken somewhere? Tell us at hello@hw101.me and we'll add it." photo={{ src: '/images/villages/2022-flight.webp' }} focus="50% 45%" size="tall" />
   <section class="wrap">
     <ol class="talks">
       {all.map((t) => (
-        <li class:list={{ soon: iso(t.data.date) > today }}>
-          <p class="when">
-            <time datetime={iso(t.data.date)}>{longDate(t.data.date)}</time>{iso(t.data.date) > today && <span>Upcoming</span>}
-          </p>
+        <li data-colour={t.colour}>
+          <div class="art"><TalkArt kind={t.art} /></div>
           <div class="talk">
-            <p class="mag-tag small">{t.data.event}{t.data.where ? `, ${t.data.where}` : ''}</p>
-            <h2 class="mag-heading">{t.data.link ? <a href={t.data.link}>{t.data.title}</a> : t.data.title}</h2>
-            <p class="who">{t.data.speakers.join(', ')}</p>
-            {(t.data.slides || t.data.video) && (
+            <p class="when"><time datetime={iso(t.date)}>{longDate(t.date)}</time>{t.soon && <span class="mag-tag small">Upcoming</span>}</p>
+            <h2 class="mag-heading">{t.link ? <a href={t.link}>{t.title}</a> : t.title}</h2>
+            <p class="where">{t.event}{t.where ? `, ${t.where}` : ''}</p>
+            <p class="who">{t.speakers.join(', ')}</p>
+            {(t.slides || t.video) && (
               <p class="files">
-                {t.data.slides && <a href={t.data.slides}>Slides</a>} {t.data.video && <a href={t.data.video}>Video</a>}
+                {t.slides && <a href={t.slides}>Slides</a>} {t.video && <a href={t.video}>Video</a>}
               </p>
             )}
           </div>
@@ -35,31 +38,42 @@ const today = iso(new Date());
     list-style: none;
     padding: 0;
     margin: 0;
-  }
-  li {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    gap: 0.75rem 2rem;
-    padding: clamp(1.5rem, 3vw, 2.25rem) 0;
-    border-bottom: 1px solid var(--hg-line);
+    gap: 1.25rem;
+  }
+  li {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    border: 1px solid var(--hg-line);
+    background: var(--hg-ink);
+  }
+  .art {
+    aspect-ratio: 2;
+  }
+  .talk {
+    flex: 1;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    gap: 0.75rem;
+    padding: 1.25rem 1.25rem 1.5rem;
+  }
+  p {
+    margin: 0;
   }
   .when {
-    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 0.875rem;
     color: var(--colour);
     font: 800 1.5rem / 1.05 var(--hg-font-display);
     text-transform: uppercase;
   }
-  .when span {
-    display: block;
-  }
-  .talk {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: 0.75rem;
-  }
   h2 {
-    max-width: 28ch;
-    font-size: clamp(1.875rem, 1.25rem + 2.5vw, 3rem);
+    font-size: clamp(1.75rem, 1.25rem + 1.75vw, 2.25rem);
     text-wrap: balance;
   }
   /* A block, so focus draws one ring round the title and not one for each line. */
@@ -67,44 +81,37 @@ const today = iso(new Date());
     display: inline-block;
     text-decoration: none;
   }
-  .who,
-  .files {
-    margin: 0;
+  .where {
+    font-weight: 600;
   }
   .who {
     color: var(--hg-stone-light);
   }
-  /* A talk still to come is the one to notice. */
-  .soon {
-    padding-inline: clamp(1.125rem, 3vw, 2.5rem);
-    border: 0;
-    background: var(--colour);
-    color: var(--hg-void);
-  }
-  .soon .when,
-  .soon .who,
-  .soon a:hover {
-    color: var(--hg-void);
-  }
-  .soon a {
-    text-decoration-color: currentColor;
-  }
-  .soon h2 a:hover {
-    text-decoration: underline;
-    text-decoration-thickness: 0.06em;
-    text-underline-offset: 0.1em;
-  }
-  .soon a:focus-visible {
-    outline-color: var(--hg-void);
-    box-shadow: 0 0 0 3px var(--colour);
-  }
-  .soon .mag-tag {
-    background: var(--hg-void);
-    color: var(--colour);
-  }
   @media (min-width: 48rem) {
-    li {
-      grid-template-columns: 11rem minmax(0, 1fr);
+    .talks {
+      grid-template-columns: 1fr 1fr;
+    }
+    /* The newest talk leads the page. */
+    li:first-child {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+    li:first-child .art {
+      aspect-ratio: auto;
+      position: relative;
+      min-height: 20rem;
+    }
+    li:first-child .art :global(svg) {
+      position: absolute;
+      inset: 0;
+    }
+    li:first-child .talk {
+      align-content: center;
+      padding: 2rem clamp(1.5rem, 3vw, 2.5rem);
+    }
+    li:first-child h2 {
+      font-size: clamp(2rem, 3.6vw, 3rem);
     }
   }
 </style>

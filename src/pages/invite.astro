@@ -2,6 +2,7 @@
 import PageHead from '../components/PageHead.astro';
 import Base from '../layouts/Base.astro';
 import { SITE } from '../data/site';
+import { COLOURS } from '../lib/colours';
 import '../styles/forms.css';
 
 const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '';
@@ -12,31 +13,34 @@ const needs = [
   ['A slot', 'Time in the schedule for talks or the CTF, if you want them.'],
 ];
 const brings = [
-  ['Soldering stations', 'Irons, fume extraction, tools and the parts to build a badge.'],
-  ['Badges', 'Custom badges designed for your event, with something hidden in them.'],
-  ['Games', 'A hardware CTF, puzzles and a tournament or two, with prizes.'],
-  ['Talks and crew', 'Talks and workshops on hardware security, and people at every bench to help.'],
+  ['Soldering stations', 'Irons, fume extraction, tools and the parts to build a badge.', '2022-soldering', '30% 60%'],
+  ['Badges', 'Custom badges designed for your event, with something hidden in them.', '2026-roulette-components', '50% 55%'],
+  ['Games', 'A hardware CTF, puzzles and a tournament or two, with prizes.', '2023-lock', '50% 50%'],
+  ['Talks and crew', 'Talks and workshops on hardware security, and people at every bench to help.', '2022-workshop', '50% 50%'],
 ];
 ---
 <Base title="Invite HW101 to your event" description="Running a conference? HW101 brings a hardware hacking village: soldering benches, badges, games, talks and crew. Here's what we need and how to ask." path="/invite" colour="lime">
-  <PageHead label="Invite us" title="Bring HW101 to your event" lede="We have run hardware hacking villages at conferences since Seasides. If you are organising one, tell us about it." accent="your event" photo={{ src: '/images/villages/2023-bench.webp' }} focus="30% 50%" />
-
-  <section class="wrap two">
-    <div>
-      <h2 class="mag-heading">What a village <span>needs</span></h2>
-      <dl>
-        {needs.map(([k, v]) => (<><dt>{k}</dt><dd class="muted">{v}</dd></>))}
-      </dl>
-    </div>
-    <div>
-      <h2 class="mag-heading">What HW101 <span>brings</span></h2>
-      <dl>
-        {brings.map(([k, v]) => (<><dt>{k}</dt><dd class="muted">{v}</dd></>))}
-      </dl>
-    </div>
-  </section>
+  <PageHead label="Invite us" title="Bring HW101 to your event" lede="We have run hardware hacking villages at conferences since Seasides. If you are organising one, tell us about it." accent="your event" photo={{ src: '/images/villages/2022-walkway.webp' }} focus="50% 40%" size="tall" />
 
   <section class="wrap">
+    <h2 class="mag-heading">What HW101 <span>brings</span></h2>
+    <ul class="brings" role="list">
+      {brings.map(([name, text, photo, focus], i) => (
+        <li data-colour={COLOURS[i % 4]}>
+          <img src={`/images/villages/${photo}.webp`} alt="" loading="lazy" decoding="async" style={`object-position: ${focus}`} />
+          <div><h3>{name}</h3><p>{text}</p></div>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="wrap ask">
+    <div class="needs">
+      <h2 class="mag-heading">What a village <span>needs</span></h2>
+      <dl>
+        {needs.map(([k, v], i) => (<div data-colour={COLOURS[i % 4]}><dt>{k}</dt><dd>{v}</dd></div>))}
+      </dl>
+    </div>
     <div class="panel form-panel invite">
       <h2 class="mag-heading">Tell us about <span>your event</span></h2>
       <p class="muted">We read every message and reply by email. Prefer email? Write to <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
@@ -66,28 +70,80 @@ const brings = [
   import '../scripts/invite.ts';
 </script>
 <style>
-  .two {
+  .brings {
+    list-style: none;
+    margin: 1.25rem 0 clamp(2.5rem, 5vw, 4rem);
+    padding: 0;
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
-    gap: 2.5rem;
-    margin-bottom: 3rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+    gap: 1.25rem;
+  }
+  .brings li {
+    border: 1px solid var(--hg-line);
+    background: var(--hg-ink);
+  }
+  .brings img {
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+    border-bottom: 6px solid var(--colour);
+  }
+  .brings div {
+    padding: 1rem 1.125rem 1.25rem;
+  }
+  .brings h3 {
+    margin: 0 0 0.375rem;
+    color: var(--colour);
+  }
+  .brings p {
+    margin: 0;
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+  .brings h3,
+  dt {
+    font: 800 1.625rem / 1.05 var(--hg-font-display);
+    text-transform: uppercase;
   }
   dl {
-    margin: 1rem 0 0;
-    border-top: 3px solid var(--colour);
+    margin: 1.25rem 0 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+    gap: 0.75rem;
   }
-  dt {
-    padding-top: 1rem;
-    font: 800 1.5rem / 1.1 var(--hg-font-display);
-    text-transform: uppercase;
+  dl div {
+    padding: 1rem 1.125rem 1.125rem;
+    background: var(--colour);
+    color: var(--hg-void);
   }
   dd {
     margin: 0.25rem 0 0;
-    padding-bottom: 1rem;
-    border-bottom: 1px solid var(--hg-line);
+    font-size: 1rem;
+    line-height: 1.45;
+  }
+  .ask {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+    gap: 2rem;
+  }
+  /* The form comes first by eye on wide screens, with what we need beside it. */
+  @media (min-width: 60rem) {
+    .ask {
+      grid-template-columns: minmax(0, 1fr) 19rem;
+    }
+    .needs {
+      grid-column: 2;
+      grid-row: 1;
+    }
+    .invite {
+      grid-column: 1;
+      grid-row: 1;
+    }
   }
   .invite {
-    max-width: 44rem;
+    width: 100%;
+    max-width: none;
     margin-inline: 0;
   }
   .invite h2 {

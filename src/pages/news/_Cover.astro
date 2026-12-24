@@ -1,6 +1,6 @@
 ---
-/** An article's cover, filling its (positioned) parent. The plate is `--plate`, or the section's colour. */
-import { coverKind } from './_cover.ts';
+/** An article's cover, filling its (positioned) parent. The plate has the cover's own colour. */
+import { coverColour, coverKind } from './_cover.ts';
 
 interface Props {
   src: string;
@@ -9,34 +9,33 @@ interface Props {
 }
 const { src, alt, loading = 'lazy' } = Astro.props;
 ---
-<div class:list={['art', coverKind(src)]}><img src={src} alt={alt} loading={loading} decoding="async" /></div>
+<div class:list={['plate', coverKind(src)]} data-colour={coverColour(src)}><img src={src} alt={alt} loading={loading} decoding="async" /></div>
 <style>
-  .art {
+  .plate {
     position: absolute;
     inset: 0;
     isolation: isolate;
     overflow: hidden;
-    background: var(--plate, var(--colour));
+    background: var(--colour);
   }
-  /* Never larger than the file itself. White drops out, so the drawing looks printed on the plate. */
+  /* Never larger than the file itself. */
   img {
     position: absolute;
     inset: 0;
     margin: auto;
     max-width: calc(100% - 3rem);
     max-height: calc(100% - var(--margin, 4.5rem));
-    filter: grayscale(1) brightness(0.75) contrast(2);
-    mix-blend-mode: multiply;
+  }
+  .ink img,
+  .pixels img {
+    filter: brightness(0);
   }
   .pixels img {
     width: 210px;
     image-rendering: pixelated;
   }
-  .negative img {
-    filter: grayscale(1) invert(1) brightness(1.6) contrast(2.4);
-  }
   .fine img {
-    filter: grayscale(1) brightness(0.63) contrast(4);
+    filter: brightness(0.45) saturate(1.6);
   }
   .photo img {
     width: 100%;
@@ -44,7 +43,5 @@ const { src, alt, loading = 'lazy' } = Astro.props;
     max-width: none;
     max-height: none;
     object-fit: cover;
-    filter: none;
-    mix-blend-mode: normal;
   }
 </style>

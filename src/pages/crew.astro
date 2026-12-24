@@ -1,17 +1,18 @@
 ---
 import PageHead from '../components/PageHead.astro';
 import Base from '../layouts/Base.astro';
+import { turn } from '../lib/colours';
 import { crew } from '../lib/content';
 
 const people = await crew();
 const initials = (name: string) => name.split(' ').map((word) => word[0]).join('').slice(0, 2);
 ---
 <Base title="Crew" description="The people who run the HW101 villages: the benches, the badges, the games and everything in between." path="/crew" colour="pink">
-  <PageHead label="Crew" title="The people who run the villages" accent="run the villages" lede="Badges don't solder themselves. Want to help at the next one? Say hello on the Discord." />
+  <PageHead label="Crew" title="The people who run the villages" accent="run the villages" lede="Badges don't solder themselves. Want to help at the next one? Say hello on the Discord." photo={{ src: '/images/villages/2020-table.webp' }} focus="50% 45%" size="tall" />
   <section class="wrap">
     <ol class="crew">
       {people.map((p, i) => (
-        <li>
+        <li data-colour={turn(i)}>
           <div class="portrait">
             {p.data.photo ? <img src={p.data.photo} alt={`Photo of ${p.data.name}`} width="480" height="480" loading="lazy" /> : <span class="initials" aria-hidden="true">{initials(p.data.name)}</span>}
             <span class="num mag-tag small">{String(i + 1).padStart(2, '0')}</span>
@@ -41,10 +42,9 @@ const initials = (name: string) => name.split(' ').map((word) => word[0]).join('
     border: 1px solid var(--hg-line);
     background: var(--hg-ink);
   }
-  /* The portraits are cut out on white, which drops out and leaves them printed on the colour. */
+  /* Most portraits are black and white cut-outs, so the colour behind them does the work. */
   .portrait {
     position: relative;
-    isolation: isolate;
     display: grid;
     aspect-ratio: 1;
     overflow: hidden;
@@ -54,8 +54,6 @@ const initials = (name: string) => name.split(' ').map((word) => word[0]).join('
     width: 100%;
     height: 100%;
     object-fit: cover;
-    filter: grayscale(1) brightness(1.3) contrast(1.1);
-    mix-blend-mode: multiply;
   }
   .initials {
     place-self: center;

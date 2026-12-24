@@ -56,6 +56,8 @@ const talks = defineCollection({
     link: z.string().url().optional(),
     slides: z.string().url().optional(),
     video: z.string().url().optional(),
+    /** The drawing on its card. */
+    art: z.enum(['radar', 'cloud', 'waves']).default('waves'),
   }),
 });
 

@@ -26,6 +26,13 @@ describe('the pop theme', () => {
     expect(page('/_shell')).toContain('<main id="main" data-colour="green"');
   });
 
+  it('uses all four colours on the pages made of cards', () => {
+    for (const path of ['/talks', '/news', '/crew', '/invite']) {
+      const cards = page(path).split('<main')[1]!;
+      for (const colour of ['lime', 'cyan', 'pink', 'green']) expect(cards, `${path} ${colour}`).toMatch(new RegExp(`<(li|div)[^>]*data-colour="${colour}"`));
+    }
+  });
+
   it('defines the four colours', () => {
     const css = files().filter((f) => f.endsWith('.css')).map((f) => readFileSync(join(DIST, f), 'utf8')).join('\n');
     for (const [name, value] of Object.entries({ lime: '#dcff24', cyan: '#39e0fb', pink: '#ff559b', green: '#45efb0' })) {

@@ -2,6 +2,7 @@
 title: "HW101 has a new home"
 date: 2026-12-15
 summary: "hw101.me is now the home of the HW101 community: every village we have run, the talks, the crew, and a way to bring us to your conference."
+cover: { src: "/images/villages/2022-garden.webp", alt: "Workshop participants gathered on the lawn with a drone at Seasides 2022" }
 ---
 HW101 started as the Hardware Hacking Village at Seasides. Since then it has turned up at more conferences, with more badges, more games and more people at the benches.
 
