@@ -4,12 +4,14 @@ import { FORUM_CATEGORIES } from '../../data/forum';
 import '../../styles/forms.css';
 import '../../styles/forum.css';
 ---
-<Base title="Start a thread" description="Start a thread on the HW101 forum." path="/forum/new" noindex>
+<Base title="Start a thread" description="Start a thread on the HW101 forum." path="/forum/new" colour="green" noindex>
   <section class="wrap account-page">
-    <div class="panel form-panel new-thread">
+    <header class="forum-head">
       <p class="label"><a href="/forum">Forum</a></p>
-      <h1 class="display">Start a thread</h1>
-      <p class="muted">Say what you’re working on and what you tried. Good titles get answers.</p>
+      <h1 class="display">Start a <span>thread</span></h1>
+      <p class="lede">Say what you’re working on and what you tried. Good titles get answers.</p>
+    </header>
+    <div class="panel form-panel new-thread">
       <p class="status" role="status" aria-live="polite" data-status></p>
       <form data-new-thread novalidate>
         <label for="thread-category">Category</label>
@@ -32,18 +34,10 @@ import '../../styles/forum.css';
 <style>
   .new-thread {
     max-width: 48rem;
+    margin-inline: 0;
   }
-  select,
-  textarea {
-    font: inherit;
-    color: var(--hg-bone);
-    background: var(--hg-void);
-    border: 1px solid var(--hg-stone-dark);
-    padding: 0.7rem 0.8rem;
-    width: 100%;
-  }
-  textarea {
+  .new-thread textarea {
     font-family: var(--hg-font-mono);
-    font-size: 0.9375rem;
+    font-size: 1rem;
   }
 </style>

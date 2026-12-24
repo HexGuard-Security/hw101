@@ -34,26 +34,27 @@ const contents = [{ page:1, title:'Front cover' }, ...Astro.props.stories, ...is
 </script>
 <style>
   :global(body:has(#reader[open])) { overflow:hidden }
-  dialog { --accent:#deff1c; position:fixed; inset:0; width:100%; height:100dvh; max-width:none; max-height:none; border:0; padding:0; background:#101113; color:#fff; font-size:.94rem }
+  dialog { position:fixed; inset:0; width:100%; height:100dvh; max-width:none; max-height:none; border:0; padding:0; background:var(--hg-void); color:var(--hg-bone); font-size:.94rem }
   dialog[open] { display:grid; grid-template-rows:auto minmax(0,1fr) auto }
   header,.controls,form { display:flex; align-items:center; gap:.6rem }
-  header,.controls { padding:.7rem; background:#17181b; justify-content:space-between }
-  small { color:#aaa; font-weight:400 }
+  header,.controls { padding:.7rem; background:var(--hg-ink); justify-content:space-between }
+  strong { font:800 1.5rem/1 var(--hg-font-display); text-transform:uppercase }
+  small { color:var(--hg-stone-light); font-weight:400 }
   .controls { justify-content:center; padding-bottom:max(.7rem,env(safe-area-inset-bottom)) }
-  button,input,select { cursor:pointer; color:inherit; background:#212328; border:1px solid #42444a; border-radius:5px; font:inherit; min-height:2.55rem; padding:0 .75rem }
-  button:hover:enabled,button[aria-pressed=true],button[aria-current] { color:var(--accent); border-color:var(--accent) }
+  button,input,select { cursor:pointer; color:inherit; background:var(--hg-void); border:1px solid var(--hg-stone-dark); border-radius:0; font:inherit; min-height:2.55rem; padding:0 .75rem }
+  button:hover:enabled,button[aria-pressed=true],button[aria-current] { color:var(--pop-lime); border-color:var(--pop-lime) }
   button:disabled { opacity:.4; cursor:default }
   input { width:3.1rem; padding:0; text-align:center; appearance:textfield; cursor:text }
   input::-webkit-inner-spin-button { appearance:none }
   .workspace { display:flex; position:relative; min-width:0 }
-  nav { flex:none; width:16rem; background:#17181b; padding:1rem; overflow:auto; z-index:2 }
-  nav button { display:flex; width:100%; gap:.8rem; text-align:left; border:0; border-radius:0; border-top:1px solid #353639; padding:1rem .25rem; background:none }
-  nav span { font-family:var(--hg-font-mono); color:var(--accent) }
+  nav { flex:none; width:16rem; background:var(--hg-ink); padding:1rem; overflow:auto; z-index:2 }
+  nav button { display:flex; width:100%; gap:.8rem; text-align:left; border:0; border-radius:0; border-top:1px solid var(--hg-line); padding:1rem .25rem; background:none; font:800 1.25rem/1.1 var(--hg-font-display); text-transform:uppercase }
+  nav span { color:var(--pop-lime) }
   #stage { position:relative; overflow:auto; flex:1; background:radial-gradient(#303237,#090a0c); display:flex }
   #book { margin:auto; flex:none; display:flex; perspective:1800px; box-shadow:0 12px 34px #0009; position:relative }
   #book :global(canvas) { height:100%; flex:1; min-width:0; width:0 }
   #book.spread::after { content:''; position:absolute; inset:0 47%; background:linear-gradient(90deg,transparent,#0005 49%,#0007 50%,transparent); pointer-events:none }
-  output:not(:empty) { position:absolute; top:1rem; left:50%; transform:translateX(-50%); background:#161719; padding:.7rem 1rem; border-radius:5px }
+  output:not(:empty) { position:absolute; top:1rem; left:50%; transform:translateX(-50%); background:var(--hg-ink); padding:.7rem 1rem }
   @media(max-width:800px) {
     nav { position:absolute; inset:0 auto 0 0; box-shadow:12px 0 40px #0008 }
     small { display:none }

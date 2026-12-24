@@ -1,7 +1,10 @@
 ---
 import { render } from 'astro:content';
+import PageHead from '../../components/PageHead.astro';
 import Base from '../../layouts/Base.astro';
 import { iso, longDate, news } from '../../lib/content';
+import Cover from './_Cover.astro';
+import { coverKind, ending } from './_cover.ts';
 
 export async function getStaticPaths() {
   return (await news()).map((post) => ({ params: { slug: post.id }, props: { post } }));
@@ -9,40 +12,110 @@ export async function getStaticPaths() {
 const { post } = Astro.props;
 const { Content } = await render(post);
 const d = post.data;
+const photo = d.cover && coverKind(d.cover.src) === 'photo' ? d.cover : undefined;
+const drawing = photo ? undefined : d.cover;
 ---
-<Base title={d.title} description={d.summary} path={`/news/${post.id}`}>
-  <article class="wrap post" data-write-up={d.writeUp ? "" : undefined}>
-    <header>
-      <p class="label">
-        {d.writeUp ? 'Write-up' : 'News'} · <time datetime={iso(d.date)}>{longDate(d.date)}</time>{d.author && <> · by {d.author}</>}
-      </p>
-      <h1 class="display">{d.title}</h1>
-      {d.writeUp && <p class="muted note">Written by a member for the Seasides 2025 village, kept here as it was published.</p>}
-    </header>
-    {d.cover && <img class="cover" src={d.cover.src} alt={d.cover.alt} />}
-    <div class="prose">
-      <Content />
+<Base title={d.title} description={d.summary} path={`/news/${post.id}`} colour="pink">
+  <article class:list={{ drawn: drawing }} data-write-up={d.writeUp ? "" : undefined}>
+    {/* A write-up's summary is cut from its text, so only our own news shows it here. */}
+    <PageHead label={d.writeUp ? 'Write-up' : 'News'} title={d.title} accent={ending(d.title)} lede={d.writeUp ? undefined : d.summary} photo={photo}>
+      <p class="byline"><time datetime={iso(d.date)}>{longDate(d.date)}</time>{d.author && <span>by {d.author}</span>}</p>
+      {d.writeUp && <p class="note">Written by a member for the Seasides 2025 village, kept here as it was published.</p>}
+      {drawing && <div class="plate"><Cover src={drawing.src} alt={drawing.alt} loading="eager" /></div>}
+    </PageHead>
+    <div class="wrap">
+      <div class="prose">
+        <Content />
+      </div>
+      <p class="back"><a class="button" href="/news">← All news</a></p>
     </div>
-    <p class="back"><a href="/news">← All news</a></p>
   </article>
 </Base>
 <style>
-  .post {
-    padding-top: clamp(3rem, 8vw, 5rem);
-  }
-  h1 {
-    font-size: clamp(2.25rem, 5.5vw, 4rem);
-    margin: 0.75rem 0 1rem;
-    max-width: 22ch;
+  .byline {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.25rem;
+    margin: 0;
+    font-weight: 600;
   }
   .note {
+    max-width: 52ch;
+    margin: 0;
+    color: var(--hg-stone-light);
     font-size: 0.95rem;
   }
-  .cover {
-    margin: 2rem 0;
-    max-height: 26rem;
-    width: auto;
-    border: 1px solid var(--hg-line);
+  /* A drawn cover is shown whole: under the words on phones, beside them on wider screens. */
+  .plate {
+    position: relative;
+    width: 100%;
+    margin-top: 0.75rem;
+    aspect-ratio: 3 / 2;
+  }
+  @media (min-width: 48rem) {
+    .drawn :global(.page-head .cover) {
+      min-height: clamp(22rem, 34vw, 27rem);
+    }
+    .drawn :global(.page-head .words) {
+      width: 60%;
+    }
+    .plate {
+      position: absolute;
+      inset: 0 0 0 60%;
+      width: auto;
+      margin: 0;
+      aspect-ratio: auto;
+    }
+  }
+
+  .prose,
+  .back {
+    max-width: 42rem;
+    margin-inline: auto;
+  }
+  .prose {
+    font-size: 1.125rem;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+  }
+  .prose > :global(:first-child) {
+    margin-top: 0;
+  }
+  .prose > :global(p:first-child) {
+    font-size: 1.25rem;
+    line-height: 1.55;
+  }
+  .prose :global(h1) {
+    margin: 3rem 0 1rem;
+    font: 800 clamp(2rem, 3.5vw, 2.5rem) / 1 var(--hg-font-display);
+    text-transform: uppercase;
+  }
+  .prose :global(h3) {
+    margin: 2rem 0 0.5rem;
+    font: 800 1.5rem / 1.1 var(--hg-font-display);
+    text-transform: uppercase;
+  }
+  .prose :global(:is(h4, h5, h6)) {
+    margin: 1.75rem 0 0.5rem;
+    font-size: 1.125rem;
+    line-height: 1.4;
+  }
+  .prose :global(:is(ul, ol)) {
+    padding-left: 1.4rem;
+  }
+  .prose :global(li::marker) {
+    color: var(--colour);
+  }
+  .prose :global(blockquote) {
+    margin: 1.5rem 0;
+    padding: 0.25rem 1.25rem;
+    border-left: 3px solid var(--colour);
+    background: var(--hg-ink);
+  }
+  .prose :global(hr) {
+    margin: 2.5rem 0;
+    border: 0;
+    border-top: 1px solid var(--hg-line);
   }
   .prose :global(img) {
     margin: 1.5rem 0;
@@ -53,21 +126,32 @@ const d = post.data;
     border: 1px solid var(--hg-line);
     padding: 1rem;
     overflow-x: auto;
+    overflow-wrap: normal;
     font-family: var(--hg-font-mono);
     font-size: 0.9rem;
   }
   .prose :global(code) {
     font-family: var(--hg-font-mono);
   }
+  .prose :global(:not(pre) > code) {
+    padding: 0.1em 0.3em;
+    background: var(--hg-ink);
+    font-size: 0.9em;
+  }
   .prose :global(table) {
     border-collapse: collapse;
     display: block;
     overflow-x: auto;
+    overflow-wrap: normal;
   }
   .prose :global(th),
   .prose :global(td) {
     border: 1px solid var(--hg-line);
     padding: 0.4rem 0.6rem;
+  }
+  .prose :global(th) {
+    background: var(--hg-ink);
+    text-align: left;
   }
   .back {
     margin-top: 3rem;

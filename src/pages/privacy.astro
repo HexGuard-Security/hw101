@@ -3,7 +3,7 @@ import PageHead from '../components/PageHead.astro';
 import Base from '../layouts/Base.astro';
 import { SITE } from '../data/site';
 ---
-<Base title="Privacy" description="What hw101.me keeps about you, why, for how long, and who to ask about it." path="/privacy">
+<Base title="Privacy" description="What hw101.me keeps about you, why, for how long, and who to ask about it." path="/privacy" colour="lime">
   <PageHead label="Community" title="Privacy" lede="Short version: reading keeps nothing about you, an account keeps what it needs to sign you in and show your profile, and the invite form keeps what you send for 12 months." />
   <section class="wrap prose">
     <h2>Who is responsible</h2>
@@ -31,3 +31,20 @@ import { SITE } from '../data/site';
     <p>You can ask to see, correct or delete what we keep about you. Write to <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
   </section>
 </Base>
+<style>
+  /* Each rule or topic opens with a short bar of the section's colour. */
+  section h2::before {
+    content: '';
+    display: block;
+    width: 3rem;
+    height: 4px;
+    margin-bottom: 0.875rem;
+    background: var(--colour);
+  }
+  section h2 {
+    margin-top: 3rem;
+  }
+  section h2:first-child {
+    margin-top: 0;
+  }
+</style>

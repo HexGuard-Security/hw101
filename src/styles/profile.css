@@ -1,30 +1,48 @@
-/* Pages the server renders into the shell (ADR 0010 in hwdojo): a Member's profile. */
-.profile {
-  padding-block: 3rem;
-  max-width: 44rem;
+/* Pages the server renders into the shell (ADR 0010 in hwdojo): a Member's profile. One magazine page:
+   the handle is the label in the corner, the name is the headline, and their threads follow below. */
+.wrap.profile {
+  --pad: clamp(1.125rem, 3vw, 2.5rem);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+  width: calc(100% - 2 * var(--gutter));
+  max-width: calc(var(--wrap) - 2 * var(--gutter));
+  margin-block: clamp(1rem, 2.5vw, 1.5rem) 3rem;
+  padding: 0;
+  border: 1px solid var(--hg-line);
+  border-top: 3px solid var(--colour);
+}
+.wrap.profile > * {
+  margin: 0 var(--pad);
 }
 .profile h1 {
-  font-family: var(--hg-font-text);
-  font-stretch: 75%;
-  font-weight: 800;
+  padding-top: clamp(2.5rem, 8vw, 6rem);
+  font: 800 clamp(2.5rem, 1.5rem + 5vw, 5rem) / 0.94 var(--hg-font-display);
+  letter-spacing: -0.01em;
   text-transform: uppercase;
-  font-size: clamp(2.25rem, 6vw, 3.5rem);
-  line-height: 1;
-  margin: 0;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
 }
-.profile .handle {
-  font-family: var(--hg-font-mono);
-  color: var(--hg-signal);
-  margin: 0.5rem 0 1.5rem;
+.profile > .handle {
+  order: -1;
+  justify-self: start;
+  max-width: 100%;
+  margin: 0;
+  padding: 0.5rem 0.875rem;
+  background: var(--colour);
+  color: var(--hg-void);
+  font: 800 1.375rem / 1 var(--hg-font-display);
+  overflow-wrap: anywhere;
 }
 .profile .bio {
+  max-width: 44rem;
   font-size: 1.125rem;
   line-height: 1.55;
+  overflow-wrap: anywhere;
 }
 .profile .links {
   list-style: none;
   padding: 0;
-  margin: 1.5rem 0;
   display: grid;
   gap: 0.5rem;
 }
@@ -33,9 +51,16 @@
   overflow-wrap: anywhere;
 }
 .profile .since {
+  padding-bottom: clamp(1.5rem, 3vw, 2.25rem);
   color: var(--hg-stone-light);
   font-family: var(--hg-font-mono);
   font-size: 0.875rem;
   text-transform: uppercase;
   letter-spacing: 0.12em;
+}
+.profile > .profile-threads {
+  margin: 0;
+  padding: clamp(1.5rem, 3vw, 2.25rem) var(--pad);
+  border-top: 1px solid var(--hg-line);
+  background: var(--hg-ink);
 }

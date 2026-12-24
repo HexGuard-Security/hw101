@@ -1,38 +1,121 @@
-/* The forum's pages, rendered by the server into the shell (ADR 0010 in hwdojo). */
+/* The forum's pages, rendered by the server into the shell (ADR 0010 in hwdojo). The server's headings and
+   labels carry no colour of their own, so the magazine look is put on them here. */
 .forum,
 .forum-thread {
-  padding-block: 3rem;
+  --pad: clamp(1.125rem, 3vw, 2.5rem);
+  padding-block: clamp(1rem, 2.5vw, 1.5rem) 3rem;
 }
+/* The solid label in a cover's corner, as .mag-tag: "Community", or the way back up. */
+.forum-head > .label,
+.crumbs {
+  width: fit-content;
+  max-width: 100%;
+  margin: 0;
+  padding: 0.5rem 0.875rem;
+  background: var(--colour);
+  color: var(--hg-void);
+  font: 800 1.375rem / 1 var(--hg-font-display);
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+.forum-head > .label a:hover,
+.crumbs a:hover {
+  color: var(--hg-void);
+}
+.forum-head > .label a,
+.crumbs a {
+  text-decoration-color: currentColor;
+  text-decoration-thickness: 1px;
+}
+.forum-head > .label a:hover,
+.crumbs a:hover {
+  text-decoration-thickness: 3px;
+}
+/* A cover, as PageHead's. /forum/new uses it too. */
 .forum-head {
-  display: grid;
-  gap: 0.75rem;
+  --pad: clamp(1.125rem, 3vw, 2.5rem);
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.875rem;
+  min-height: clamp(15rem, 22vw, 18rem);
   margin-bottom: 2rem;
+  padding-bottom: clamp(1.5rem, 3vw, 2.25rem);
+  overflow: hidden;
+  border: 1px solid var(--hg-line);
+  border-top: 3px solid var(--colour);
+  background: var(--hg-void);
 }
-.forum-head h1,
-.forum-thread h1 {
-  font-size: clamp(2.25rem, 6vw, 3.75rem);
-  margin: 0.25rem 0;
+.forum-head > :not(.label) {
+  margin: 0 var(--pad);
+}
+.forum-head > .display {
+  margin-top: auto;
+  padding-top: 1.5rem;
+  color: var(--colour);
+  font-size: clamp(2.25rem, 1.5rem + 3.5vw, 4.25rem);
   overflow-wrap: anywhere;
 }
-.forum .lede {
-  color: var(--hg-stone-light);
-  max-width: 44rem;
-  font-size: 1.125rem;
+/* Where the page can colour just the ending, it does. */
+.forum-head > .display:has(> span) {
+  color: inherit;
 }
-.forum .actions {
-  margin: 0;
+.forum-head h1 > span {
+  color: var(--colour);
 }
-.crumbs {
-  font-family: var(--hg-font-mono);
-  font-size: 0.8125rem;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
+.forum-head .lede {
+  max-width: 52ch;
+  font-size: clamp(1.0625rem, 1.4vw, 1.25rem);
+  line-height: 1.5;
+  text-wrap: pretty;
 }
+/* On category and search pages the way back is a separate element: it goes in the cover's corner. */
+.crumbs:has(+ .forum-head) {
+  position: relative;
+  z-index: 1;
+  top: 3px;
+  left: 1px;
+  margin-bottom: -2.375rem;
+}
+.crumbs + .forum-head {
+  padding-top: 2.375rem;
+}
+/* The forum's front page has a photo, which keeps clear of the words. */
+.forum > .forum-head:has(> .label)::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: url('/images/villages/2022-soldering.webp') 50% 35% / cover no-repeat;
+}
+@media (min-width: 48rem) {
+  .forum > .forum-head:has(> .label)::before {
+    left: 42%;
+    background-image: linear-gradient(90deg, #000 12%, #000a 42%, #0000 85%), url('/images/villages/2022-soldering.webp');
+  }
+  .forum > .forum-head:has(> .label) > :not(.label) {
+    max-width: min(34rem, 52%);
+  }
+}
+@media (max-width: 47.99rem) {
+  .forum > .forum-head:has(> .label)::before {
+    bottom: auto;
+    height: 14rem;
+    background-image: linear-gradient(#0006, #0000 3rem, #000c 8rem, #000 13rem), url('/images/villages/2022-soldering.webp');
+  }
+  .forum > .forum-head:has(> .label) h1 {
+    padding-top: 4rem;
+  }
+}
+
 .forum-search {
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem;
-  align-items: end;
+  align-items: stretch;
+  width: calc(100% - 2 * var(--pad));
   max-width: 34rem;
 }
 .forum-search label {
@@ -51,81 +134,178 @@
   font: inherit;
   color: var(--hg-bone);
   background: var(--hg-void);
-  border: 1px solid var(--hg-stone-dark);
-  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--hg-stone-light);
+  border-radius: 0;
+  padding: 0.7rem 0.8rem;
+  width: 100%;
+}
+.forum-search input:focus-visible,
+.forum-compose :is(input, textarea, select):focus-visible,
+.forum-dialog :is(select, textarea):focus-visible {
+  border-color: var(--colour);
 }
 .forum-search input {
-  flex: 1 1 14rem;
+  flex: 1 1 8rem;
+  width: auto;
+  min-width: 0;
 }
+.forum-search button {
+  cursor: pointer;
+}
+
+/* The categories: six bold cards. The whole card is the link, and turns solid under the pointer. */
 .categories {
   list-style: none;
   padding: 0;
   margin: 0 0 3rem;
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
   gap: 1rem;
 }
 .categories li {
+  position: relative;
+  display: flex;
+  flex-direction: column;
   background: var(--hg-ink);
   border: 1px solid var(--hg-line);
+  border-top: 3px solid var(--colour);
   padding: 1.25rem;
 }
 .categories h2 {
-  font-size: 1.25rem;
-  margin: 0 0 0.5rem;
+  font: 800 clamp(1.75rem, 3vw, 2.125rem) / 1 var(--hg-font-display);
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+  margin: 0 0 0.625rem;
+}
+.categories h2 a {
+  text-decoration: none;
+}
+.categories h2 a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+.categories h2 a:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+.categories h2 a:focus-visible::after {
+  outline: 3px solid var(--colour);
+  outline-offset: 5px;
 }
 .categories p {
-  margin: 0 0 0.5rem;
+  margin: 0 0 0.75rem;
   color: var(--hg-stone-light);
 }
-.section-title {
+.categories .meta {
+  margin: auto 0 0;
+  color: var(--colour);
   font-family: var(--hg-font-mono);
-  font-size: 0.8125rem;
+}
+.categories li:hover {
+  background: var(--colour);
+  border-color: var(--colour);
+}
+.categories li:hover :is(a, p) {
+  color: var(--hg-void);
+}
+
+.section-title,
+.profile-threads h2 {
+  margin: 0 0 1rem;
+  font: 800 clamp(1.75rem, 3vw, 2.375rem) / 1 var(--hg-font-display);
   text-transform: uppercase;
-  letter-spacing: 0.18em;
-  color: var(--hg-stone-light);
 }
 .threads,
 .results {
   list-style: none;
   padding: 0;
   margin: 0;
-  border-top: 1px solid var(--hg-line);
+  border-top: 3px solid var(--colour);
 }
 .threads li,
 .results li {
-  padding: 1rem 0;
+  padding: 1.125rem 0;
   border-bottom: 1px solid var(--hg-line);
 }
+/* Titles keep the capitals their author typed: part numbers and commands depend on them. */
 .thread-title {
-  font-size: 1.125rem;
-  font-weight: 700;
+  font: 800 clamp(1.375rem, 2.4vw, 1.625rem) / 1.1 var(--hg-font-display);
+  text-decoration: none;
   overflow-wrap: anywhere;
+}
+.thread-title:hover {
+  text-decoration: underline 2px;
 }
 .meta,
 .snippet {
-  margin: 0.35rem 0 0;
+  margin: 0.45rem 0 0;
   color: var(--hg-stone-light);
-  font-size: 0.875rem;
+  font-size: 0.9375rem;
+  overflow-wrap: anywhere;
 }
+/* A thread's category, as a small solid label. */
+.threads .meta > a[href^='/forum/']:first-child {
+  display: inline-block;
+  padding: 0.2rem 0.45rem;
+  background: var(--colour);
+  color: var(--hg-void);
+  font: 800 1rem / 1 var(--hg-font-display);
+  text-transform: uppercase;
+  text-decoration: none;
+}
+.threads .meta > a[href^='/forum/']:first-child:hover {
+  background: var(--hg-bone);
+}
+/* What was searched for, as if marked with a highlighter. */
 .snippet mark {
-  background: none;
-  color: var(--hg-signal);
+  padding: 0 0.2em;
+  background: var(--colour);
+  color: var(--hg-void);
   font-weight: 700;
 }
 .empty {
+  padding: 1.25rem;
+  border: 1px solid var(--hg-line);
   color: var(--hg-stone-light);
 }
 .pages {
   display: flex;
-  gap: 1.25rem;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.25rem;
   align-items: center;
   margin-top: 1.5rem;
   font-family: var(--hg-font-mono);
   font-size: 0.875rem;
 }
+.pages a {
+  padding: 0.5rem 0.875rem;
+  background: var(--colour);
+  color: var(--hg-void);
+  font: 800 1.25rem / 1 var(--hg-font-display);
+  text-transform: uppercase;
+  text-decoration: none;
+}
+.pages a:hover {
+  background: var(--hg-bone);
+  color: var(--hg-void);
+}
+
+/* A thread: its title is the cover, under the way back up. */
+.forum-thread h1 {
+  margin: 0 0 1.5rem;
+  padding: clamp(1.5rem, 4vw, 3rem) var(--pad) clamp(1.25rem, 3vw, 2.25rem);
+  border: 1px solid var(--hg-line);
+  border-top: 3px solid var(--colour);
+  font-size: clamp(2rem, 1.4rem + 2.8vw, 3.75rem);
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
 .notice {
-  border: 1px solid var(--hg-signal);
+  margin: 0 0 1.5rem;
+  border: 1px solid var(--hg-stone-light);
+  border-left: 4px solid var(--hg-bone);
+  background: var(--hg-ink);
   padding: 0.75rem 1rem;
 }
 .posts {
@@ -133,30 +313,42 @@
   padding: 0;
   margin: 1.5rem 0;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 1rem;
 }
 .post {
   background: var(--hg-ink);
   border: 1px solid var(--hg-line);
-  padding: 1.25rem;
+  padding: clamp(1rem, 2.5vw, 1.5rem);
   scroll-margin-top: 1rem;
 }
 .post:target {
-  border-color: var(--hg-signal);
+  outline: 3px solid var(--colour);
 }
 .post-meta {
-  font-size: 0.875rem;
+  margin-bottom: 1rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--hg-line);
   color: var(--hg-stone-light);
-  margin-bottom: 0.75rem;
+  font-size: 0.875rem;
+  overflow-wrap: anywhere;
 }
 .post-meta .author {
+  margin-right: 0.25rem;
   color: var(--hg-bone);
-  font-weight: 700;
+  font: 800 1.5rem / 1.1 var(--hg-font-display);
+  text-decoration: none;
+}
+.post-meta a.author:hover {
+  color: var(--colour);
+  text-decoration: underline 2px;
 }
 .post-meta .handle {
+  color: var(--colour);
   font-family: var(--hg-font-mono);
 }
 .post-body {
+  max-width: 48rem;
   line-height: 1.6;
   overflow-wrap: anywhere;
 }
@@ -165,6 +357,18 @@
 }
 .post-body > :last-child {
   margin-bottom: 0;
+}
+.post-body h3,
+.post-body h4 {
+  margin: 1.75rem 0 0.5rem;
+  font: 800 1.625rem / 1.1 var(--hg-font-display);
+}
+.post-body h4 {
+  font-size: 1.375rem;
+}
+.post-body hr {
+  border: 0;
+  border-top: 1px solid var(--hg-line);
 }
 .post-body pre {
   background: var(--hg-void);
@@ -177,7 +381,7 @@
   font-size: 0.9em;
 }
 .post-body blockquote {
-  border-left: 3px solid var(--hg-stone-dark);
+  border-left: 3px solid var(--colour);
   margin: 1rem 0;
   padding-left: 1rem;
   color: var(--hg-stone-light);
@@ -198,7 +402,7 @@
   height: auto;
   border: 1px solid var(--hg-line);
 }
-/* Village badges: by a name on a post, and on the profile. */
+/* Village badges: by a name on a post, and on the profile. Winners get a solid one. */
 .badges {
   list-style: none;
   display: flex;
@@ -209,32 +413,41 @@
 }
 .badge {
   display: inline-block;
-  font-family: var(--hg-font-mono);
-  font-size: 0.75rem;
-  letter-spacing: 0.04em;
+  max-width: 100%;
+  font: 800 1rem / 1 var(--hg-font-display);
+  text-transform: uppercase;
   color: var(--hg-bone);
-  border: 1px solid var(--hg-stone-dark);
-  padding: 0.1rem 0.5rem;
+  border: 1px solid var(--hg-stone-light);
+  padding: 0.2rem 0.45rem;
 }
-.badge a {
+.badge a,
+.badge a:hover {
   color: inherit;
+  text-decoration: none;
+}
+.badge a:hover {
+  text-decoration: underline 2px;
 }
 .badge-winner {
-  border-color: var(--hg-signal);
-  color: var(--hg-signal);
+  background: var(--colour);
+  border-color: var(--colour);
+  color: var(--hg-void);
 }
 .add-image {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 0.5rem;
   justify-items: start;
 }
 .add-image-details {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 0.5rem;
   justify-items: start;
   inline-size: 100%;
   padding: 1rem;
   border: 1px solid var(--hg-line);
+  border-left: 4px solid var(--colour);
 }
 .add-image-details input {
   inline-size: 100%;
@@ -242,13 +455,18 @@
 .add-image [hidden] {
   display: none !important;
 }
+/* On /forum/new it sits in a form panel, whose buttons keep a distance it doesn't need. */
+.form-panel .add-image button {
+  margin-top: 0;
+}
 .post-gone {
   color: var(--hg-stone-light);
   font-style: italic;
 }
 .post-tools {
   display: flex;
-  gap: 1rem;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
   margin-top: 0.75rem;
 }
 .post-tools button,
@@ -256,16 +474,38 @@
   background: none;
   border: 0;
   padding: 0;
+  min-height: 1.75rem;
   color: var(--hg-stone-light);
+  text-align: left;
   text-decoration: underline;
+  text-underline-offset: 0.2em;
   font: inherit;
   font-size: 0.875rem;
   cursor: pointer;
 }
+.post-tools button:hover,
+.forum-link-button:hover {
+  color: var(--colour);
+}
+.reply-slot:not(:empty) {
+  margin-top: 1.5rem;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  border: 1px solid var(--hg-line);
+  border-top: 3px solid var(--colour);
+  background: var(--hg-ink);
+}
+/* "Sign in to reply" or "Join HW101 to reply", with its note beside it. */
+.reply-slot > p {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1rem;
+  margin: 0;
+}
 .forum-compose {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 0.5rem;
-  margin-top: 1.5rem;
   max-width: 48rem;
 }
 .forum-compose label,
@@ -278,54 +518,66 @@
 .forum-compose textarea {
   min-block-size: 10rem;
   font-family: var(--hg-font-mono);
-  font-size: 0.9375rem;
+  font-size: 1rem;
 }
 .forum-compose .hint {
   font-size: 0.875rem;
   color: var(--hg-stone-light);
   margin: 0;
 }
-.forum-compose button[type='submit'] {
+.forum-compose button {
   justify-self: start;
   cursor: pointer;
 }
+.forum-compose button:disabled,
+.forum-dialog button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+/* Progress, success and errors all land here and only their words differ, so the box takes no side. */
 .forum-status {
   margin: 0;
 }
 .forum-status:not(:empty) {
   padding: 0.75rem 1rem;
-  border: 1px solid var(--hg-signal);
+  border: 1px solid var(--hg-stone-light);
+  border-left: 4px solid var(--hg-bone);
+  background: var(--hg-void);
 }
+/* The script puts the dialog outside <main>, so it needs the forum's colour of its own. */
 .forum-dialog {
+  --colour: var(--pop-green);
   background: var(--hg-ink);
   color: var(--hg-bone);
   border: 1px solid var(--hg-line);
+  border-top: 3px solid var(--colour);
   padding: 1.5rem;
-  max-width: 28rem;
+  width: min(28rem, calc(100% - 2rem));
+  max-width: none;
 }
 .forum-dialog::backdrop {
   background: rgb(0 0 0 / 0.7);
 }
+.forum-dialog h2 {
+  margin: 0;
+  font: 800 2rem / 1 var(--hg-font-display);
+  text-transform: uppercase;
+}
 .forum-dialog form {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 0.5rem;
 }
 .forum-dialog .row {
   display: flex;
+  flex-wrap: wrap;
   gap: 0.75rem;
   margin-top: 0.75rem;
+}
+.forum-dialog button {
+  cursor: pointer;
 }
 .forum-compose [hidden],
 .forum-dialog [hidden] {
   display: none !important;
-}
-.profile-threads {
-  margin-top: 2.5rem;
-}
-.profile-threads h2 {
-  font-family: var(--hg-font-mono);
-  font-size: 0.8125rem;
-  text-transform: uppercase;
-  letter-spacing: 0.18em;
-  color: var(--hg-stone-light);
 }

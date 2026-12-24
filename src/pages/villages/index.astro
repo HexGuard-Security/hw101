@@ -5,13 +5,20 @@ import { villageDates, villages } from '../../lib/content';
 import '../../styles/villages.css';
 
 const all = await villages();
+/** A card's headline and its coloured ending: what follows the last "and", or else the last word. */
+const split = (text: string) => {
+  const and = text.lastIndexOf(' and ');
+  const at = and < 0 ? text.lastIndexOf(' ') + 1 : and + 5;
+  return [text.slice(0, at), text.slice(at)] as const;
+};
+const cards = all.map((v) => ({ v, headline: split(v.data.headline) }));
 ---
-<Base title="Hardware Hacking Villages" description="HW101’s Hardware Hacking Villages at Seasides in Goa. Browse workshops, badge challenges, photos and results by year." path="/villages">
+<Base title="Hardware Hacking Villages" description="HW101’s Hardware Hacking Villages at Seasides in Goa. Browse workshops, badge challenges, photos and results by year." path="/villages" colour="cyan">
   <div class="villages wrap">
     <header class="v-intro">
-      <div>
-        <p class="v-tag">HW101 &nbsp; / &nbsp; Seasides, Goa</p>
-        <h1 class="display">Hardware <br />hacking <br /><span>villages</span></h1>
+      <p class="mag-tag">HW101 &nbsp; / &nbsp; Seasides, Goa</p>
+      <div class="v-words">
+        <h1 class="mag-title">Hardware <br />hacking <br /><span>villages</span></h1>
         <p class="v-lead">Workshops, badge challenges and photos from HW101 at Seasides in Goa since 2020.</p>
         <div class="v-links"><a class="button primary" href="#editions">Browse editions ↓</a><a href="#history">HW101 timeline ↓</a></div>
       </div>
@@ -25,22 +32,22 @@ const all = await villages();
 
     <section id="editions" aria-labelledby="editions-title">
       <div class="v-section">
-        <h2 class="display" id="editions-title">Seasides editions</h2>
+        <h2 class="mag-heading" id="editions-title">Seasides <span>editions</span></h2>
         <nav class="years" aria-label="Go to a village by year">
           {all.map((v) => <a href={'/villages/' + v.id}>{v.data.year}</a>)}
         </nav>
       </div>
       <ol class="editions" role="list">
-        {all.map((v) => (
+        {cards.map(({ v, headline }) => (
           <li>
             <a class="v-card" href={'/villages/' + v.id}>
               <div class="v-cover" aria-hidden="true">
                 <VillageArt village={v.data} />
-                <span class="v-year display">{v.data.year}</span>
+                <span class="v-year mag-tag">{v.data.year}</span>
               </div>
               <div class="v-caption">
-                <div><p>{villageDates(v.data)}</p><h3>{v.data.headline}</h3></div>
-                <span class="v-arrow" aria-hidden="true">→</span>
+                <h3 class="mag-heading">{headline[0]}<span>{headline[1]}</span></h3>
+                <p class="v-meta">{villageDates(v.data)} <span class="v-arrow" aria-hidden="true">→</span></p>
               </div>
             </a>
           </li>
@@ -50,41 +57,41 @@ const all = await villages();
 
     <section class="history" id="history" aria-labelledby="history-title">
       <div>
-        <p class="v-tag">Community history</p>
-        <h2 class="display" id="history-title">HW101 timeline</h2>
+        <p class="mag-tag small">Community history</p>
+        <h2 class="mag-heading" id="history-title">HW101 <span>timeline</span></h2>
         <p>Hardware Hacking 101 began at Seasides in Goa. HW101 also runs workshops and villages in Kochi and Ahmedabad.</p>
         <p><a href="https://github.com/HexGuard-Security/hw101/blob/84cb8b8/village.html#L59-L136">HW101’s original event list ↗</a></p>
       </div>
       <ol role="list">
-        <li><time>2019</time><div>
+        <li><time class="mag-tag small">2019</time><div>
           <h3>OWASP Seasides</h3>
           <p><a href="https://archive.cis-india.org/internet-governance/news/owasp-seasides-conference">Seasides</a> took place in Cavelossim, Goa, in February.</p>
         </div></li>
-        <li><time>2020</time><div>
+        <li><time class="mag-tag small">2020</time><div>
           <h3>First Hardware Hacking Village</h3>
           <p>The <a href="/villages/seasides-2020">March village at Seasides</a> featured USB demos, soldering and development boards.</p>
         </div></li>
-        <li><time>2021</time><div>
+        <li><time class="mag-tag small">2021</time><div>
           <h3>Amateur radio in Ahmedabad</h3>
           <p>The Seasides village paused due to COVID-19. HW101 joined <a href="https://bsides-2021.netlify.app/ham-village">Ham Village at BSides Ahmedabad</a>.</p>
         </div></li>
-        <li><time>2022</time><div>
+        <li><time class="mag-tag small">2022</time><div>
           <h3>Goa, Kochi and Ahmedabad</h3>
           <p><a href="/villages/seasides-2022">Hardware and drone workshops at Seasides</a>, soldering at <a href="https://india.c0c0n.org/2022/IoT_Security_Village">c0c0n Kochi</a> and the <a href="https://bsides-2022.netlify.app/village">Drone Hacking Village at BSides Ahmedabad</a>.</p>
         </div></li>
-        <li><time>2023</time><div>
+        <li><time class="mag-tag small">2023</time><div>
           <h3>Workshops and hw101.me</h3>
           <p><a href="https://redteamsummit.org/redteam-summit-workshop/">Kochi hardware workshop</a> in May, <a href="https://github.com/HexGuard-Security/hw101/commit/8483a08dacb2e66542cfbd4a79ee1f511a1984f2">hw101.me domain setup</a> in July and <a href="/villages/seasides-2023">eight stations at Seasides</a> in September.</p>
         </div></li>
-        <li><time>2024</time><div>
+        <li><time class="mag-tag small">2024</time><div>
           <h3>HW101 Learning Hub</h3>
           <p>No village at Seasides. The <a href="https://github.com/HexGuard-Security/hw101/blob/0094d325a0927ffee57b6adab2b932b0b2e4b7b9/learn/index.html#L49-L88">Learning Hub</a> covered electronics, soldering and Arduino. Members published guides on <a href="/news/ham">radio</a> and <a href="/news/momentum-firmware">firmware</a>.</p>
         </div></li>
-        <li><time>2025</time><div>
+        <li><time class="mag-tag small">2025</time><div>
           <h3>Nine villages and Badge Quest</h3>
           <p>Participants collected <a href="/villages/seasides-2025#gallery">village stickers</a>, solved puzzles and competed in a hardware CTF.</p>
         </div></li>
-        <li><time>2026</time><div>
+        <li><time class="mag-tag small">2026</time><div>
           <h3>Roulette badge</h3>
           <p><a href="/villages/seasides-2026">Badge soldering and challenges</a>, hardware talks, a CTF and a GeoGuessr tournament.</p>
         </div></li>
@@ -92,7 +99,7 @@ const all = await villages();
     </section>
 
     <aside class="v-invite">
-      <div><p class="v-tag">For conference organisers</p><h2 class="display">Host a village</h2>
+      <div><p class="mag-tag small">For conference organisers</p><h2 class="mag-heading">Host a <span>village</span></h2>
         <p>HW101 provides the crew, tools and badges.</p>
       </div>
       <a class="button primary" href="/invite">Invite HW101 →</a>

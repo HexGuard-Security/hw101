@@ -1,29 +1,30 @@
 ---
+import PageHead from '../components/PageHead.astro';
 import Base from '../layouts/Base.astro';
 import { COC_VERSION } from '../data/site';
 import '../styles/forms.css';
 
 const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '';
 ---
-<Base title="Join HW101" description="Choose your handle and join HW101, the hardware hacking community." path="/join" noindex>
+<Base title="Join HW101" description="Choose your handle and join HW101, the hardware hacking community." path="/join" colour="lime" noindex>
   <section class="wrap account-page">
-    <div class="panel form-panel">
-      <p class="label">Members</p>
-      <h1 class="display">Join HW101</h1>
-      <p class="muted">Choose the name people will know you by. It is public, it is how your profile is found, and it can't be changed later.</p>
-      <p class="status" role="status" aria-live="polite" data-status></p>
-      <form data-join data-coc-version={COC_VERSION} novalidate>
-        <label for="handle">Handle</label>
-        <input id="handle" name="handle" required minlength="3" maxlength="24" pattern="[a-zA-Z0-9_-]{3,24}" autocomplete="username" autocapitalize="none" spellcheck="false" aria-describedby="handle-hint" />
-        <p class="hint muted" id="handle-hint">3 to 24 letters, digits, _ or -. Your profile will be at hw101.me/u/<span data-handle-preview>handle</span>.</p>
-        <label for="display-name">Display name <span class="muted">(optional)</span></label>
-        <input id="display-name" name="displayName" maxlength="50" autocomplete="nickname" />
-        <label class="check"><input type="checkbox" name="adult" required /> <span>I'm 18 or over.</span></label>
-        <label class="check"><input type="checkbox" name="coc" required /> <span>I accept the <a href="/code-of-conduct">Code of Conduct</a>.</span></label>
-        {siteKey && <div class="cf-turnstile" data-sitekey={siteKey} data-response-field="false" data-theme="dark"></div>}
-        <button class="button primary" type="submit" disabled>Join HW101</button>
-      </form>
-      <p class="muted small">Joining HW101 doesn't sign you up for anything else, and you can leave at any time. See <a href="/privacy">privacy</a>.</p>
+    <div class="form-front">
+      <PageHead label="Members" title="Join HW101" lede="Choose the name people will know you by. It is public, it is how your profile is found, and it can't be changed later." photo={{ src: '/images/villages/2026-roulette-pcb.webp' }} focus="50% 45%" />
+      <div class="panel form-panel">
+        <p class="status" role="status" aria-live="polite" data-status></p>
+        <form data-join data-coc-version={COC_VERSION} novalidate>
+          <label for="handle">Handle</label>
+          <input id="handle" name="handle" required minlength="3" maxlength="24" pattern="[a-zA-Z0-9_-]{3,24}" autocomplete="username" autocapitalize="none" spellcheck="false" aria-describedby="handle-hint" />
+          <p class="hint muted" id="handle-hint">3 to 24 letters, digits, _ or -. Your profile will be at hw101.me/u/<span data-handle-preview>handle</span>.</p>
+          <label for="display-name">Display name <span class="muted">(optional)</span></label>
+          <input id="display-name" name="displayName" maxlength="50" autocomplete="nickname" />
+          <label class="check"><input type="checkbox" name="adult" required /> <span>I'm 18 or over.</span></label>
+          <label class="check"><input type="checkbox" name="coc" required /> <span>I accept the <a href="/code-of-conduct">Code of Conduct</a>.</span></label>
+          {siteKey && <div class="cf-turnstile" data-sitekey={siteKey} data-response-field="false" data-theme="dark"></div>}
+          <button class="button primary" type="submit" disabled>Join HW101</button>
+        </form>
+        <p class="muted small">Joining HW101 doesn't sign you up for anything else, and you can leave at any time. See <a href="/privacy">privacy</a>.</p>
+      </div>
     </div>
   </section>
   {siteKey && <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>}
